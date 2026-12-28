@@ -8,7 +8,7 @@ export class Son {
   constructor(regl) { this.g = regl; this.c = null; this.piece = 0; this.der = {}; this.pays = 'ville'; }
   reveiller() {
     if (!this.c) { try { this.c = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } const c = this.c; this.m = c.createDynamicsCompressor(); this.m.connect(c.destination); this.v = c.createGain(); this.v.gain.value = 0.55; this.v.connect(this.m); this.mu = c.createGain(); this.mu.gain.value = 0; this.mu.connect(this.m); const b = c.createBuffer(1, c.sampleRate, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.bruitB = b; this.reglages(); this.boucle(); }
-    if (this.c.state === 'suspended') this.c.resume().catch(() => {});
+    if (this.c.state !== 'running') this.c.resume().catch(() => {});
   }
   reglages() { if (!this.c) return; this.v.gain.setTargetAtTime(this.g.son ? 0.55 : 0, this.c.currentTime, 0.05); this.mu.gain.setTargetAtTime(this.g.musique ? 0.16 : 0, this.c.currentTime, 0.3); }
   dormir() { this.c?.suspend?.().catch(() => {}); }

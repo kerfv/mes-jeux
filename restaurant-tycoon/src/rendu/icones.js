@@ -1,5 +1,6 @@
 // Photographie les modèles 3D du jeu pour en faire les icônes de l'interface et des bulles.
 import * as THREE from 'three';
+import { gCadeau } from './saison.js';
 import { geo } from './geo.js';
 import { gPlat, gIngredient, gAssiette } from './plats3d.js';
 import { gFour, gPlan, gTable, gScooter, DECOS, gEmbleme } from './batiments.js';
@@ -9,6 +10,7 @@ const PI = Math.PI, L = { lisse: true, j: 0 }, OR = { met: 0.8, rug: 0.25 };
 const buste = (haut, chapeau, extra) => (g) => { g.sph(0.62, haut, 0, -0.42, 0, { ...L, sy: 0.75, demi: 1 }); g.sph(0.46, '#f6c7a0', 0, 0.42, 0, { ...L, n: 16 }); for (const s of [-1, 1]) { g.sph(0.06, '#2a1e22', s * 0.16, 0.47, 0.41, { ...L, sy: 1.35 }); g.sph(0.075, '#ff9a8a', s * 0.27, 0.32, 0.34, { ...L, sy: 0.6, sz: 0.5 }); } g.tore(0.1, 0.022, '#7a2a2a', 0, 0.3, 0.42, { arc: PI, rz: PI, n: 9 }); chapeau(g); extra?.(g); };
 const toque = (g) => { g.cyl(0.36, 0.34, 0.36, '#ffffff', 0, 0.68, -0.03, { n: 14 }); for (let i = 0; i < 6; i++) g.sph(0.24, '#ffffff', Math.cos(i * 1.05) * 0.24, 1.12, Math.sin(i * 1.05) * 0.24 - 0.03, L); g.sph(0.3, '#ffffff', 0, 1.18, 0, L); };
 const UI = {
+  cadeau: (g) => gCadeau(g),
   cuisinier: buste('#ffffff', toque, (g) => g.tore(0.2, 0.09, '#e5432d', 0, 0.02, 0.05, { rx: PI / 2 })),
   serveur: buste('#2f3b52', (g) => g.sph(0.49, '#5a3420', 0, 0.48, -0.06, { ...L, demi: 1 }), (g) => { for (const s of [-1, 1]) g.cone(0.1, 0.2, '#e5432d', s * 0.1, -0.12, 0.5, { rz: s * PI / 2, n: 4 }); }),
   livreur: buste('#ffc93f', (g) => { g.sph(0.53, '#e5432d', 0, 0.48, -0.04, { ...L, demi: 1, rug: 0.2 }); g.boite(0.7, 0.12, 0.1, '#2a2630', 0, 0.66, 0.42, { rug: 0.1 }); }),

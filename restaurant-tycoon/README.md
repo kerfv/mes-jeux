@@ -4,6 +4,8 @@ Un jeu de gestion en 3D : tu commences avec un stand de hot-dogs et tu construis
 
 **Pour jouer :** télécharge `index.html` et ouvre-le dans un navigateur (ordinateur ou téléphone). Tout est dedans, même sans Internet.
 
+**En ligne :** https://kerfv.github.io/mes-jeux/restaurant-tycoon/ (sur téléphone, ajoute-le à l'écran d'accueil pour l'avoir comme une appli).
+
 **Commandes :** touche le gros bouton rouge (ou la barre d'espace), fais glisser pour tourner la vue, pince ou utilise la molette pour zoomer.
 
 ## Pour modifier le jeu
