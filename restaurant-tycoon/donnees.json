@@ -1,0 +1,2033 @@
+{
+ "version": 1,
+ "depart": {
+  "argent": 0,
+  "heure": 9
+ },
+ "dureeJour": 300,
+ "etapes": [
+  {
+   "id": "stand",
+   "nom": "Stand de hot-dogs",
+   "court": "Stand",
+   "cout": 0,
+   "colonnes": 2,
+   "rangees": 1,
+   "passe": 3,
+   "file": 6,
+   "arrivee": 0.3,
+   "texte": "Trois planches, une plaque, un grand rêve."
+  },
+  {
+   "id": "burger",
+   "nom": "Burger des années 50",
+   "court": "Burger",
+   "cout": 2600,
+   "colonnes": 2,
+   "rangees": 2,
+   "passe": 4,
+   "file": 7,
+   "arrivee": 0.42,
+   "texte": "Néons, damier et banquettes rouges."
+  },
+  {
+   "id": "pizzeria",
+   "nom": "Pizzeria du village",
+   "court": "Pizzeria",
+   "cout": 90000,
+   "colonnes": 3,
+   "rangees": 2,
+   "passe": 5,
+   "file": 8,
+   "arrivee": 0.55,
+   "texte": "Un four à bois et des oliviers."
+  },
+  {
+   "id": "sushi",
+   "nom": "Maison de sushi",
+   "court": "Sushi",
+   "cout": 4500000,
+   "colonnes": 3,
+   "rangees": 3,
+   "passe": 6,
+   "file": 9,
+   "arrivee": 0.7,
+   "texte": "Bois sombre, lanternes et cerisier."
+  },
+  {
+   "id": "brasserie",
+   "nom": "Grande brasserie",
+   "court": "Brasserie",
+   "cout": 220000000,
+   "colonnes": 4,
+   "rangees": 3,
+   "passe": 7,
+   "file": 10,
+   "arrivee": 0.86,
+   "texte": "Laiton, miroirs et nappes blanches."
+  },
+  {
+   "id": "palace",
+   "nom": "Palace 5 étoiles",
+   "court": "Palace",
+   "cout": 9000000000,
+   "colonnes": 4,
+   "rangees": 4,
+   "passe": 8,
+   "file": 10,
+   "arrivee": 1.05,
+   "texte": "Marbre, or et lustres de cristal."
+  }
+ ],
+ "niveauxParEtape": 5,
+ "objets": {
+  "four": {
+   "nom": "Fours",
+   "unite": "un four",
+   "debut": 1,
+   "max": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "achat": {
+    "base": 1500,
+    "x": 34
+   },
+   "niveau": {
+    "base": 5,
+    "x": 1.8
+   },
+   "bonus": 0.07,
+   "effet": "Cuisson plus rapide"
+  },
+  "plan": {
+   "nom": "Plans de travail",
+   "unite": "un plan de travail",
+   "debut": 1,
+   "max": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "achat": {
+    "base": 1100,
+    "x": 34
+   },
+   "niveau": {
+    "base": 8,
+    "x": 1.8
+   },
+   "bonus": 0.07,
+   "effet": "Préparation plus rapide"
+  },
+  "table": {
+   "nom": "Tables",
+   "unite": "une table",
+   "debut": 1,
+   "max": [
+    2,
+    4,
+    6,
+    9,
+    12,
+    16
+   ],
+   "achat": {
+    "base": 45,
+    "x": 3.2
+   },
+   "niveau": {
+    "base": 18,
+    "x": 1.8
+   },
+   "bonus": 0.05,
+   "effet": "Pourboires plus généreux"
+  },
+  "deco": {
+   "nom": "Décoration",
+   "unite": "une décoration",
+   "debut": 0,
+   "max": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "achat": {
+    "base": 22,
+    "x": 1.9
+   },
+   "niveau": {
+    "base": 30,
+    "x": 1.8
+   },
+   "bonus": 0.04,
+   "bonusUnite": 0.04,
+   "effet": "Prix de vente et patience"
+  },
+  "cuisinier": {
+   "nom": "Cuisiniers",
+   "unite": "un cuisinier",
+   "debut": 0,
+   "max": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ],
+   "achat": {
+    "base": 30,
+    "x": 15
+   },
+   "niveau": {
+    "base": 26,
+    "x": 1.8
+   },
+   "bonus": 0.045,
+   "effet": "Gestes plus rapides"
+  },
+  "serveur": {
+   "nom": "Serveurs",
+   "unite": "un serveur",
+   "debut": 0,
+   "max": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "achat": {
+    "base": 55,
+    "x": 32
+   },
+   "niveau": {
+    "base": 24,
+    "x": 1.8
+   },
+   "bonus": 0.045,
+   "effet": "Service plus rapide"
+  },
+  "livreur": {
+   "nom": "Livreurs",
+   "unite": "un livreur",
+   "debut": 0,
+   "max": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "achat": {
+    "base": 2500,
+    "x": 32
+   },
+   "niveau": {
+    "base": 420,
+    "x": 1.8
+   },
+   "bonus": 0.06,
+   "effet": "Livraisons mieux payées"
+  }
+ },
+ "decorations": [
+  "Guirlande lumineuse",
+  "Pots de fleurs",
+  "Parasol rayé",
+  "Ballons géants",
+  "Statue saucisse",
+  "Juke-box",
+  "Néon « Ouvert »",
+  "Distributeur de bonbons",
+  "Flipper",
+  "Voiture de collection",
+  "Oliviers en pot",
+  "Tonneaux de vin",
+  "Tresses d’ail",
+  "Statue romaine",
+  "Fontaine italienne",
+  "Lanternes rouges",
+  "Chat porte-bonheur",
+  "Bambous",
+  "Bassin aux carpes",
+  "Cerisier en fleurs",
+  "Globes de laiton",
+  "Miroirs dorés",
+  "Horloge ancienne",
+  "Pyramide de champagne",
+  "Piano à queue",
+  "Lustres de cristal",
+  "Tapis rouge",
+  "Aquarium géant",
+  "Fontaine de marbre",
+  "Statue d’or du chef"
+ ],
+ "plats": [
+  {
+   "id": "hotdog",
+   "nom": "Hot-dog classique",
+   "t": "chaud",
+   "couleurs": [
+    "#d9643a",
+    "#f0b765",
+    "#ffd23f"
+   ],
+   "texte": "La recette de tes débuts.",
+   "etape": 1,
+   "rang": 0,
+   "prix": 5,
+   "cout": 0
+  },
+  {
+   "id": "newyork",
+   "nom": "Hot-dog new-yorkais",
+   "t": "chaud",
+   "couleurs": [
+    "#d9643a",
+    "#e9e2c0",
+    "#b5442e"
+   ],
+   "texte": "Oignons fondants et ketchup maison.",
+   "etape": 1,
+   "rang": 1,
+   "prix": 8,
+   "cout": 56
+  },
+  {
+   "id": "corndog",
+   "nom": "Corn-dog doré",
+   "t": "chaud",
+   "couleurs": [
+    "#e0a030",
+    "#d9643a",
+    "#ffd23f"
+   ],
+   "texte": "Une saucisse en robe croustillante.",
+   "etape": 1,
+   "rang": 2,
+   "prix": 11,
+   "cout": 98
+  },
+  {
+   "id": "chili",
+   "nom": "Hot-dog chili-cheese",
+   "t": "chaud",
+   "couleurs": [
+    "#a33a20",
+    "#ffc145",
+    "#d9643a"
+   ],
+   "texte": "Le fromage coule, les doigts aussi.",
+   "etape": 1,
+   "rang": 3,
+   "prix": 17,
+   "cout": 190
+  },
+  {
+   "id": "geant",
+   "nom": "Hot-dog géant",
+   "t": "chaud",
+   "couleurs": [
+    "#d9643a",
+    "#6bbf59",
+    "#ffd23f"
+   ],
+   "texte": "Un mètre de bonheur. Presque.",
+   "etape": 1,
+   "rang": 4,
+   "prix": 25,
+   "cout": 360
+  },
+  {
+   "id": "cheese",
+   "nom": "Cheeseburger",
+   "t": "chaud",
+   "couleurs": [
+    "#7a4226",
+    "#ffc145",
+    "#6bbf59"
+   ],
+   "texte": "Simple, chaud, parfait.",
+   "etape": 2,
+   "rang": 5,
+   "prix": 38,
+   "cout": 690
+  },
+  {
+   "id": "frites",
+   "nom": "Frites dorées",
+   "t": "chaud",
+   "couleurs": [
+    "#f4c04a",
+    "#e5432d",
+    "#f4c04a"
+   ],
+   "texte": "Cuites deux fois, croquées une seule.",
+   "etape": 2,
+   "rang": 6,
+   "prix": 57,
+   "cout": 1300
+  },
+  {
+   "id": "bacon",
+   "nom": "Burger bacon fumé",
+   "t": "chaud",
+   "couleurs": [
+    "#7a4226",
+    "#b5442e",
+    "#ffc145"
+   ],
+   "texte": "Le bacon dépasse, exprès.",
+   "etape": 2,
+   "rang": 7,
+   "prix": 85,
+   "cout": 2500
+  },
+  {
+   "id": "milkshake",
+   "nom": "Milk-shake fraise",
+   "t": "froid",
+   "couleurs": [
+    "#ff9ab5",
+    "#ffffff",
+    "#e5432d"
+   ],
+   "texte": "Une paille, deux sourires.",
+   "etape": 2,
+   "rang": 8,
+   "prix": 130,
+   "cout": 4800
+  },
+  {
+   "id": "tour",
+   "nom": "Burger tour infernale",
+   "t": "chaud",
+   "couleurs": [
+    "#7a4226",
+    "#ffc145",
+    "#e5432d"
+   ],
+   "texte": "Cinq étages, sans ascenseur.",
+   "etape": 2,
+   "rang": 9,
+   "prix": 190,
+   "cout": 9000
+  },
+  {
+   "id": "margherita",
+   "nom": "Pizza margherita",
+   "t": "chaud",
+   "couleurs": [
+    "#e5432d",
+    "#fff3d6",
+    "#4c9a4a"
+   ],
+   "texte": "Tomate, mozzarella, basilic.",
+   "etape": 3,
+   "rang": 10,
+   "prix": 290,
+   "cout": 17000
+  },
+  {
+   "id": "calzone",
+   "nom": "Calzone soufflée",
+   "t": "chaud",
+   "couleurs": [
+    "#e0a55a",
+    "#e5432d",
+    "#fff3d6"
+   ],
+   "texte": "Une pizza qui garde un secret.",
+   "etape": 3,
+   "rang": 11,
+   "prix": 430,
+   "cout": 33000
+  },
+  {
+   "id": "fromages",
+   "nom": "Pizza 4 fromages",
+   "t": "chaud",
+   "couleurs": [
+    "#ffd76b",
+    "#fff3d6",
+    "#8fb3d9"
+   ],
+   "texte": "Un cinquième serait de trop.",
+   "etape": 3,
+   "rang": 12,
+   "prix": 650,
+   "cout": 63000
+  },
+  {
+   "id": "lasagnes",
+   "nom": "Lasagnes de la nonna",
+   "t": "chaud",
+   "couleurs": [
+    "#b5442e",
+    "#ffd76b",
+    "#fff3d6"
+   ],
+   "texte": "Sept couches de tendresse.",
+   "etape": 3,
+   "rang": 13,
+   "prix": 970,
+   "cout": 120000
+  },
+  {
+   "id": "volcan",
+   "nom": "Pizza volcan à la truffe",
+   "t": "chaud",
+   "couleurs": [
+    "#3a2a22",
+    "#ff7a2a",
+    "#ffd76b"
+   ],
+   "texte": "Le cœur est en fusion.",
+   "etape": 3,
+   "rang": 14,
+   "prix": 1500,
+   "cout": 230000
+  },
+  {
+   "id": "maki",
+   "nom": "Makis au saumon",
+   "t": "froid",
+   "couleurs": [
+    "#ff8a5c",
+    "#ffffff",
+    "#2f4a38"
+   ],
+   "texte": "Roulés serrés, coupés net.",
+   "etape": 4,
+   "rang": 15,
+   "prix": 2200,
+   "cout": 440000
+  },
+  {
+   "id": "nigiri",
+   "nom": "Nigiris royaux",
+   "t": "froid",
+   "couleurs": [
+    "#ff8a5c",
+    "#ffffff",
+    "#e5432d"
+   ],
+   "texte": "Un nuage de riz sous la mer.",
+   "etape": 4,
+   "rang": 16,
+   "prix": 3300,
+   "cout": 830000
+  },
+  {
+   "id": "ramen",
+   "nom": "Ramen fumant",
+   "t": "chaud",
+   "couleurs": [
+    "#d9a05a",
+    "#fff3d6",
+    "#6bbf59"
+   ],
+   "texte": "Le bouillon a mijoté toute la nuit.",
+   "etape": 4,
+   "rang": 17,
+   "prix": 4900,
+   "cout": 1600000
+  },
+  {
+   "id": "dragon",
+   "nom": "Rouleau dragon",
+   "t": "froid",
+   "couleurs": [
+    "#7dbb4a",
+    "#ff8a5c",
+    "#ffffff"
+   ],
+   "texte": "Il ne crache pas de feu. Enfin, un peu.",
+   "etape": 4,
+   "rang": 18,
+   "prix": 7400,
+   "cout": 3000000
+  },
+  {
+   "id": "bateau",
+   "nom": "Bateau de sushis",
+   "t": "froid",
+   "couleurs": [
+    "#a8683a",
+    "#ff8a5c",
+    "#ffffff"
+   ],
+   "texte": "Tout l’équipage est délicieux.",
+   "etape": 4,
+   "rang": 19,
+   "prix": 11000,
+   "cout": 5700000
+  },
+  {
+   "id": "oignon",
+   "nom": "Soupe à l’oignon gratinée",
+   "t": "chaud",
+   "couleurs": [
+    "#c98a3a",
+    "#ffd76b",
+    "#7a4226"
+   ],
+   "texte": "Le fromage file jusqu’au menton.",
+   "etape": 5,
+   "rang": 20,
+   "prix": 17000,
+   "cout": 11000000
+  },
+  {
+   "id": "steak",
+   "nom": "Steak-frites",
+   "t": "chaud",
+   "couleurs": [
+    "#7a3322",
+    "#f4c04a",
+    "#6bbf59"
+   ],
+   "texte": "Saignant, à point, toujours bon.",
+   "etape": 5,
+   "rang": 21,
+   "prix": 25000,
+   "cout": 21000000
+  },
+  {
+   "id": "moules",
+   "nom": "Moules marinière",
+   "t": "chaud",
+   "couleurs": [
+    "#2c3550",
+    "#ff9a4a",
+    "#6bbf59"
+   ],
+   "texte": "On mange avec les doigts, et c’est très bien.",
+   "etape": 5,
+   "rang": 22,
+   "prix": 37000,
+   "cout": 39000000
+  },
+  {
+   "id": "crepes",
+   "nom": "Crêpes flambées",
+   "t": "chaud",
+   "couleurs": [
+    "#eebc62",
+    "#ff8a2a",
+    "#8fd0ff"
+   ],
+   "texte": "Baissez la lumière, ça flambe.",
+   "etape": 5,
+   "rang": 23,
+   "prix": 56000,
+   "cout": 75000000
+  },
+  {
+   "id": "fruitsmer",
+   "nom": "Plateau de fruits de mer",
+   "t": "froid",
+   "couleurs": [
+    "#ff6a4a",
+    "#dff3ff",
+    "#ffd76b"
+   ],
+   "texte": "Trois étages de marée haute.",
+   "etape": 5,
+   "rang": 24,
+   "prix": 84000,
+   "cout": 140000000
+  },
+  {
+   "id": "homard",
+   "nom": "Homard au beurre d’or",
+   "t": "chaud",
+   "couleurs": [
+    "#e5341f",
+    "#ffd76b",
+    "#6bbf59"
+   ],
+   "texte": "Il porte mieux le rouge que tout le monde.",
+   "etape": 6,
+   "rang": 25,
+   "prix": 130000,
+   "cout": 280000000
+  },
+  {
+   "id": "wellington",
+   "nom": "Bœuf Wellington",
+   "t": "chaud",
+   "couleurs": [
+    "#d99a4a",
+    "#a33a3a",
+    "#6b4a34"
+   ],
+   "texte": "Un trésor en croûte feuilletée.",
+   "etape": 6,
+   "rang": 26,
+   "prix": 190000,
+   "cout": 520000000
+  },
+  {
+   "id": "caviar",
+   "nom": "Caviar sur glace",
+   "t": "froid",
+   "couleurs": [
+    "#1f2430",
+    "#c8ecff",
+    "#ffd76b"
+   ],
+   "texte": "Chaque grain a son propre majordome.",
+   "etape": 6,
+   "rang": 27,
+   "prix": 280000,
+   "cout": 980000000
+  },
+  {
+   "id": "montee",
+   "nom": "Pièce montée royale",
+   "t": "doux",
+   "couleurs": [
+    "#eebc62",
+    "#fff3d6",
+    "#ff9ab5"
+   ],
+   "texte": "Cent choux et un vertige.",
+   "etape": 6,
+   "rang": 28,
+   "prix": 430000,
+   "cout": 1900000000
+  },
+  {
+   "id": "dome",
+   "nom": "Dôme d’or au chocolat",
+   "t": "doux",
+   "couleurs": [
+    "#ffcf4a",
+    "#4a2a1c",
+    "#ff7a2a"
+   ],
+   "texte": "Il s’ouvre, et toute la salle se tait.",
+   "etape": 6,
+   "rang": 29,
+   "prix": 640000,
+   "cout": 3600000000
+  }
+ ],
+ "platsLocaux": [
+  {
+   "id": "ratatouille",
+   "nom": "Ratatouille",
+   "t": "chaud",
+   "couleurs": [
+    "#e5432d",
+    "#7a4a9a",
+    "#6bbf59"
+   ],
+   "texte": "Un arc-en-ciel mijoté.",
+   "pays": "france",
+   "etape": 2,
+   "rang": 8.6,
+   "prix": 160,
+   "cout": 4800
+  },
+  {
+   "id": "bouillabaisse",
+   "nom": "Bouillabaisse",
+   "t": "chaud",
+   "couleurs": [
+    "#e07a2a",
+    "#ff8a5c",
+    "#6bbf59"
+   ],
+   "texte": "Marseille dans une assiette creuse.",
+   "pays": "france",
+   "etape": 4,
+   "rang": 18.6,
+   "prix": 9400,
+   "cout": 3000000
+  },
+  {
+   "id": "macarons",
+   "nom": "Tour de macarons",
+   "t": "doux",
+   "couleurs": [
+    "#ff9ab5",
+    "#a8dcb0",
+    "#ffd76b"
+   ],
+   "texte": "Plus haute que raisonnable.",
+   "pays": "france",
+   "etape": 6,
+   "rang": 28.8,
+   "prix": 590000,
+   "cout": 1900000000
+  },
+  {
+   "id": "carbonara",
+   "nom": "Vraie carbonara",
+   "t": "chaud",
+   "couleurs": [
+    "#f7d774",
+    "#b5442e",
+    "#fff3d6"
+   ],
+   "texte": "Sans crème. On ne plaisante pas.",
+   "pays": "italie",
+   "etape": 2,
+   "rang": 8.6,
+   "prix": 160,
+   "cout": 4800
+  },
+  {
+   "id": "risotto",
+   "nom": "Risotto au safran",
+   "t": "chaud",
+   "couleurs": [
+    "#f4b52a",
+    "#fff3d6",
+    "#4c9a4a"
+   ],
+   "texte": "Remué avec amour pendant 18 minutes.",
+   "pays": "italie",
+   "etape": 4,
+   "rang": 18.6,
+   "prix": 9400,
+   "cout": 3000000
+  },
+  {
+   "id": "tiramisu",
+   "nom": "Tiramisu monumental",
+   "t": "froid",
+   "couleurs": [
+    "#6b4a34",
+    "#fff3d6",
+    "#4a2a1c"
+   ],
+   "texte": "Un café, un nuage, une sieste.",
+   "pays": "italie",
+   "etape": 6,
+   "rang": 28.8,
+   "prix": 590000,
+   "cout": 1900000000
+  },
+  {
+   "id": "takoyaki",
+   "nom": "Takoyakis",
+   "t": "chaud",
+   "couleurs": [
+    "#c9843a",
+    "#7a3322",
+    "#6bbf59"
+   ],
+   "texte": "Brûlants dehors, brûlants dedans.",
+   "pays": "japon",
+   "etape": 2,
+   "rang": 8.6,
+   "prix": 160,
+   "cout": 4800
+  },
+  {
+   "id": "tempura",
+   "nom": "Tempura croustillant",
+   "t": "chaud",
+   "couleurs": [
+    "#f2c463",
+    "#ff8a5c",
+    "#6bbf59"
+   ],
+   "texte": "Il chante quand on croque.",
+   "pays": "japon",
+   "etape": 4,
+   "rang": 18.6,
+   "prix": 9400,
+   "cout": 3000000
+  },
+  {
+   "id": "bento",
+   "nom": "Bento impérial",
+   "t": "froid",
+   "couleurs": [
+    "#8a2a2a",
+    "#ffffff",
+    "#ff8a5c"
+   ],
+   "texte": "Un jardin rangé dans une boîte.",
+   "pays": "japon",
+   "etape": 6,
+   "rang": 28.8,
+   "prix": 590000,
+   "cout": 1900000000
+  },
+  {
+   "id": "tacos",
+   "nom": "Tacos al pastor",
+   "t": "chaud",
+   "couleurs": [
+    "#f0c25a",
+    "#c9502a",
+    "#6bbf59"
+   ],
+   "texte": "Trois, jamais deux.",
+   "pays": "mexique",
+   "etape": 2,
+   "rang": 8.6,
+   "prix": 160,
+   "cout": 4800
+  },
+  {
+   "id": "enchiladas",
+   "nom": "Enchiladas brûlantes",
+   "t": "chaud",
+   "couleurs": [
+    "#c9402a",
+    "#ffd76b",
+    "#6bbf59"
+   ],
+   "texte": "Le piment dit bonjour en partant.",
+   "pays": "mexique",
+   "etape": 4,
+   "rang": 18.6,
+   "prix": 9400,
+   "cout": 3000000
+  },
+  {
+   "id": "pinata",
+   "nom": "Gâteau piñata",
+   "t": "doux",
+   "couleurs": [
+    "#ff5c9a",
+    "#4ac0d9",
+    "#ffd23f"
+   ],
+   "texte": "À partager, ou à casser.",
+   "pays": "mexique",
+   "etape": 6,
+   "rang": 28.8,
+   "prix": 590000,
+   "cout": 1900000000
+  },
+  {
+   "id": "nebuleuse",
+   "nom": "Soupe de nébuleuse",
+   "t": "chaud",
+   "couleurs": [
+    "#7a4ad9",
+    "#ff7ad0",
+    "#6be0ff"
+   ],
+   "texte": "Remuer dans le sens de la galaxie.",
+   "pays": "espace",
+   "etape": 2,
+   "rang": 8.6,
+   "prix": 160,
+   "cout": 4800
+  },
+  {
+   "id": "meteorite",
+   "nom": "Burger météorite",
+   "t": "chaud",
+   "couleurs": [
+    "#4a4458",
+    "#ff7a2a",
+    "#8affc0"
+   ],
+   "texte": "Encore un peu chaud de l’atmosphère.",
+   "pays": "espace",
+   "etape": 4,
+   "rang": 18.6,
+   "prix": 9400,
+   "cout": 3000000
+  },
+  {
+   "id": "trounoir",
+   "nom": "Gâteau trou noir",
+   "t": "froid",
+   "couleurs": [
+    "#14101f",
+    "#ff9a4a",
+    "#7a4ad9"
+   ],
+   "texte": "La dernière part disparaît toujours.",
+   "pays": "espace",
+   "etape": 6,
+   "rang": 28.8,
+   "prix": 590000,
+   "cout": 1900000000
+  }
+ ],
+ "ingredients": [
+  {
+   "id": "pain",
+   "nom": "Pain",
+   "etape": 1
+  },
+  {
+   "id": "viande",
+   "nom": "Viande",
+   "etape": 1
+  },
+  {
+   "id": "fromage",
+   "nom": "Fromage",
+   "etape": 1
+  },
+  {
+   "id": "tomate",
+   "nom": "Tomate",
+   "etape": 1
+  },
+  {
+   "id": "oeuf",
+   "nom": "Œuf",
+   "etape": 1
+  },
+  {
+   "id": "piment",
+   "nom": "Piment",
+   "etape": 1
+  },
+  {
+   "id": "patate",
+   "nom": "Pomme de terre",
+   "etape": 2
+  },
+  {
+   "id": "creme",
+   "nom": "Crème",
+   "etape": 2
+  },
+  {
+   "id": "miel",
+   "nom": "Miel",
+   "etape": 2
+  },
+  {
+   "id": "champignon",
+   "nom": "Champignon",
+   "etape": 3
+  },
+  {
+   "id": "citron",
+   "nom": "Citron",
+   "etape": 3
+  },
+  {
+   "id": "chocolat",
+   "nom": "Chocolat",
+   "etape": 3
+  },
+  {
+   "id": "riz",
+   "nom": "Riz",
+   "etape": 4
+  },
+  {
+   "id": "poisson",
+   "nom": "Poisson",
+   "etape": 4
+  },
+  {
+   "id": "algue",
+   "nom": "Algue",
+   "etape": 4
+  },
+  {
+   "id": "fraise",
+   "nom": "Fraise",
+   "etape": 5
+  }
+ ],
+ "secrets": [
+  {
+   "id": "croque",
+   "nom": "Croque-soleil",
+   "combo": [
+    "pain",
+    "fromage",
+    "oeuf"
+   ],
+   "indice": "Un sandwich du matin, avec le soleil posé dessus.",
+   "couleurs": [
+    "#e0a55a",
+    "#ffd23f",
+    "#ffffff"
+   ]
+  },
+  {
+   "id": "chiliv",
+   "nom": "Chili du volcan",
+   "combo": [
+    "viande",
+    "tomate",
+    "piment"
+   ],
+   "indice": "Rouge, lent et dangereux. Le cow-boy en reprend.",
+   "couleurs": [
+    "#a32a1a",
+    "#e5432d",
+    "#6bbf59"
+   ]
+  },
+  {
+   "id": "painperdu",
+   "nom": "Pain perdu retrouvé",
+   "combo": [
+    "pain",
+    "miel",
+    "oeuf"
+   ],
+   "indice": "Hier il était dur. Une abeille l’a consolé.",
+   "couleurs": [
+    "#e0a030",
+    "#ffc145",
+    "#fff3d6"
+   ]
+  },
+  {
+   "id": "tartiflette",
+   "nom": "Tartiflette des neiges",
+   "combo": [
+    "patate",
+    "fromage",
+    "creme"
+   ],
+   "indice": "Après le ski, tout ce qui fond est bon.",
+   "couleurs": [
+    "#f4d06a",
+    "#fff3d6",
+    "#c98a3a"
+   ]
+  },
+  {
+   "id": "veloute",
+   "nom": "Velouté de la forêt",
+   "combo": [
+    "champignon",
+    "creme",
+    "patate"
+   ],
+   "indice": "Il pousse après la pluie et finit en douceur.",
+   "couleurs": [
+    "#b89a78",
+    "#fff3d6",
+    "#6b4a34"
+   ]
+  },
+  {
+   "id": "nuage",
+   "nom": "Nuage au citron",
+   "combo": [
+    "citron",
+    "oeuf",
+    "creme"
+   ],
+   "indice": "Acide dessous, blanc et léger dessus.",
+   "couleurs": [
+    "#ffe14a",
+    "#ffffff",
+    "#eebc62"
+   ]
+  },
+  {
+   "id": "lave",
+   "nom": "Fondant en éruption",
+   "combo": [
+    "chocolat",
+    "oeuf",
+    "piment"
+   ],
+   "indice": "Un dessert noir qui pique et qui coule.",
+   "couleurs": [
+    "#3a1f14",
+    "#ff5a1f",
+    "#6b3a22"
+   ]
+  },
+  {
+   "id": "onigiri",
+   "nom": "Onigiri du pêcheur",
+   "combo": [
+    "riz",
+    "poisson",
+    "algue"
+   ],
+   "indice": "Un triangle blanc en pyjama vert.",
+   "couleurs": [
+    "#ffffff",
+    "#2f4a38",
+    "#ff8a5c"
+   ]
+  },
+  {
+   "id": "fishburger",
+   "nom": "Sandwich du vieux port",
+   "combo": [
+    "pain",
+    "poisson",
+    "citron"
+   ],
+   "indice": "La mer entre deux tranches, avec une goutte de soleil acide.",
+   "couleurs": [
+    "#e0a55a",
+    "#f2c463",
+    "#ffe14a"
+   ]
+  },
+  {
+   "id": "kimbap",
+   "nom": "Rouleau de feu",
+   "combo": [
+    "riz",
+    "algue",
+    "piment"
+   ],
+   "indice": "Blanc, vert, et soudain tout rouge.",
+   "couleurs": [
+    "#2f4a38",
+    "#ffffff",
+    "#e5341f"
+   ]
+  },
+  {
+   "id": "fee",
+   "nom": "Coupe des fées",
+   "combo": [
+    "fraise",
+    "creme",
+    "miel"
+   ],
+   "indice": "Rose, blanc, doré : le goûter des ailes.",
+   "couleurs": [
+    "#ff5c7a",
+    "#ffffff",
+    "#ffc145"
+   ]
+  },
+  {
+   "id": "fraisier",
+   "nom": "Fraise en smoking",
+   "combo": [
+    "fraise",
+    "chocolat",
+    "creme"
+   ],
+   "indice": "Elle s’habille en noir pour aller au bal.",
+   "couleurs": [
+    "#ff5c7a",
+    "#3a1f14",
+    "#fff3d6"
+   ]
+  }
+ ],
+ "carte": 6,
+ "platNiveauMax": 25,
+ "platNiveau": {
+  "base": 0.42,
+  "x": 1.42,
+  "bonus": 0.16,
+  "paliers": {
+   "10": 2,
+   "25": 2
+  }
+ },
+ "platNiveauCoutMin": 10,
+ "bonusRecette": 0.02,
+ "bonusSecret": 0.1,
+ "prixSecret": 1.35,
+ "temps": {
+  "commande": 0.9,
+  "frigo": 0.45,
+  "preparation": 1.7,
+  "cuisson": 2.6,
+  "dressage": 0.45,
+  "service": 0.3,
+  "repas": 6.5,
+  "patienceFile": 55,
+  "patienceTable": 60,
+  "livraison": 9,
+  "premierPlat": 0.3
+ },
+ "vitesses": {
+  "client": 2.3,
+  "personnel": 2.6,
+  "heros": 4.2,
+  "scooter": 9
+ },
+ "clientsMax": 44,
+ "serie": {
+  "gain": 0.01,
+  "max": 0.5,
+  "perte": 0.5
+ },
+ "pourboire": 0.12,
+ "livraisonPrix": 1.6,
+ "etoile": {
+  "ventes": 0.08,
+  "clients": 0.02,
+  "affluence": 40,
+  "affluenceX": 1.7
+ },
+ "flambee": {
+  "x": 3,
+  "delai": [
+   16,
+   30
+  ],
+  "fenetre": 2.6
+ },
+ "encourager": {
+  "x": 1.5,
+  "duree": 6,
+  "recharge": 14
+ },
+ "heuresDePointe": [
+  {
+   "de": 12,
+   "a": 14,
+   "nom": "Coup de feu de midi"
+  },
+  {
+   "de": 19,
+   "a": 21,
+   "nom": "Service du soir"
+  }
+ ],
+ "pointeX": 1.9,
+ "pointePrix": 1.25,
+ "clientsSpeciaux": {
+  "vip": {
+   "delai": [
+    110,
+    170
+   ],
+   "x": 10,
+   "patience": 0.75,
+   "des": 2
+  },
+  "critique": {
+   "delai": [
+    150,
+    210
+   ],
+   "premier": 75,
+   "attenteMax": 48,
+   "x": 2
+  },
+  "habitue": {
+   "delai": [
+    45,
+    80
+   ],
+   "x": 2
+  }
+ },
+ "geante": {
+  "delai": [
+   170,
+   260
+  ],
+  "premier": 150,
+  "plats": [
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "temps": 75,
+  "x": 1.6,
+  "bonusSecondes": 60,
+  "des": 2
+ },
+ "meteo": {
+  "delai": [
+   80,
+   130
+  ],
+  "bonus": 0.5,
+  "types": [
+   {
+    "id": "soleil",
+    "nom": "Beau temps",
+    "nomEspace": "Ciel dégagé",
+    "t": "doux",
+    "texte": "desserts"
+   },
+   {
+    "id": "canicule",
+    "nom": "Canicule",
+    "nomEspace": "Vent solaire",
+    "t": "froid",
+    "texte": "plats froids"
+   },
+   {
+    "id": "pluie",
+    "nom": "Pluie",
+    "nomEspace": "Pluie d’étoiles",
+    "t": "chaud",
+    "texte": "plats chauds"
+   },
+   {
+    "id": "neige",
+    "nom": "Neige",
+    "nomEspace": "Poussière de comète",
+    "t": "chaud",
+    "texte": "plats chauds"
+   }
+  ]
+ },
+ "chat": {
+  "des": 1,
+  "premier": 100,
+  "delai": [
+   100,
+   150
+  ],
+  "cadeauSecondes": 25,
+  "nom": "Moustache"
+ },
+ "paliersAmitie": [
+  3,
+  8,
+  15
+ ],
+ "bonusAmitie": 0.03,
+ "habitues": [
+  {
+   "id": "lucette",
+   "nom": "Mamie Lucette",
+   "aime": "hotdog",
+   "mots": "Comme en 1962 !"
+  },
+  {
+   "id": "marcel",
+   "nom": "Marcel le facteur",
+   "aime": "cheese",
+   "mots": "Vite, j’ai du courrier !"
+  },
+  {
+   "id": "zoe",
+   "nom": "Zoé, 8 ans",
+   "aime": "milkshake",
+   "mots": "Encore ! Encore !"
+  },
+  {
+   "id": "enzo",
+   "nom": "Enzo le mécano",
+   "aime": "fromages",
+   "mots": "Ça, c’est du moteur."
+  },
+  {
+   "id": "yuki",
+   "nom": "Yuki la pianiste",
+   "aime": "ramen",
+   "mots": "Une note parfaite."
+  },
+  {
+   "id": "armand",
+   "nom": "Capitaine Armand",
+   "aime": "moules",
+   "mots": "Ça sent le large !"
+  },
+  {
+   "id": "diva",
+   "nom": "Rosalba la diva",
+   "aime": "macarons",
+   "mots": "Bravo, bravissimo !"
+  },
+  {
+   "id": "nils",
+   "nom": "Professeur Nils",
+   "aime": "dome",
+   "mots": "Eurêka, et miam."
+  }
+ ],
+ "pays": [
+  {
+   "id": "ville",
+   "difficulte": 1,
+   "nom": "Ma ville",
+   "bonus": 1,
+   "cout": 0,
+   "texte": "Là où tout commence."
+  },
+  {
+   "id": "france",
+   "difficulte": 6,
+   "nom": "France",
+   "bonus": 3,
+   "cout": 200000000000,
+   "texte": "Toits de zinc et tour de fer."
+  },
+  {
+   "id": "italie",
+   "difficulte": 24,
+   "nom": "Italie",
+   "bonus": 3,
+   "cout": 1000000000000,
+   "texte": "Façades ocres et tour penchée."
+  },
+  {
+   "id": "japon",
+   "difficulte": 90,
+   "nom": "Japon",
+   "bonus": 3,
+   "cout": 5000000000000,
+   "texte": "Volcan enneigé et cerisiers."
+  },
+  {
+   "id": "mexique",
+   "difficulte": 330,
+   "nom": "Mexique",
+   "bonus": 3,
+   "cout": 25000000000000,
+   "texte": "Couleurs vives et pyramide."
+  },
+  {
+   "id": "espace",
+   "difficulte": 1500,
+   "nom": "Espace",
+   "bonus": 4,
+   "cout": 120000000000000,
+   "texte": "Un petit pas, un grand menu."
+  }
+ ],
+ "apresEspace": {
+  "bonus": 3,
+  "coutX": 3
+ },
+ "horsLigne": {
+  "heuresMax": 8,
+  "rendement": 0.5,
+  "minimumSecondes": 60
+ },
+ "rivaux": [
+  {
+   "id": "baron",
+   "nom": "Burger Baron",
+   "depart": 30,
+   "vitesse": 0.9,
+   "couleur": "#c9502a"
+  },
+  {
+   "id": "ginette",
+   "nom": "Chez Ginette",
+   "depart": 75,
+   "vitesse": 1.3,
+   "couleur": "#7a9a3a"
+  },
+  {
+   "id": "pastaga",
+   "nom": "Don Pastaga",
+   "depart": 150,
+   "vitesse": 1.8,
+   "couleur": "#3a8a6a"
+  },
+  {
+   "id": "sensei",
+   "nom": "Sushi Sensei",
+   "depart": 270,
+   "vitesse": 2.4,
+   "couleur": "#3a5a9a"
+  },
+  {
+   "id": "ivoire",
+   "nom": "La Tour d’Ivoire",
+   "depart": 450,
+   "vitesse": 3,
+   "couleur": "#8a5ab0"
+  }
+ ],
+ "ligues": [
+  "Ligue du quartier",
+  "Ligue de la ville",
+  "Ligue régionale",
+  "Ligue nationale",
+  "Ligue mondiale",
+  "Ligue des légendes"
+ ],
+ "ligueX": 2.2,
+ "renommee": {
+  "client": 1,
+  "livraison": 1,
+  "vip": 10,
+  "etoile": 25,
+  "geante": 20,
+  "secret": 30,
+  "duel": 30,
+  "etape": 60
+ },
+ "duel": {
+  "duree": 60,
+  "recharge": 150,
+  "exigence": 1.08,
+  "minimum": 6,
+  "bonus": 0.04,
+  "des": 2
+ },
+ "missions": [
+  {
+   "t": "Servir {n} clients",
+   "s": "servis",
+   "n": 3,
+   "gain": 20,
+   "min": 20
+  },
+  {
+   "t": "Faire {n} améliorations",
+   "s": "achats",
+   "n": 3,
+   "gain": 20,
+   "min": 25
+  },
+  {
+   "t": "Débloquer {n} plat",
+   "s": "plats",
+   "n": 1,
+   "gain": 25,
+   "min": 40
+  },
+  {
+   "t": "Servir {n} clients",
+   "s": "servis",
+   "n": 12,
+   "gain": 40,
+   "min": 60
+  },
+  {
+   "t": "Réussir {n} flambée parfaite",
+   "s": "flambees",
+   "n": 1,
+   "gain": 40,
+   "min": 80
+  },
+  {
+   "t": "Atteindre une série de {n} sourires",
+   "s": "maxSerie",
+   "n": 10,
+   "abs": 1,
+   "gain": 40,
+   "min": 100
+  },
+  {
+   "t": "Faire {n} améliorations",
+   "s": "achats",
+   "n": 10,
+   "gain": 50,
+   "min": 150
+  },
+  {
+   "t": "Découvrir {n} recette secrète",
+   "s": "secrets",
+   "n": 1,
+   "gain": 90,
+   "min": 300
+  },
+  {
+   "t": "Débloquer {n} plats",
+   "s": "plats",
+   "n": 3,
+   "gain": 60,
+   "min": 400
+  },
+  {
+   "t": "Gagner {n} étoile",
+   "s": "etoiles",
+   "n": 1,
+   "gain": 90,
+   "min": 500
+  },
+  {
+   "t": "Servir {n} clients",
+   "s": "servis",
+   "n": 40,
+   "gain": 70,
+   "min": 600
+  },
+  {
+   "t": "Livrer {n} commandes",
+   "s": "livres",
+   "n": 5,
+   "gain": 60,
+   "min": 1500
+  },
+  {
+   "t": "Caresser Moustache {n} fois",
+   "s": "caresses",
+   "n": 3,
+   "gain": 40,
+   "min": 900
+  },
+  {
+   "t": "Servir {n} client VIP",
+   "s": "vip",
+   "n": 1,
+   "gain": 80,
+   "min": 2000
+  },
+  {
+   "t": "Réussir {n} flambées parfaites",
+   "s": "flambees",
+   "n": 5,
+   "gain": 80,
+   "min": 2500
+  },
+  {
+   "t": "Gagner {n} cœurs d’habitués",
+   "s": "coeurs",
+   "n": 6,
+   "gain": 80,
+   "min": 3000
+  },
+  {
+   "t": "Terminer {n} commande géante",
+   "s": "geantes",
+   "n": 1,
+   "gain": 120,
+   "min": 5000
+  },
+  {
+   "t": "Remporter {n} duel",
+   "s": "duels",
+   "n": 1,
+   "gain": 120,
+   "min": 5000
+  },
+  {
+   "t": "Faire {n} améliorations",
+   "s": "achats",
+   "n": 25,
+   "gain": 90,
+   "min": 6000
+  },
+  {
+   "t": "Débloquer {n} plats",
+   "s": "plats",
+   "n": 5,
+   "gain": 100,
+   "min": 9000
+  },
+  {
+   "t": "Atteindre une série de {n} sourires",
+   "s": "maxSerie",
+   "n": 40,
+   "abs": 1,
+   "gain": 100,
+   "min": 9000
+  },
+  {
+   "t": "Servir {n} clients",
+   "s": "servis",
+   "n": 120,
+   "gain": 120,
+   "min": 12000
+  },
+  {
+   "t": "Découvrir {n} recettes secrètes",
+   "s": "secrets",
+   "n": 2,
+   "gain": 150,
+   "min": 15000
+  },
+  {
+   "t": "Livrer {n} commandes",
+   "s": "livres",
+   "n": 25,
+   "gain": 110,
+   "min": 20000
+  },
+  {
+   "t": "Gagner {n} étoiles",
+   "s": "etoiles",
+   "n": 3,
+   "gain": 150,
+   "min": 25000
+  },
+  {
+   "t": "Servir {n} clients VIP",
+   "s": "vip",
+   "n": 4,
+   "gain": 140,
+   "min": 30000
+  },
+  {
+   "t": "Terminer {n} commandes géantes",
+   "s": "geantes",
+   "n": 3,
+   "gain": 160,
+   "min": 40000
+  },
+  {
+   "t": "Remporter {n} duels",
+   "s": "duels",
+   "n": 3,
+   "gain": 160,
+   "min": 40000
+  }
+ ],
+ "missionsBoucle": 1.6,
+ "bonusSucces": 0.01,
+ "succes": [
+  {
+   "id": "s1",
+   "nom": "Premier sourire",
+   "texte": "Servir 1 client",
+   "s": "servis",
+   "n": 1
+  },
+  {
+   "id": "s2",
+   "nom": "Ça se bouscule",
+   "texte": "Servir 100 clients",
+   "s": "servis",
+   "n": 100
+  },
+  {
+   "id": "s3",
+   "nom": "Table ouverte",
+   "texte": "Servir 500 clients",
+   "s": "servis",
+   "n": 500
+  },
+  {
+   "id": "s4",
+   "nom": "La ville entière",
+   "texte": "Servir 2 500 clients",
+   "s": "servis",
+   "n": 2500
+  },
+  {
+   "id": "s5",
+   "nom": "Dix mille bouches",
+   "texte": "Servir 10 000 clients",
+   "s": "servis",
+   "n": 10000
+  },
+  {
+   "id": "p1",
+   "nom": "Une vraie carte",
+   "texte": "Débloquer 5 plats",
+   "s": "plats",
+   "n": 5
+  },
+  {
+   "id": "p2",
+   "nom": "Chef de partie",
+   "texte": "Débloquer 15 plats",
+   "s": "plats",
+   "n": 15
+  },
+  {
+   "id": "p3",
+   "nom": "Grand chef",
+   "texte": "Débloquer 30 plats",
+   "s": "plats",
+   "n": 30
+  },
+  {
+   "id": "a1",
+   "nom": "Bricoleur",
+   "texte": "Faire 25 améliorations",
+   "s": "achats",
+   "n": 25
+  },
+  {
+   "id": "a2",
+   "nom": "Bâtisseur",
+   "texte": "Faire 150 améliorations",
+   "s": "achats",
+   "n": 150
+  },
+  {
+   "id": "a3",
+   "nom": "Architecte",
+   "texte": "Faire 500 améliorations",
+   "s": "achats",
+   "n": 500
+  },
+  {
+   "id": "e1",
+   "nom": "Repéré",
+   "texte": "Gagner 1 étoile",
+   "s": "etoiles",
+   "n": 1
+  },
+  {
+   "id": "e2",
+   "nom": "Cinq étoiles",
+   "texte": "Gagner 5 étoiles",
+   "s": "etoiles",
+   "n": 5
+  },
+  {
+   "id": "e3",
+   "nom": "Constellation",
+   "texte": "Gagner 25 étoiles",
+   "s": "etoiles",
+   "n": 25
+  },
+  {
+   "id": "f1",
+   "nom": "Premières flammes",
+   "texte": "Réussir 5 flambées",
+   "s": "flambees",
+   "n": 5
+  },
+  {
+   "id": "f2",
+   "nom": "Maître du feu",
+   "texte": "Réussir 50 flambées",
+   "s": "flambees",
+   "n": 50
+  },
+  {
+   "id": "v1",
+   "nom": "Tapis rouge",
+   "texte": "Servir 5 VIP",
+   "s": "vip",
+   "n": 5
+  },
+  {
+   "id": "v2",
+   "nom": "Carnet d’adresses",
+   "texte": "Servir 30 VIP",
+   "s": "vip",
+   "n": 30
+  },
+  {
+   "id": "r1",
+   "nom": "Apprenti sorcier",
+   "texte": "Découvrir 1 recette secrète",
+   "s": "secrets",
+   "n": 1
+  },
+  {
+   "id": "r2",
+   "nom": "Alchimiste",
+   "texte": "Découvrir 6 recettes secrètes",
+   "s": "secrets",
+   "n": 6
+  },
+  {
+   "id": "r3",
+   "nom": "Le grand livre",
+   "texte": "Découvrir les 12 recettes secrètes",
+   "s": "secrets",
+   "n": 12
+  },
+  {
+   "id": "l1",
+   "nom": "Ça roule",
+   "texte": "Livrer 50 commandes",
+   "s": "livres",
+   "n": 50
+  },
+  {
+   "id": "l2",
+   "nom": "Partout en ville",
+   "texte": "Livrer 500 commandes",
+   "s": "livres",
+   "n": 500
+  },
+  {
+   "id": "g1",
+   "nom": "Cantine",
+   "texte": "Terminer 3 commandes géantes",
+   "s": "geantes",
+   "n": 3
+  },
+  {
+   "id": "g2",
+   "nom": "Banquet",
+   "texte": "Terminer 20 commandes géantes",
+   "s": "geantes",
+   "n": 20
+  },
+  {
+   "id": "c1",
+   "nom": "Ronron",
+   "texte": "Caresser Moustache 10 fois",
+   "s": "caresses",
+   "n": 10
+  },
+  {
+   "id": "h1",
+   "nom": "Comme à la maison",
+   "texte": "Gagner 15 cœurs d’habitués",
+   "s": "coeurs",
+   "n": 15
+  },
+  {
+   "id": "h2",
+   "nom": "Une grande famille",
+   "texte": "Gagner 80 cœurs d’habitués",
+   "s": "coeurs",
+   "n": 80
+  },
+  {
+   "id": "d1",
+   "nom": "Toque contre toque",
+   "texte": "Remporter 1 duel",
+   "s": "duels",
+   "n": 1
+  },
+  {
+   "id": "d2",
+   "nom": "Invaincu",
+   "texte": "Remporter 10 duels",
+   "s": "duels",
+   "n": 10
+  },
+  {
+   "id": "m1",
+   "nom": "Que du bonheur",
+   "texte": "Série de 50 sourires",
+   "s": "maxSerie",
+   "n": 50
+  },
+  {
+   "id": "w1",
+   "nom": "Passeport",
+   "texte": "Ouvrir dans un nouveau pays",
+   "s": "voyages",
+   "n": 1
+  },
+  {
+   "id": "w2",
+   "nom": "Tour du monde",
+   "texte": "Atteindre l’espace",
+   "s": "voyages",
+   "n": 5
+  }
+ ],
+ "unites": [
+  "",
+  " k",
+  " M",
+  " Md",
+  " B",
+  " Bd",
+  " T",
+  " Td",
+  " Q",
+  " Qd",
+  " S",
+  " Sd"
+ ]
+}
