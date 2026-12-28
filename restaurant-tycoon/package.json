@@ -1,0 +1,15 @@
+{
+  "name": "restaurant-tycoon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node outils/construire.mjs",
+    "simuler": "node outils/simuler.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fredoka": "^5.2.0",
+    "esbuild": "^0.28.0",
+    "three": "^0.188.0"
+  }
+}

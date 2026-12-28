@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Restaurant Tycoon</title>
+<meta name="claude:search" content="Restaurant Tycoon est un jeu de gestion en 3D low-poly, en français. On part d'un stand de hot-dogs, on prend les commandes, on cuisine, on embauche, puis on construit burger, pizzeria, sushi, brasserie et palace vus en coupe. Jeu de type idle tycoon, avec livre de recettes, missions, classement contre l'ordinateur et voyages dans d'autres pays.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e5432d"><meta name="mobile-web-app-capable" content="yes">
+<style>/*STYLE*/</style></head>
+<body>
+<canvas id="vue" aria-label="Vue 3D du restaurant"></canvas><div id="voile"></div><div id="flottants" aria-hidden="true"></div>
+<div id="hud"><div class="pastille" id="argent"><img alt=""><div><b class="num">0 €</b><small class="num">0 € / min</small></div></div><button id="objectif"><img alt=""><span></span><b class="num"></b><div class="jauge"><i></i></div></button>
+<div id="outils"><button class="rond" id="b-centre" aria-label="Recentrer la vue" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg></button><button class="rond" id="b-son" aria-label="Couper ou remettre le son"><svg viewBox="0 0 24 24"></svg></button><button class="rond" id="b-regl" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+<div id="puces"></div><div id="evts"></div></div>
+<div id="conseil" hidden></div><div id="suivi" hidden></div>
+<div id="manette"><button class="rond" id="b-suivre" aria-label="Suivre un plat"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button><button id="action"><i></i><img alt=""><span></span></button></div>
+<section id="panneau" aria-label="Menu"><header><h2></h2><button class="rond" id="b-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="corps"></div></section>
+<nav></nav><div id="toasts" role="status"></div><div id="fete"></div><div id="modale" hidden></div>
+<div id="charge"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="14" y="34" width="172" height="60" rx="30" fill="#e39a45"/><rect x="2" y="40" width="196" height="36" rx="18" fill="#a82a18"/><path d="M22 58q13-18 26 0t26 0 26 0 26 0 26 0 26 0" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/><rect x="20" y="70" width="160" height="36" rx="18" fill="#f3b765"/></svg><h1>Restaurant Tycoon</h1><p id="charge-t">On allume les fourneaux…</p></div>
+<script>/*SCRIPT*/</script>
+</body></html>
