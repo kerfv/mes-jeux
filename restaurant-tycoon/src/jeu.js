@@ -14,7 +14,6 @@ export class Jeu {
   constructor(etat) {
     this.s = etat ? reparer(etat) : etatNeuf();
     this.ev = [];
-    this.fenetre = []; // heures des derniers services (pour les duels)
     this.pret();
   }
 
@@ -25,7 +24,7 @@ export class Jeu {
     this.clients = []; this.equipe = []; this.commandes = []; this.file = [];
     this.occPlan = []; this.occFour = []; this.occPasse = []; this.occPlace = [];
     this.tArrivee = 0.6; this.offre = null; this.geante = null; this.duel = null; this.affluence = 0; this.encTemps = 0; this.encRecharge = 0;
-    this.attentes = []; this.gagneSec = 0; this.tSec = 0; this.t = 0; this.chat = null; this.pointe = null;
+    this.attentes = []; this.gagneSec = 0; this.tSec = 0; this.t = 0; this.fenetre = []; s.minuteries.duel = Math.max(s.minuteries.duel || 0, 45); this.chat = null; this.pointe = null;
     this.heros = this.agent('heros', this.lieuCaisse()); this.equipe.push(this.heros);
     this.synchroEquipe();
     this.completerMissions();
