@@ -1573,6 +1573,37 @@
   "duel": 30,
   "etape": 60
  },
+ "saisons": [
+  {
+   "id": "noel",
+   "de": 1201,
+   "a": 106,
+   "nom": "Noël"
+  },
+  {
+   "id": "printemps",
+   "de": 320,
+   "a": 430,
+   "nom": "Printemps"
+  },
+  {
+   "id": "ete",
+   "de": 621,
+   "a": 831,
+   "nom": "Été"
+  },
+  {
+   "id": "halloween",
+   "de": 1015,
+   "a": 1103,
+   "nom": "Halloween"
+  }
+ ],
+ "cadeauDuJour": {
+  "secondes": 150,
+  "minimum": 15,
+  "apresClients": 8
+ },
  "duel": {
   "duree": 60,
   "recharge": 150,

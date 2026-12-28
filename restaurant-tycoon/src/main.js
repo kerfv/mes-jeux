@@ -8,6 +8,7 @@ import * as sauve from './sauvegarde.js';
 
 const mobile = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 600;
 const app = {
+  installable: !window.claude && /^https?:/.test(location.protocol) && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone,
   enregistrer() { sauve.enregistrer(this.jeu.s); },
   qualite() { const q = this.jeu.s.reglages.qualite; this.auto = q === 'auto'; this.rendu.qualite(this.auto ? (mobile ? 'moyenne' : 'haute') : q); this.mesure = { t: 0, n: 0, repos: 2 }; },
   // Remplace toute la partie (import ou remise à zéro).
@@ -24,16 +25,19 @@ function demarrer(memoire) {
   const toile = document.getElementById('vue'); let etat = sauve.charger(); if (!etat && memoire?.s) { try { etat = sauve.reparer(memoire.s); } catch { /* ignore */ } }
   app.jeu = new Jeu(etat); app.son = new Son(app.jeu.s.reglages); app.son.pays = C.pays[app.jeu.s.pays].id; app.rendu = new Rendu(toile, app.jeu); app.rendu.son = (n) => app.son.jouer(n); app.ui = new Interface(app); app.rendu.toucher = (x, y) => app.ui.toucher(x, y); app.qualite();
   app.rendu.cibleEcran = () => { const r = document.getElementById('argent').getBoundingClientRect(); return { x: r.left + 26, y: r.top + 26 }; };
-  addEventListener('pointerdown', () => app.son.reveiller(), { capture: true }); window.claude?.hot?.snapshot?.(() => ({ s: app.jeu.s }));
+  for (const e of ['pointerdown', 'pointerup', 'touchend', 'click']) addEventListener(e, () => { if (app.son.c?.state !== 'running') app.son.reveiller(); }, { capture: true, passive: true }); // iPhone : le son ne démarre qu'au lever du doigt
+  addEventListener('contextmenu', (e) => { if (!e.target.closest('textarea')) e.preventDefault(); }); document.addEventListener('gesturestart', (e) => e.preventDefault());
+  toile.addEventListener('webglcontextrestored', () => { app.enregistrer(); if (sauve.stockageOk) location.reload(); }); window.claude?.hot?.snapshot?.(() => ({ s: app.jeu.s }));
   const retour = () => { const g = app.jeu.horsLigne(Date.now()); app.jeu.s.dernier = Date.now(); if (g) { if (g.sec > 180) app.ui.bienvenue(g); else app.jeu.gagner(g.montant); } }; if (etat) retour(); app.enregistrer();
   document.addEventListener('visibilitychange', () => { if (document.hidden) { app.enregistrer(); app.son.dormir(); } else { retour(); app.son.c && app.son.reveiller(); avant = performance.now(); } }); addEventListener('pagehide', () => app.enregistrer());
   let avant = performance.now(), tUi = 0, tSauve = 0; const boucle = (t) => {
-    requestAnimationFrame(boucle); const reel = Math.max(0, (t - avant) / 1000); avant = t; if (document.hidden) return; const dt = Math.min(0.1, reel);
+    requestAnimationFrame(boucle); if (t - avant < (app.jeu.s.reglages.eco ? 30 : 10)) return; // 60 images par seconde au plus, 30 en économie
+    const reel = Math.max(0, (t - avant) / 1000); avant = t; if (document.hidden) return; const dt = Math.min(0.1, reel);
     try {
       app.jeu.avancer(Math.min(0.25, reel)); const L = app.jeu.ev.splice(0); for (const e of L) { app.rendu.evenement(e); app.ui.evenement(e); } const n = app.rendu.maj(dt); if (n) app.ui.pieces(); app.ui.image(dt); tUi += dt; if (tUi > 0.16) { tUi = 0; app.ui.tic(); } tSauve += dt; if (tSauve > 5) { tSauve = 0; app.enregistrer(); }
     } catch (e) { if (!app.erreur) console.error(app.erreur = e); }
     // qualité automatique : on baisse d'un cran si l'image rame
-    const m = app.mesure; if (app.auto && m) { if (m.repos > 0) m.repos -= reel; else if (reel < 0.5) { m.t += reel; m.n++; if (m.t > 3) { const ms = m.t / m.n * 1000; if (ms > 27 && app.rendu.nomQ !== 'basse') { app.rendu.qualite(app.rendu.nomQ === 'haute' ? 'moyenne' : 'basse'); m.repos = 2; } m.t = m.n = 0; } } }
+    const m = app.mesure; if (app.auto && m) { if (m.repos > 0) m.repos -= reel; else if (reel < 0.5) { m.t += reel; m.n++; if (m.t > 3) { const ms = m.t / m.n * 1000; if (ms > (app.jeu.s.reglages.eco ? 42 : 27) && app.rendu.nomQ !== 'basse') { app.rendu.qualite(app.rendu.nomQ === 'haute' ? 'moyenne' : 'basse'); m.repos = 2; } m.t = m.n = 0; } } }
   };
   requestAnimationFrame((t) => { avant = t; boucle(t); requestAnimationFrame(() => { const c = document.getElementById('charge'); c.classList.add('fini'); setTimeout(() => c.remove(), 600); }); }); window.__rt = app;
 }
