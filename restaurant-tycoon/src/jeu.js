@@ -79,6 +79,7 @@ export class Jeu {
   tracer(a, pts, v, dir) { a.chemin = pts.map((p) => ({ x: p.x, z: p.z })); a.chemin.unshift({ x: a.px, z: a.pz }); a.seg = 0; a.v = v; a.lieu = null; a.vers = dir ?? a.vers; a.ralenti = 0; }
 
   bouger(a, dt) {
+    if (!this.s.tuto) dt *= 2; // la toute première vente va plus vite
     if (!a.chemin) return true;
     let reste = a.v * dt * (a.lent || 1);
     while (reste > 0) {
@@ -160,11 +161,14 @@ export class Jeu {
     pts.push(f); a.rang = i; this.tracer(a, pts, C.vitesses.client, f.dir);
   }
   avancerFile() { this.file.forEach((c, i) => { if (c.rang !== i) this.versFile(c, i); }); }
+  placeAuHasard() { // on remplit toute la salle, pas seulement les tables proches de la cuisine
+    const n = this.s.objets.table.n * 2, l = []; for (let i = 0; i < n; i++) if (!this.occPlace[i]) l.push(i); return l.length ? l[Math.floor(Math.random() * Math.min(l.length, 1 + l.length * 0.75))] : -1;
+  }
   placeLibre() { const n = this.s.objets.table.n * 2; for (let i = 0; i < n; i++) if (!this.occPlace[i]) return i; return -1; }
   clientEnCaisse() { const c = this.file[0]; return c && !c.chemin && c.rang === 0 && c.etat === 'file' ? c : null; }
 
   prendreCommande(c) {
-    const p = this.placeLibre(); c.pris = null;
+    const p = this.placeAuHasard(); c.pris = null;
     if (c.etat !== 'file' || p < 0) return;
     const pl = this.P.places[p]; this.occPlace[p] = c; c.place = pl; this.file.shift(); c.etat = 'versTable';
     c.lieu = { x: c.px, z: c.pz, noeuds: [this.P.bout] };
@@ -354,7 +358,7 @@ export class Jeu {
       if (a.commande && a.commande.etat === 'pret') return this.travailLivraison(a, a.commande);
       return;
     } else if (a.role === 'heros') {
-      if (this.actionSuivante) { const k = this.actionSuivante; this.actionSuivante = null; if (this.agirHeros(k)) return; }
+      if (this.actionSuivante) { const k = !this.s.tuto ? null : this.actionPossible() === 'servir' ? 'servir' : this.actionSuivante; this.actionSuivante = null; if (this.agirHeros(k)) return; }
       if (a.inactif > 1.2 && !a.chemin && a.lieu !== a.maison) { a.maison = this.lieuCaisse(); this.aller(a, a.maison, this.pas('heros')); }
       return;
     }

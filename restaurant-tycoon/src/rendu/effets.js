@@ -11,11 +11,11 @@ export class Vignettes {
     this.pos = at('iPos', 3); this.cou = at('iCol', 4); this.inf = at('iInf', 4); this.max = max; this.n = 0; g.instanceCount = 0;
     const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: additif ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { atlas: { value: atlas }, nb: { value: 10 } },
       vertexShader: `attribute vec3 iPos; attribute vec4 iCol; attribute vec4 iInf; varying vec4 vC; varying vec2 vU; varying vec2 vI;
-        void main(){ vC=iCol; vU=position.xy+0.5; vI=iInf.zw; vec4 p=viewMatrix*vec4(iPos,1.0); float c=cos(iInf.y),s=sin(iInf.y); vec2 q=mat2(c,s,-s,c)*position.xy; if(iInf.w==2.0) q.y*=1.5; p.xy+=q*iInf.x; gl_Position=projectionMatrix*p; if(iInf.w==1.0) gl_Position.z-=0.02*gl_Position.w; }`,
+        void main(){ vC=iCol; vU=position.xy+0.5; vI=iInf.zw; vec4 p=viewMatrix*vec4(iPos,1.0); float c=cos(iInf.y),s=sin(iInf.y); vec2 q=mat2(c,s,-s,c)*position.xy; if(iInf.w>1.5&&iInf.w<2.5) q.y*=1.5; p.xy+=q*iInf.x; gl_Position=projectionMatrix*p; if(iInf.w>0.5&&iInf.w<1.5) gl_Position.z-=0.02*gl_Position.w; }`,
       fragmentShader: `uniform sampler2D atlas; uniform float nb; varying vec4 vC; varying vec2 vU; varying vec2 vI;
-        void main(){ vec2 d=vU-0.5; if(vI.y==1.0){ vec2 u=(vec2(mod(vI.x,nb),nb-1.0-floor(vI.x/nb))+vU)/nb; vec4 t=texture2D(atlas,u); if(t.a<0.02) discard; gl_FragColor=vec4(t.rgb*vC.rgb,t.a*vC.a); }
-          else if(vI.y==2.0){ float w=0.42*(1.0-vU.y)*smoothstep(0.0,0.25,vU.y)+0.02; float a=smoothstep(w,w*0.2,abs(d.x))*smoothstep(1.0,0.5,vU.y); gl_FragColor=vec4(mix(vC.rgb,vec3(1.0,0.95,0.7),smoothstep(0.55,0.0,vU.y+abs(d.x))),a*vC.a); }
-          else if(vI.y==3.0){ float r=length(d)*2.0; float a=smoothstep(1.0,0.9,r)*smoothstep(0.68,0.78,r); float g=atan(d.x,d.y)/6.2832+0.5; a*=step(g,vI.x); gl_FragColor=vec4(vC.rgb,a*vC.a); }
+        void main(){ vec2 d=vU-0.5; if(vI.y>0.5&&vI.y<1.5){ float n=floor(vI.x+0.5); float r=floor((n+0.5)/nb); vec2 u=(vec2(n-r*nb,nb-1.0-r)+vU)/nb; vec4 t=texture2D(atlas,u); if(t.a<0.02) discard; gl_FragColor=vec4(t.rgb*vC.rgb,t.a*vC.a); }
+          else if(vI.y>1.5&&vI.y<2.5){ float w=0.42*(1.0-vU.y)*smoothstep(0.0,0.25,vU.y)+0.02; float a=smoothstep(w,w*0.2,abs(d.x))*smoothstep(1.0,0.5,vU.y); gl_FragColor=vec4(mix(vC.rgb,vec3(1.0,0.95,0.7),smoothstep(0.55,0.0,vU.y+abs(d.x))),a*vC.a); }
+          else if(vI.y>2.5){ float r=length(d)*2.0; float a=smoothstep(1.0,0.9,r)*smoothstep(0.68,0.78,r); float g=atan(d.x,d.y)/6.2832+0.5; a*=step(g,vI.x); gl_FragColor=vec4(vC.rgb,a*vC.a); }
           else { float a=smoothstep(0.5,0.0,length(d)); gl_FragColor=vec4(vC.rgb,a*a*vC.a); }
           #include <colorspace_fragment>
         }` });

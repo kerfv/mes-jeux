@@ -131,7 +131,7 @@ export const CONFIG = {
   // cout : prix pour passer À cette étape. colonnes x rangees = tables.
   etapes: [
     { id: 'stand', nom: 'Stand de hot-dogs', court: 'Stand', cout: 0, colonnes: 2, rangees: 1, passe: 3, file: 6, arrivee: 0.30, texte: 'Trois planches, une plaque, un grand rêve.' },
-    { id: 'burger', nom: 'Burger des années 50', court: 'Burger', cout: 1800, colonnes: 2, rangees: 2, passe: 4, file: 7, arrivee: 0.42, texte: 'Néons, damier et banquettes rouges.' },
+    { id: 'burger', nom: 'Burger des années 50', court: 'Burger', cout: 2600, colonnes: 2, rangees: 2, passe: 4, file: 7, arrivee: 0.42, texte: 'Néons, damier et banquettes rouges.' },
     { id: 'pizzeria', nom: 'Pizzeria du village', court: 'Pizzeria', cout: 90000, colonnes: 3, rangees: 2, passe: 5, file: 8, arrivee: 0.55, texte: 'Un four à bois et des oliviers.' },
     { id: 'sushi', nom: 'Maison de sushi', court: 'Sushi', cout: 4.5e6, colonnes: 3, rangees: 3, passe: 6, file: 9, arrivee: 0.70, texte: 'Bois sombre, lanternes et cerisier.' },
     { id: 'brasserie', nom: 'Grande brasserie', court: 'Brasserie', cout: 2.2e8, colonnes: 4, rangees: 3, passe: 7, file: 10, arrivee: 0.86, texte: 'Laiton, miroirs et nappes blanches.' },
@@ -177,7 +177,7 @@ export const CONFIG = {
   temps: {
     commande: 0.9, frigo: 0.45, preparation: 1.7, cuisson: 2.6, dressage: 0.45, service: 0.3,
     repas: 6.5, patienceFile: 55, patienceTable: 60, livraison: 9,
-    premierPlat: 0.45,       // la toute première commande cuit plus vite
+    premierPlat: 0.3,       // la toute première commande cuit plus vite
   },
   vitesses: { client: 2.3, personnel: 2.6, heros: 4.2, scooter: 9 },
   clientsMax: 44,
@@ -229,11 +229,11 @@ export const CONFIG = {
   // ---- Pays (nouvelle partie avec bonus permanent) ------------------------------
   pays: [
     { id: 'ville', difficulte: 1, nom: 'Ma ville', bonus: 1, cout: 0, texte: 'Là où tout commence.' },
-    { id: 'france', difficulte: 2, nom: 'France', bonus: 3, cout: 6e11, texte: 'Toits de zinc et tour de fer.' },
-    { id: 'italie', difficulte: 4, nom: 'Italie', bonus: 3, cout: 2.4e12, texte: 'Façades ocres et tour penchée.' },
-    { id: 'japon', difficulte: 9, nom: 'Japon', bonus: 3, cout: 1e13, texte: 'Volcan enneigé et cerisiers.' },
-    { id: 'mexique', difficulte: 20, nom: 'Mexique', bonus: 3, cout: 4e13, texte: 'Couleurs vives et pyramide.' },
-    { id: 'espace', difficulte: 50, nom: 'Espace', bonus: 4, cout: 1.6e14, texte: 'Un petit pas, un grand menu.' },
+    { id: 'france', difficulte: 6, nom: 'France', bonus: 3, cout: 2e11, texte: 'Toits de zinc et tour de fer.' },
+    { id: 'italie', difficulte: 24, nom: 'Italie', bonus: 3, cout: 1e12, texte: 'Façades ocres et tour penchée.' },
+    { id: 'japon', difficulte: 90, nom: 'Japon', bonus: 3, cout: 5e12, texte: 'Volcan enneigé et cerisiers.' },
+    { id: 'mexique', difficulte: 330, nom: 'Mexique', bonus: 3, cout: 2.5e13, texte: 'Couleurs vives et pyramide.' },
+    { id: 'espace', difficulte: 1500, nom: 'Espace', bonus: 4, cout: 1.2e14, texte: 'Un petit pas, un grand menu.' },
   ],
   apresEspace: { bonus: 3, coutX: 3 },   // après l'espace, on peut repartir dans le pays de son choix
 

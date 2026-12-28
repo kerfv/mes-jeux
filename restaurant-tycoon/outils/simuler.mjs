@@ -5,7 +5,7 @@ import * as eco from '../src/economie.js';
 const MIN = +process.argv[2] || 60; let g = +process.argv[3] || 1; const bref = process.argv[4] === 'bref';
 Math.random = () => { g |= 0; g = (g + 0x6d2b79f5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const j = new Jeu(null), log = [], mn = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-let t = 0, dernier = 0, pire = 0, pireA = 0, tapT = 0.8, achT = 0, premier = null, ch = 0, paires = 0, coince = 0; const attentes = [];
+let pire1 = 0, pire1A = 0, t = 0, dernier = 0, pire = 0, pireA = 0, tapT = 0.8, achT = 0, premier = null, ch = 0, paires = 0, coince = 0; const attentes = [];
 const vus = new Map(); let voyages = 0; const debut = {};
 while (t < MIN * 60) {
   j.avancer(0.05); t += 0.05; const s = j.s;
@@ -31,7 +31,7 @@ while (t < MIN * 60) {
       const o = j.objectif(); if (o && j.peut(o.cout) && o.t !== 'etape') a = o;
       else a = l.find((q) => j.peut(q.cout) && (manque || q.cout < but * 0.06 || (eta > 240 && q.cout < but * 0.35)) && q.cout < (o?.cout ?? 1e99) * 0.5) || null;
     }
-    if (a && j.acheter(a)) { if (premier === null) premier = t; attentes.push(t - dernier); if (t - dernier > pire) { pire = t - dernier; pireA = t; } dernier = t; }
+    if (a && j.acheter(a)) { if (premier === null) premier = t; attentes.push(t - dernier); if (t < 3600 && t - dernier > pire1) { pire1 = t - dernier; pire1A = t; } if (t - dernier > pire) { pire = t - dernier; pireA = t; } dernier = t; }
   }
   if (++ch % 10 === 0) {
     const M = j.tousMobiles().filter((a) => !a.assis && !a.cache && !a.roule);
@@ -42,7 +42,7 @@ while (t < MIN * 60) {
   if (!bref && t % 300 < 0.05) log.push(`   ${mn(t)} argent ${eco.format(s.argent)}  ${eco.format(s.taux * 60)}/min  servis ${s.stats.servis}  clients ${j.clients.length} file ${j.file.length}  mécontents ${s.stats.mecontents} série ${s.serie}`);
 }
 const s = j.s; console.log(log.join('\n'));
-console.log(`\n1er achat : ${premier?.toFixed(1)} s | plus longue attente entre 2 achats : ${pire.toFixed(0)} s (à ${mn(pireA)}) | achats : ${attentes.length}`);
+console.log(`\n1er achat : ${premier?.toFixed(1)} s | plus longue attente entre 2 achats : ${pire.toFixed(0)} s (à ${mn(pireA)}) | première heure : ${pire1.toFixed(0)} s (à ${mn(pire1A)}) | achats : ${attentes.length}`);
 console.log(`servis ${s.stats.servis}, livrés ${s.stats.livres}, mécontents ${s.stats.mecontents}, étoiles ${s.etoiles}, ligue ${s.ligue}, missions ${s.missionsFaites}, succès ${Object.keys(s.succes).length}, duels ${s.stats.duels}, géantes ${s.stats.geantes}, cœurs ${s.stats.coeurs}`);
 console.log(`blocages : ${coince} | superpositions (<25 cm) : ${(paires / (ch / 10)).toFixed(3)} paire en moyenne par image`);
 if (coince) process.exitCode = 1;

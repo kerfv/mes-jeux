@@ -61,7 +61,7 @@ export function creerPlan(etape) {
   for (let k = 0; k < 14; k++) P.file.push({ x: xFile + 0.55 + k * 0.82, z: P.zTrottoir, dir: -Math.PI / 2 });
   P.file.length = E.file;
   P.caisseServ = { x: xFile - 0.95, z: zS - 0.12 };
-  P.scooters = []; for (let i = 0; i < n('livreur'); i++) P.scooters.push({ x: P.colX[0] - 1.1 - i * 1.15, z: P.zScooter });
+  P.scooters = []; for (let i = 0; i < n('livreur'); i++) P.scooters.push({ x: P.colX[0] - 1.1 - i * 1.6, z: P.zScooter });
   P.rueG = -30; P.rueD = 30;
 
   // Graphe de la salle : croisements d'allées, portes, passage vers la cuisine.

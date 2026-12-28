@@ -22,7 +22,7 @@
    "id": "burger",
    "nom": "Burger des années 50",
    "court": "Burger",
-   "cout": 1800,
+   "cout": 2600,
    "colonnes": 2,
    "rangees": 2,
    "passe": 4,
@@ -1260,7 +1260,7 @@
   "patienceFile": 55,
   "patienceTable": 60,
   "livraison": 9,
-  "premierPlat": 0.45
+  "premierPlat": 0.3
  },
  "vitesses": {
   "client": 2.3,
@@ -1469,42 +1469,42 @@
   },
   {
    "id": "france",
-   "difficulte": 2,
+   "difficulte": 6,
    "nom": "France",
    "bonus": 3,
-   "cout": 600000000000,
+   "cout": 200000000000,
    "texte": "Toits de zinc et tour de fer."
   },
   {
    "id": "italie",
-   "difficulte": 4,
+   "difficulte": 24,
    "nom": "Italie",
    "bonus": 3,
-   "cout": 2400000000000,
+   "cout": 1000000000000,
    "texte": "Façades ocres et tour penchée."
   },
   {
    "id": "japon",
-   "difficulte": 9,
+   "difficulte": 90,
    "nom": "Japon",
    "bonus": 3,
-   "cout": 10000000000000,
+   "cout": 5000000000000,
    "texte": "Volcan enneigé et cerisiers."
   },
   {
    "id": "mexique",
-   "difficulte": 20,
+   "difficulte": 330,
    "nom": "Mexique",
    "bonus": 3,
-   "cout": 40000000000000,
+   "cout": 25000000000000,
    "texte": "Couleurs vives et pyramide."
   },
   {
    "id": "espace",
-   "difficulte": 50,
+   "difficulte": 1500,
    "nom": "Espace",
    "bonus": 4,
-   "cout": 160000000000000,
+   "cout": 120000000000000,
    "texte": "Un petit pas, un grand menu."
   }
  ],
