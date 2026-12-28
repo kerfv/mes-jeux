@@ -1,0 +1,1525 @@
+{
+  "version": 1,
+  "etagesMax": 100,
+  "hauteurEtageMetres": 4,
+  "construction": {
+    "base": 50,
+    "croissance": {
+      "debut": 2.5,
+      "fin": 1.304,
+      "vitesse": 6
+    }
+  },
+  "gain": {
+    "base": 2,
+    "vueParEtage": 1.2835
+  },
+  "amelioration": {
+    "ratio": 0.69,
+    "croissance": 1.1495,
+    "niveauMax": 100,
+    "paliers": [
+      {
+        "niveau": 10,
+        "multiplie": 2,
+        "nom": "Rénové"
+      },
+      {
+        "niveau": 25,
+        "multiplie": 2,
+        "nom": "Chic"
+      },
+      {
+        "niveau": 50,
+        "multiplie": 3,
+        "nom": "Néon"
+      },
+      {
+        "niveau": 100,
+        "multiplie": 4,
+        "nom": "Légende dorée"
+      }
+    ]
+  },
+  "clic": {
+    "base": 5,
+    "partDuRevenu": 0.05
+  },
+  "caisse": {
+    "capaciteSecondes": 45
+  },
+  "types": [
+    {
+      "id": "boulangerie",
+      "nom": "Boulangerie",
+      "debloque": 0,
+      "prix": 1,
+      "gain": 1,
+      "pointe": "matin",
+      "phrase": "Ça sent bon le pain chaud."
+    },
+    {
+      "id": "cafe",
+      "nom": "Café",
+      "debloque": 2,
+      "prix": 1.3,
+      "gain": 1.42,
+      "pointe": "matin",
+      "phrase": "Un expresso avec vue."
+    },
+    {
+      "id": "restaurant",
+      "nom": "Restaurant",
+      "debloque": 6,
+      "prix": 1.7,
+      "gain": 2.05,
+      "pointe": "midi",
+      "phrase": "Le chef vise une étoile."
+    },
+    {
+      "id": "boutique",
+      "nom": "Boutique",
+      "debloque": 11,
+      "prix": 2.2,
+      "gain": 2.9,
+      "pointe": "midi",
+      "phrase": "La mode prend de la hauteur."
+    },
+    {
+      "id": "sport",
+      "nom": "Salle de sport",
+      "debloque": 18,
+      "prix": 2.9,
+      "gain": 4.1,
+      "pointe": "soir",
+      "phrase": "Des squats au-dessus des toits."
+    },
+    {
+      "id": "bureaux",
+      "nom": "Bureaux",
+      "debloque": 26,
+      "prix": 3.8,
+      "gain": 5.8,
+      "pointe": "midi",
+      "phrase": "Réunion à 15 h, sieste à 16 h."
+    },
+    {
+      "id": "cinema",
+      "nom": "Cinéma",
+      "debloque": 35,
+      "prix": 5,
+      "gain": 8.2,
+      "pointe": "soir",
+      "phrase": "Pop-corn à volonté."
+    },
+    {
+      "id": "hotel",
+      "nom": "Hôtel",
+      "debloque": 45,
+      "prix": 6.5,
+      "gain": 11.5,
+      "pointe": "nuit",
+      "phrase": "Chambre avec vue sur les nuages."
+    },
+    {
+      "id": "piscine",
+      "nom": "Piscine",
+      "debloque": 56,
+      "prix": 8.5,
+      "gain": 16,
+      "pointe": "soir",
+      "phrase": "Le plongeoir le plus haut du monde."
+    },
+    {
+      "id": "laboratoire",
+      "nom": "Laboratoire",
+      "debloque": 67,
+      "prix": 11,
+      "gain": 22.5,
+      "pointe": "nuit",
+      "phrase": "Ça bouillonne, tout est normal."
+    },
+    {
+      "id": "heliport",
+      "nom": "Héliport",
+      "debloque": 78,
+      "prix": 14,
+      "gain": 31,
+      "pointe": "matin",
+      "phrase": "Les embouteillages, c’est fini."
+    },
+    {
+      "id": "station",
+      "nom": "Station spatiale",
+      "debloque": 89,
+      "prix": 18,
+      "gain": 44,
+      "pointe": "nuit",
+      "phrase": "Prochain arrêt : les étoiles."
+    }
+  ],
+  "managers": {
+    "grades": [
+      {
+        "nom": "Gérant",
+        "prix": 9,
+        "effet": "Encaisse tout, tout seul"
+      },
+      {
+        "nom": "Directeur",
+        "prix": 1500,
+        "effet": "Gains du commerce ×2",
+        "multiplie": 2
+      },
+      {
+        "nom": "Légende",
+        "prix": 600000,
+        "effet": "Gains ×3 et améliore tout seul",
+        "multiplie": 3,
+        "auto": true
+      }
+    ],
+    "partAuto": 0.04,
+    "noms": [
+      "Odile Levain",
+      "Marco Presso",
+      "Gustave Marmite",
+      "Coco Vitrine",
+      "Max Haltère",
+      "Sylvie Tableur",
+      "Stan Bobine",
+      "Édith Oreiller",
+      "Nino Plouf",
+      "Dr Éva Bulle",
+      "Capitaine Rotor",
+      "Luna Orbite"
+    ]
+  },
+  "voisinage": {
+    "bonus": 0.3,
+    "amis": [
+      [
+        "boulangerie",
+        "cafe",
+        "Petit déjeuner"
+      ],
+      [
+        "cafe",
+        "bureaux",
+        "Pause café"
+      ],
+      [
+        "cafe",
+        "boutique",
+        "Lèche-vitrine"
+      ],
+      [
+        "restaurant",
+        "cafe",
+        "Café gourmand"
+      ],
+      [
+        "restaurant",
+        "cinema",
+        "Dîner et film"
+      ],
+      [
+        "restaurant",
+        "hotel",
+        "Demi-pension"
+      ],
+      [
+        "boutique",
+        "restaurant",
+        "Journée shopping"
+      ],
+      [
+        "boutique",
+        "sport",
+        "Tenue de sport"
+      ],
+      [
+        "sport",
+        "bureaux",
+        "Pause active"
+      ],
+      [
+        "bureaux",
+        "cinema",
+        "Sortie d’équipe"
+      ],
+      [
+        "cinema",
+        "hotel",
+        "Tapis rouge"
+      ],
+      [
+        "hotel",
+        "piscine",
+        "Grand spa"
+      ],
+      [
+        "sport",
+        "piscine",
+        "Triathlon"
+      ],
+      [
+        "piscine",
+        "laboratoire",
+        "Eau intelligente"
+      ],
+      [
+        "bureaux",
+        "laboratoire",
+        "Start-up"
+      ],
+      [
+        "hotel",
+        "heliport",
+        "Arrivée de star"
+      ],
+      [
+        "laboratoire",
+        "heliport",
+        "Drones livreurs"
+      ],
+      [
+        "laboratoire",
+        "station",
+        "Programme spatial"
+      ],
+      [
+        "heliport",
+        "station",
+        "Rampe de lancement"
+      ]
+    ]
+  },
+  "journee": {
+    "dureeSecondes": 240,
+    "bonusPointe": 1.5,
+    "moments": [
+      {
+        "id": "matin",
+        "nom": "Matin",
+        "debut": 0
+      },
+      {
+        "id": "midi",
+        "nom": "Midi",
+        "debut": 0.25
+      },
+      {
+        "id": "soir",
+        "nom": "Soir",
+        "debut": 0.5
+      },
+      {
+        "id": "nuit",
+        "nom": "Nuit",
+        "debut": 0.75
+      }
+    ]
+  },
+  "pose": {
+    "bonus": 0.1,
+    "bonusSerie": 0.05,
+    "serieMax": 4,
+    "fenetre": 0.17
+  },
+  "ascenseur": {
+    "recharge": 100,
+    "secondesDeRevenu": 15,
+    "etagesMin": 3
+  },
+  "souvenirs": {
+    "bonusParTour": 0.1
+  },
+  "rares": {
+    "chance": 0.055,
+    "garantie": 16,
+    "partVille": 0.18,
+    "multiplie": 3,
+    "bonusCollection": 0.03,
+    "liste": [
+      {
+        "id": "r_boulangerie",
+        "type": "boulangerie",
+        "nom": "Boulangerie de minuit"
+      },
+      {
+        "id": "r_cafe",
+        "type": "cafe",
+        "nom": "Café des chats"
+      },
+      {
+        "id": "r_restaurant",
+        "type": "restaurant",
+        "nom": "Restaurant sous-marin"
+      },
+      {
+        "id": "r_boutique",
+        "type": "boutique",
+        "nom": "Boutique magique"
+      },
+      {
+        "id": "r_sport",
+        "type": "sport",
+        "nom": "Salle antigravité"
+      },
+      {
+        "id": "r_bureaux",
+        "type": "bureaux",
+        "nom": "Bureaux-jungle"
+      },
+      {
+        "id": "r_cinema",
+        "type": "cinema",
+        "nom": "Cinéma sous les étoiles"
+      },
+      {
+        "id": "r_hotel",
+        "type": "hotel",
+        "nom": "Hôtel de glace"
+      },
+      {
+        "id": "r_piscine",
+        "type": "piscine",
+        "nom": "Lagon volcanique"
+      },
+      {
+        "id": "r_laboratoire",
+        "type": "laboratoire",
+        "nom": "Labo à dinosaures"
+      },
+      {
+        "id": "r_heliport",
+        "type": "heliport",
+        "nom": "Port à dirigeables"
+      },
+      {
+        "id": "r_station",
+        "type": "station",
+        "nom": "Ambassade alien"
+      },
+      {
+        "id": "v_paris",
+        "ville": 0,
+        "nom": "Cabaret du Moulin"
+      },
+      {
+        "id": "v_newyork",
+        "ville": 1,
+        "nom": "Club de jazz"
+      },
+      {
+        "id": "v_tokyo",
+        "ville": 2,
+        "nom": "Jardin zen"
+      },
+      {
+        "id": "v_dubai",
+        "ville": 3,
+        "nom": "Oasis suspendue"
+      },
+      {
+        "id": "v_lune",
+        "ville": 4,
+        "nom": "Serre lunaire"
+      },
+      {
+        "id": "s_secret",
+        "secret": true,
+        "nom": "Jardin secret",
+        "indice": "Réussis 25 poses parfaites"
+      }
+    ],
+    "secretPoses": 25
+  },
+  "villes": [
+    {
+      "id": "paris",
+      "nom": "Paris",
+      "couts": 1,
+      "bonus": 6,
+      "atout": null,
+      "atoutTexte": "Ville de départ"
+    },
+    {
+      "id": "newyork",
+      "nom": "New York",
+      "couts": 20,
+      "bonus": 7,
+      "atout": {
+        "types": [
+          "bureaux",
+          "cinema",
+          "restaurant"
+        ],
+        "multiplie": 2
+      },
+      "atoutTexte": "Restaurants, bureaux et cinémas ×2"
+    },
+    {
+      "id": "tokyo",
+      "nom": "Tokyo",
+      "couts": 100,
+      "bonus": 8,
+      "atout": {
+        "moment": "nuit",
+        "multiplie": 2
+      },
+      "atoutTexte": "Tous les gains ×2 la nuit"
+    },
+    {
+      "id": "dubai",
+      "nom": "Dubaï",
+      "couts": 1800,
+      "bonus": 9,
+      "atout": {
+        "types": [
+          "boutique",
+          "hotel",
+          "piscine"
+        ],
+        "multiplie": 2.5
+      },
+      "atoutTexte": "Boutiques, hôtels et piscines ×2,5"
+    },
+    {
+      "id": "lune",
+      "nom": "La Lune",
+      "couts": 22000,
+      "bonus": 10,
+      "atout": {
+        "types": [
+          "cafe",
+          "laboratoire",
+          "station"
+        ],
+        "multiplie": 3
+      },
+      "atoutTexte": "Cafés, laboratoires et stations ×3"
+    }
+  ],
+  "premierEtageOffert": true,
+  "tourDuMonde": {
+    "couts": 130000
+  },
+  "evenements": {
+    "premier": 70,
+    "intervalle": [
+      75,
+      135
+    ],
+    "liste": [
+      {
+        "id": "vip",
+        "nom": "Client VIP",
+        "poids": 4,
+        "duree": 25,
+        "etagesMin": 2,
+        "secondes": 40,
+        "chancePlan": 0.25,
+        "texte": "Une star visite ta tour. Touche-la !"
+      },
+      {
+        "id": "or",
+        "nom": "Livraison en or",
+        "poids": 4,
+        "duree": 22,
+        "etagesMin": 1,
+        "multiplie": 4,
+        "dureeBonus": 25,
+        "texte": "Un drone doré passe. Attrape-le !"
+      },
+      {
+        "id": "tempete",
+        "nom": "Tempête",
+        "poids": 3,
+        "duree": 32,
+        "etagesMin": 5,
+        "secondes": 10,
+        "multiplie": 2,
+        "dureeBonus": 40,
+        "texte": "Répare les étages en panne !"
+      },
+      {
+        "id": "touristes",
+        "nom": "Bus de touristes",
+        "poids": 3,
+        "duree": 15,
+        "etagesMin": 3,
+        "multiplieClic": 8,
+        "texte": "Touche la tour le plus vite possible !"
+      },
+      {
+        "id": "fete",
+        "nom": "Fête",
+        "poids": 5,
+        "duree": 30,
+        "etagesMin": 6,
+        "touches": 5,
+        "secondes": 8,
+        "multiplie": 3,
+        "dureeBonus": 30,
+        "texte": ""
+      }
+    ]
+  },
+  "fetes": [
+    {
+      "effet": "artifice",
+      "nom": "Feu d’artifice",
+      "texte": "Touche les 5 fusées pour les lancer !",
+      "fin": "Quel bouquet final !"
+    },
+    {
+      "effet": "parade",
+      "nom": "Grande parade",
+      "texte": "Attrape les 5 ballons !",
+      "fin": "New York t’applaudit !"
+    },
+    {
+      "effet": "petales",
+      "nom": "Fête des cerisiers",
+      "texte": "Cueille les 5 fleurs !",
+      "fin": "La tour est toute fleurie !"
+    },
+    {
+      "effet": "sable",
+      "nom": "Tempête de sable",
+      "texte": "Souffle le sable des 5 étages !",
+      "fin": "La tour brille à nouveau !"
+    },
+    {
+      "effet": "etoiles",
+      "nom": "Pluie d’étoiles filantes",
+      "texte": "Attrape les 5 étoiles !",
+      "fin": "Tous les vœux sont faits !"
+    }
+  ],
+  "decor": {
+    "couleurs": [
+      {
+        "id": "ocean",
+        "nom": "Océan",
+        "prix": 4,
+        "tons": [
+          14217460,
+          2071505,
+          1459822,
+          11069695
+        ]
+      },
+      {
+        "id": "bonbon",
+        "nom": "Bonbon",
+        "prix": 4,
+        "tons": [
+          16765411,
+          16736162,
+          8081315,
+          14021631
+        ]
+      },
+      {
+        "id": "foret",
+        "nom": "Forêt",
+        "prix": 5,
+        "tons": [
+          15655876,
+          5938763,
+          3104058,
+          13496004
+        ]
+      },
+      {
+        "id": "couchant",
+        "nom": "Couchant",
+        "prix": 5,
+        "tons": [
+          16767416,
+          16739146,
+          9056082,
+          16770761
+        ]
+      },
+      {
+        "id": "neige",
+        "nom": "Neige",
+        "prix": 6,
+        "tons": [
+          16777215,
+          9425151,
+          6981304,
+          14874111
+        ]
+      },
+      {
+        "id": "chocolat",
+        "nom": "Chocolat",
+        "prix": 6,
+        "tons": [
+          10118724,
+          15980968,
+          4401179,
+          16771529
+        ]
+      },
+      {
+        "id": "minuit",
+        "nom": "Minuit",
+        "prix": 8,
+        "tons": [
+          4147064,
+          5759192,
+          1514296,
+          12175615
+        ]
+      },
+      {
+        "id": "or",
+        "nom": "Tout en or",
+        "prix": 20,
+        "tons": [
+          16766826,
+          16773560,
+          11762194,
+          16774095
+        ]
+      }
+    ],
+    "toits": [
+      {
+        "id": "mansarde",
+        "nom": "Parisien",
+        "prix": 3
+      },
+      {
+        "id": "jardin",
+        "nom": "Jardin",
+        "prix": 4
+      },
+      {
+        "id": "dome",
+        "nom": "Dôme",
+        "prix": 4
+      },
+      {
+        "id": "reservoir",
+        "nom": "Château d’eau",
+        "prix": 4
+      },
+      {
+        "id": "gradins",
+        "nom": "Gradins",
+        "prix": 5
+      },
+      {
+        "id": "fleche",
+        "nom": "Flèche",
+        "prix": 5
+      },
+      {
+        "id": "antenne",
+        "nom": "Antenne",
+        "prix": 5
+      },
+      {
+        "id": "pagode",
+        "nom": "Pagode",
+        "prix": 8
+      },
+      {
+        "id": "voile",
+        "nom": "Voile",
+        "prix": 8
+      },
+      {
+        "id": "couronne",
+        "nom": "Couronne",
+        "prix": 12
+      }
+    ]
+  },
+  "horsLigne": {
+    "heuresMax": 8,
+    "part": 0.4,
+    "minimumSecondes": 60
+  },
+  "atelier": [
+    {
+      "id": "clic",
+      "nom": "Gants en or",
+      "effet": "Clics +50 %",
+      "max": 10,
+      "prix": 2,
+      "hausse": 1.45,
+      "valeur": 0.5
+    },
+    {
+      "id": "gains",
+      "nom": "Bonne réputation",
+      "effet": "Tous les gains +10 %",
+      "max": 20,
+      "prix": 3,
+      "hausse": 1.32,
+      "valeur": 0.1
+    },
+    {
+      "id": "prix",
+      "nom": "Béton malin",
+      "effet": "Étages −3 %",
+      "max": 10,
+      "prix": 4,
+      "hausse": 1.45,
+      "valeur": 0.03
+    },
+    {
+      "id": "chance",
+      "nom": "Architecte rêveur",
+      "effet": "Étages rares +1,5 %",
+      "max": 5,
+      "prix": 5,
+      "hausse": 1.7,
+      "valeur": 0.015
+    },
+    {
+      "id": "ascenseur",
+      "nom": "Ascenseur turbo",
+      "effet": "Recharge −8 s",
+      "max": 6,
+      "prix": 4,
+      "hausse": 1.5,
+      "valeur": 8
+    },
+    {
+      "id": "pose",
+      "nom": "Grutier expert",
+      "effet": "Pose parfaite plus facile",
+      "max": 5,
+      "prix": 3,
+      "hausse": 1.5,
+      "valeur": 0.03
+    },
+    {
+      "id": "nuit",
+      "nom": "Équipe de nuit",
+      "effet": "Gains hors ligne +10 %",
+      "max": 6,
+      "prix": 3,
+      "hausse": 1.45,
+      "valeur": 0.1
+    },
+    {
+      "id": "depart",
+      "nom": "Valise pleine",
+      "effet": "Commence la ville avec +2 étages",
+      "max": 5,
+      "prix": 6,
+      "hausse": 1.7,
+      "valeur": 2
+    }
+  ],
+  "rivaux": [
+    {
+      "nom": "Tour Escargot",
+      "minutes": 420,
+      "forme": 0.8,
+      "couleur": "#8fae5d"
+    },
+    {
+      "nom": "Baron Béton",
+      "minutes": 270,
+      "forme": 0.85,
+      "couleur": "#9aa3ad"
+    },
+    {
+      "nom": "Kiki Tower",
+      "minutes": 200,
+      "forme": 0.62,
+      "couleur": "#ff7fb0"
+    },
+    {
+      "nom": "Frères Parpaing",
+      "minutes": 165,
+      "forme": 0.8,
+      "couleur": "#d9793f"
+    },
+    {
+      "nom": "Robo-Bâtisseur",
+      "minutes": 135,
+      "forme": 0.95,
+      "couleur": "#4fc3e8"
+    }
+  ],
+  "rivauxEtoiles": 2,
+  "missions": {
+    "actives": 3,
+    "etoiles": 1,
+    "secondesDeRevenu": 25,
+    "modeles": [
+      {
+        "stat": "clics",
+        "texte": "Touche la tour {n} fois",
+        "cibles": [
+          40,
+          60,
+          90
+        ]
+      },
+      {
+        "stat": "ameliorations",
+        "texte": "Achète {n} améliorations",
+        "cibles": [
+          15,
+          30,
+          60,
+          100
+        ]
+      },
+      {
+        "stat": "construits",
+        "texte": "Construis {n} étages",
+        "cibles": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "stat": "parfaits",
+        "texte": "Réussis {n} poses parfaites",
+        "cibles": [
+          1,
+          2,
+          3
+        ],
+        "etagesMin": 3
+      },
+      {
+        "stat": "ascenseurs",
+        "texte": "Lance l’ascenseur musical {n} fois",
+        "cibles": [
+          1,
+          2,
+          3
+        ],
+        "etagesMin": 4
+      },
+      {
+        "stat": "paliers",
+        "texte": "Fais changer {n} décors",
+        "cibles": [
+          1,
+          2,
+          4
+        ],
+        "etagesMin": 3
+      },
+      {
+        "stat": "voisins",
+        "texte": "Crée {n} bons voisinages",
+        "cibles": [
+          1,
+          2,
+          3
+        ],
+        "etagesMin": 4
+      },
+      {
+        "stat": "evenements",
+        "texte": "Réussis {n} événements",
+        "cibles": [
+          1,
+          2,
+          3
+        ],
+        "etagesMin": 3
+      },
+      {
+        "stat": "gagne",
+        "texte": "Gagne {n} pièces",
+        "secondes": [
+          150,
+          240,
+          400
+        ],
+        "etagesMin": 4
+      }
+    ]
+  },
+  "objectifs": [
+    {
+      "texte": "Touche le terrain pour gagner tes premières pièces",
+      "but": {
+        "stat": "clics",
+        "n": 5
+      },
+      "pieces": 25
+    },
+    {
+      "texte": "Construis ta boulangerie",
+      "but": {
+        "etages": 1
+      },
+      "pieces": 35
+    },
+    {
+      "texte": "Améliore ta boulangerie au niveau 3",
+      "but": {
+        "niveau": 3
+      },
+      "pieces": 40
+    },
+    {
+      "texte": "Construis un 2e étage",
+      "but": {
+        "etages": 2
+      },
+      "pieces": 60
+    },
+    {
+      "texte": "Ouvre ton premier café",
+      "but": {
+        "type": "cafe",
+        "n": 1
+      },
+      "pieces": 120
+    },
+    {
+      "texte": "Engage un gérant : il encaisse à ta place",
+      "but": {
+        "managers": 1
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Amène un étage au niveau 10 : son décor change",
+      "but": {
+        "niveau": 10
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Monte jusqu’à 6 étages",
+      "but": {
+        "etages": 6
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Lance l’ascenseur musical",
+      "but": {
+        "stat": "ascenseurs",
+        "n": 1
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Ouvre un restaurant",
+      "but": {
+        "type": "restaurant",
+        "n": 1
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Réussis une pose parfaite avec la grue",
+      "but": {
+        "stat": "parfaits",
+        "n": 1
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Achète un bonus à l’atelier",
+      "but": {
+        "stat": "atelier",
+        "n": 1
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Atteins 10 étages",
+      "but": {
+        "etages": 10
+      },
+      "etoiles": 2
+    },
+    {
+      "texte": "Pose deux commerces amis l’un sur l’autre",
+      "but": {
+        "stat": "voisins",
+        "n": 1
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Amène un étage au niveau 25",
+      "but": {
+        "niveau": 25
+      },
+      "etoiles": 2
+    },
+    {
+      "texte": "Ouvre une boutique",
+      "but": {
+        "type": "boutique",
+        "n": 1
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Engage 4 gérants",
+      "but": {
+        "managers": 4
+      },
+      "etoiles": 2
+    },
+    {
+      "texte": "Dépasse la Tour Escargot : 18 étages",
+      "but": {
+        "etages": 18
+      },
+      "etoiles": 2
+    },
+    {
+      "texte": "Ouvre une salle de sport",
+      "but": {
+        "type": "sport",
+        "n": 1
+      },
+      "etoiles": 1
+    },
+    {
+      "texte": "Atteins 25 étages : tu touches les nuages",
+      "but": {
+        "etages": 25
+      },
+      "etoiles": 3
+    },
+    {
+      "texte": "Amène un étage au niveau 50 : place aux néons",
+      "but": {
+        "niveau": 50
+      },
+      "etoiles": 3
+    },
+    {
+      "texte": "Atteins 35 étages et débloque le cinéma",
+      "but": {
+        "etages": 35
+      },
+      "etoiles": 3
+    },
+    {
+      "texte": "Atteins 45 étages et débloque l’hôtel",
+      "but": {
+        "etages": 45
+      },
+      "etoiles": 3
+    },
+    {
+      "texte": "Atteins 56 étages et débloque la piscine",
+      "but": {
+        "etages": 56
+      },
+      "etoiles": 4
+    },
+    {
+      "texte": "Amène un étage au niveau 100 : légende dorée",
+      "but": {
+        "niveau": 100
+      },
+      "etoiles": 5
+    },
+    {
+      "texte": "Atteins 67 étages et débloque le laboratoire",
+      "but": {
+        "etages": 67
+      },
+      "etoiles": 4
+    },
+    {
+      "texte": "Atteins 78 étages : tu entres dans l’espace",
+      "but": {
+        "etages": 78
+      },
+      "etoiles": 5
+    },
+    {
+      "texte": "Atteins 89 étages et débloque la station",
+      "but": {
+        "etages": 89
+      },
+      "etoiles": 5
+    },
+    {
+      "texte": "Atteins 100 étages",
+      "but": {
+        "etages": 100
+      },
+      "etoiles": 10
+    }
+  ],
+  "succesBonus": 0.01,
+  "succes": [
+    {
+      "id": "clics100",
+      "stat": "clics",
+      "n": 100,
+      "nom": "Petits doigts",
+      "desc": "Touche la tour 100 fois",
+      "etoiles": 1
+    },
+    {
+      "id": "clics1000",
+      "stat": "clics",
+      "n": 1000,
+      "nom": "Doigts de fée",
+      "desc": "Touche la tour 1 000 fois",
+      "etoiles": 2
+    },
+    {
+      "id": "clics5000",
+      "stat": "clics",
+      "n": 5000,
+      "nom": "Marteau-piqueur",
+      "desc": "Touche la tour 5 000 fois",
+      "etoiles": 4
+    },
+    {
+      "id": "construitsTotal5",
+      "stat": "construitsTotal",
+      "n": 5,
+      "nom": "Maison de ville",
+      "desc": "Construis 5 étages",
+      "etoiles": 1
+    },
+    {
+      "id": "construitsTotal25",
+      "stat": "construitsTotal",
+      "n": 25,
+      "nom": "Immeuble",
+      "desc": "Construis 25 étages",
+      "etoiles": 2
+    },
+    {
+      "id": "construitsTotal50",
+      "stat": "construitsTotal",
+      "n": 50,
+      "nom": "Gratte-ciel",
+      "desc": "Construis 50 étages",
+      "etoiles": 3
+    },
+    {
+      "id": "construitsTotal100",
+      "stat": "construitsTotal",
+      "n": 100,
+      "nom": "Gratte-espace",
+      "desc": "Construis 100 étages",
+      "etoiles": 5
+    },
+    {
+      "id": "construitsTotal300",
+      "stat": "construitsTotal",
+      "n": 300,
+      "nom": "Bâtisseur de mondes",
+      "desc": "Construis 300 étages",
+      "etoiles": 8
+    },
+    {
+      "id": "ameliorations50",
+      "stat": "ameliorations",
+      "n": 50,
+      "nom": "Bricoleur",
+      "desc": "Achète 50 améliorations",
+      "etoiles": 1
+    },
+    {
+      "id": "ameliorations500",
+      "stat": "ameliorations",
+      "n": 500,
+      "nom": "Rénovateur",
+      "desc": "Achète 500 améliorations",
+      "etoiles": 2
+    },
+    {
+      "id": "ameliorations2500",
+      "stat": "ameliorations",
+      "n": 2500,
+      "nom": "Perfectionniste",
+      "desc": "Achète 2 500 améliorations",
+      "etoiles": 4
+    },
+    {
+      "id": "niveauMax25",
+      "stat": "niveauMax",
+      "n": 25,
+      "nom": "Bien décoré",
+      "desc": "Un étage au niveau 25",
+      "etoiles": 1
+    },
+    {
+      "id": "niveauMax50",
+      "stat": "niveauMax",
+      "n": 50,
+      "nom": "Plein les yeux",
+      "desc": "Un étage au niveau 50",
+      "etoiles": 2
+    },
+    {
+      "id": "niveauMax100",
+      "stat": "niveauMax",
+      "n": 100,
+      "nom": "Palace doré",
+      "desc": "Un étage au niveau 100",
+      "etoiles": 4
+    },
+    {
+      "id": "etagesNiv10010",
+      "stat": "etagesNiv100",
+      "n": 10,
+      "nom": "Dix légendes",
+      "desc": "10 étages au niveau 100",
+      "etoiles": 6
+    },
+    {
+      "id": "parfaits5",
+      "stat": "parfaits",
+      "n": 5,
+      "nom": "Œil de lynx",
+      "desc": "5 poses parfaites",
+      "etoiles": 1
+    },
+    {
+      "id": "parfaits25",
+      "stat": "parfaits",
+      "n": 25,
+      "nom": "Grutier d’élite",
+      "desc": "25 poses parfaites",
+      "etoiles": 3
+    },
+    {
+      "id": "parfaits100",
+      "stat": "parfaits",
+      "n": 100,
+      "nom": "Main de maître",
+      "desc": "100 poses parfaites",
+      "etoiles": 6
+    },
+    {
+      "id": "serieMax5",
+      "stat": "serieMax",
+      "n": 5,
+      "nom": "Sans trembler",
+      "desc": "5 poses parfaites d’affilée",
+      "etoiles": 3
+    },
+    {
+      "id": "managersTotal1",
+      "stat": "managersTotal",
+      "n": 1,
+      "nom": "Premier employé",
+      "desc": "Engage un gérant",
+      "etoiles": 1
+    },
+    {
+      "id": "managersTotal12",
+      "stat": "managersTotal",
+      "n": 12,
+      "nom": "Équipe au complet",
+      "desc": "Engage 12 gérants",
+      "etoiles": 4
+    },
+    {
+      "id": "legendes3",
+      "stat": "legendes",
+      "n": 3,
+      "nom": "Équipe de légende",
+      "desc": "3 managers au grade Légende",
+      "etoiles": 4
+    },
+    {
+      "id": "voisins5",
+      "stat": "voisins",
+      "n": 5,
+      "nom": "Bon voisin",
+      "desc": "5 bons voisinages",
+      "etoiles": 1
+    },
+    {
+      "id": "voisins40",
+      "stat": "voisins",
+      "n": 40,
+      "nom": "Quartier heureux",
+      "desc": "40 bons voisinages",
+      "etoiles": 4
+    },
+    {
+      "id": "ascenseurs10",
+      "stat": "ascenseurs",
+      "n": 10,
+      "nom": "Petite musique",
+      "desc": "Lance l’ascenseur 10 fois",
+      "etoiles": 1
+    },
+    {
+      "id": "ascenseurs60",
+      "stat": "ascenseurs",
+      "n": 60,
+      "nom": "Chef d’orchestre",
+      "desc": "Lance l’ascenseur 60 fois",
+      "etoiles": 3
+    },
+    {
+      "id": "vip5",
+      "stat": "vip",
+      "n": 5,
+      "nom": "Ami des stars",
+      "desc": "Accueille 5 VIP",
+      "etoiles": 2
+    },
+    {
+      "id": "or5",
+      "stat": "or",
+      "n": 5,
+      "nom": "Chasseur d’or",
+      "desc": "Attrape 5 livraisons en or",
+      "etoiles": 2
+    },
+    {
+      "id": "reparations20",
+      "stat": "reparations",
+      "n": 20,
+      "nom": "Électricien",
+      "desc": "Répare 20 étages",
+      "etoiles": 2
+    },
+    {
+      "id": "touristes5",
+      "stat": "touristes",
+      "n": 5,
+      "nom": "Guide touristique",
+      "desc": "Accueille 5 bus",
+      "etoiles": 2
+    },
+    {
+      "id": "collection1",
+      "stat": "collection",
+      "n": 1,
+      "nom": "Curiosité",
+      "desc": "Trouve un étage rare",
+      "etoiles": 1
+    },
+    {
+      "id": "collection6",
+      "stat": "collection",
+      "n": 6,
+      "nom": "Collectionneur",
+      "desc": "Trouve 6 étages rares",
+      "etoiles": 3
+    },
+    {
+      "id": "collection12",
+      "stat": "collection",
+      "n": 12,
+      "nom": "Musée vivant",
+      "desc": "Trouve 12 étages rares",
+      "etoiles": 5
+    },
+    {
+      "id": "collection18",
+      "stat": "collection",
+      "n": 18,
+      "nom": "Collection complète",
+      "desc": "Trouve les 18 étages rares",
+      "etoiles": 12
+    },
+    {
+      "id": "rivauxBattus5",
+      "stat": "rivauxBattus",
+      "n": 5,
+      "nom": "Roi du quartier",
+      "desc": "Dépasse les 5 rivaux",
+      "etoiles": 4
+    },
+    {
+      "id": "villes1",
+      "stat": "villes",
+      "n": 1,
+      "nom": "Citoyen du monde",
+      "desc": "Termine Paris",
+      "etoiles": 5
+    },
+    {
+      "id": "villes3",
+      "stat": "villes",
+      "n": 3,
+      "nom": "Globe-trotteur",
+      "desc": "Termine 3 villes",
+      "etoiles": 8
+    },
+    {
+      "id": "villes5",
+      "stat": "villes",
+      "n": 5,
+      "nom": "Conquête spatiale",
+      "desc": "Termine la Lune",
+      "etoiles": 15
+    },
+    {
+      "id": "nuits10",
+      "stat": "nuits",
+      "n": 10,
+      "nom": "Oiseau de nuit",
+      "desc": "Vois passer 10 nuits",
+      "etoiles": 1
+    },
+    {
+      "id": "revenuMax1000000",
+      "stat": "revenuMax",
+      "n": 1000000,
+      "nom": "Millionnaire pressé",
+      "desc": "1 million par seconde",
+      "etoiles": 2
+    },
+    {
+      "id": "revenuMax1000000000000",
+      "stat": "revenuMax",
+      "n": 1000000000000,
+      "nom": "Billionnaire",
+      "desc": "1 billion par seconde",
+      "etoiles": 4
+    },
+    {
+      "id": "revenuMax1000000000000000000",
+      "stat": "revenuMax",
+      "n": 1000000000000000000,
+      "nom": "Plus riche que la Terre",
+      "desc": "1 trillion par seconde",
+      "etoiles": 6
+    }
+  ],
+  "unites": [
+    "",
+    "K",
+    "M",
+    "Md",
+    "B",
+    "Bd",
+    "T",
+    "Td",
+    "Qa",
+    "Qd",
+    "Qi",
+    "Qe",
+    "Sx",
+    "Sd",
+    "Sp",
+    "Se"
+  ]
+}

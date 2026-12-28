@@ -1,0 +1,165 @@
+// La ville autour : rues, voitures, immeubles, arbres, monuments. Presque tout est en InstancedMesh.
+import * as THREE from 'three';
+import { Forme, matiere, hasard, choix, melange, NEON as N, INT } from './geo.js';
+import { tourSimple } from './tour.js';
+
+const PAS = 45, ROUTE = 9.5, D = Math.PI * 2;
+export const VILLES = [
+  { sol: 0xa9c98a, trottoir: 0xd9d2c3, route: 0x5f6473, murs: [0xf1e2c6, 0xead7b8, 0xf6ecd9, 0xe3cfae, 0xf0dccb], toits: [0x6d8096, 0x7b8ba0, 0x5f7288], h: [8, 15], pente: 0.05, dens: 0.92, mansarde: 0.95, arbre: 'rond', feuilles: [0x5faf58, 0x7cc142, 0x4b9a55], eau: (x, z) => z < -98 && z > -132, terrain: 0xb39a72 },
+  { sol: 0x9fb58c, trottoir: 0xc9c6c0, route: 0x4d525f, murs: [0xb5654a, 0x9c7a62, 0xc9b79c, 0x7f8ea3, 0xd6c6a5, 0x8f5b46], toits: [0x5a5f6b, 0x6b5a50], h: [13, 30], pente: 0.34, dens: 0.97, mansarde: 0.05, arbre: 'rond', feuilles: [0x4f9d52, 0xd98a3a, 0xc9a53a], eau: (x) => x > 150, terrain: 0xa08a70 },
+  { sol: 0xa4c59b, trottoir: 0xd3d3d6, route: 0x4a4f60, murs: [0xe9ecf0, 0xc9d2de, 0xf5efe6, 0x9fb0c4, 0xf2c9cf, 0x6f7f97], toits: [0x5b6475, 0x3f7f8a, 0xb5564a], h: [10, 24], pente: 0.24, dens: 0.97, mansarde: 0.15, arbre: 'rond', feuilles: [0xffb7cc, 0xffa0bd, 0xffd0de, 0x8cc270], eau: (x) => x < -150, terrain: 0xa99a80, neons: true },
+  { sol: 0xe9cf9b, trottoir: 0xf0e0be, route: 0x6b6660, murs: [0xf7ecd4, 0xdfe9ee, 0xe9cfa6, 0x9ed3dc, 0xffffff, 0xcfae7a], toits: [0xd9c092, 0x8fb8c0], h: [9, 26], pente: 0.36, dens: 0.6, mansarde: 0, arbre: 'palmier', feuilles: [0x5fae58, 0x7cb14a], eau: (x, z) => z < -142, terrain: 0xe2c48c },
+  { sol: 0xb9bcc9, trottoir: 0xcfd3e0, route: 0x8d92a6, murs: [0xf2f4fa, 0xdfe5f2, 0xffffff, 0xc9d2ea], toits: [0xff8a3c, 0x57d7c4, 0x9a7bff, 0xffc531], h: [4, 8], pente: 0.03, dens: 0.42, mansarde: 0, arbre: 'dome', feuilles: [0x57c785, 0x7ddca0], eau: () => false, terrain: 0xa7abbb, lune: true },
+];
+
+// --- Shader des fenêtres : une seule boîte par immeuble, les fenêtres sont dessinées par la carte graphique ---
+const matImmeuble = () => matiere({ sorte: 'immeuble', extraVdecl: 'varying vec3 vLoc, vNo, vMo; flat varying float vGr;',
+  extraV: 'vec3 ech = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); vLoc = position * ech; vNo = normal; vGr = fract(dot(instanceMatrix[3].xz, vec2(.137, .713))); vMo = (instanceMatrix * vec4(position, 1.)).xyz;',
+  extraFdecl: 'varying vec3 vLoc, vNo, vMo; flat varying float vGr; float hh(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }',
+  extraF: `float pr = distance(cameraPosition.xz, vMo.xz); if (pr < 26. && hh(floor(gl_FragCoord.xy)) > smoothstep(10., 26., pr)) discard;
+    if (abs(vNo.y) < .5 && vLoc.y > .6) { float u = abs(vNo.x) > .5 ? vLoc.z : vLoc.x; vec2 g = vec2(u / 1.7 + .5, vLoc.y / 2.4), c = floor(g), f = fract(g); float sty = step(.5, vGr);
+      vec2 b = mix(vec2(.24, .24), vec2(.08, .3), sty); float m = step(b.x, f.x) * step(f.x, 1. - b.x) * step(b.y, f.y) * step(f.y, .84); float net = smoothstep(1.1, .35, max(fwidth(g.x), fwidth(g.y)));
+      float w = mix(.4, m, net); float e = hh(c + vGr * 91.); float al = step(.52, e) * uNuit; diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.16, .26, .4), vec3(.3, .5, .68), e), w * .82);
+      totalEmissiveRadiance += w * al * mix(vec3(1., .62, .28), vec3(.75, .85, 1.), step(.9, e)) * (.6 + e * .8) + uEclair * .1; }
+    if (abs(vNo.y) < .5 && vLoc.y < 2.2 && vLoc.y > .5) totalEmissiveRadiance += vec3(1., .7, .4) * uNuit * .35;` });
+
+export class Ville {
+  constructor(R) { this.R = R; this.g = new THREE.Group(); R.scene.add(this.g); this.mat = matiere(); this.matImm = matImmeuble(); this.M = new THREE.Matrix4(); this.Q = new THREE.Quaternion(); this.V = new THREE.Vector3(); this.E = new THREE.Vector3(); this.Y = new THREE.Vector3(0, 1, 0); this.C = new THREE.Color(); }
+  poser(m, i, x, y, z, a, ex, ey, ez, c) { m.setMatrixAt(i, this.M.compose(this.V.set(x, y, z), this.Q.setFromAxisAngle(this.Y, a), this.E.set(ex, ey, ez))); if (c !== undefined) m.setColorAt(i, this.C.set(c)); }
+  lot(geo, l, mat = this.mat, ombre = true) { // l : [x,y,z,angle,ex,ey,ez,couleur]
+    if (!l.length) return null; const m = new THREE.InstancedMesh(geo, mat, l.length); l.forEach((o, i) => this.poser(m, i, ...o)); if (l[0][7] === undefined) { /* sans teinte */ } m.castShadow = ombre; m.receiveShadow = true; m.frustumCulled = false; this.g.add(m); return m;
+  }
+  maille(f, ombre = true) { const m = new THREE.Mesh(f.finir(), this.mat); m.castShadow = ombre; m.receiveShadow = true; m.frustumCulled = false; this.g.add(m); return m; }
+
+  charger(i, souvenirs) {
+    this.g.traverse((o) => o.geometry?.dispose()); this.g.clear(); const v = (this.v = VILLES[i]), al = hasard(100 + i), q = this.R.q; this.i = i; const R = q.rayon, nb = Math.ceil(R / PAS);
+    // Sol courbe en anneaux
+    const s = new Forme(), an = [0, 12, 24, 40, 60, 85, 115, 150, 190, 240, 300, 370, 460]; const seg = 40;
+    for (let k = 0; k < an.length - 1; k++) for (let j = 0; j < seg; j++) { const a = (j / seg) * D, b = ((j + 1) / seg) * D, r = an[k], r2 = an[k + 1], m = (a + b) / 2, cx = Math.cos(m) * (r + r2) / 2, cz = Math.sin(m) * (r + r2) / 2; const c = v.eau(cx, cz) && r > 60 ? (v.lune ? v.sol : 0x4fb3d9) : melange(v.sol, k % 2 ? 0xffffff : 0, 0.03 + al() * 0.04); s.quad([Math.cos(b) * r, -0.12, Math.sin(b) * r], [Math.cos(b) * r2, -0.12, Math.sin(b) * r2], [Math.cos(a) * r2, -0.12, Math.sin(a) * r2], [Math.cos(a) * r, -0.12, Math.sin(a) * r], 0, 1, 0, c); }
+    this.maille(s, false);
+    // Pâtés de maisons
+    const blocs = [], imm = [], man = [], bric = [], arbres = [], lampes = [], domes = [], plates = []; this.blocs = [];
+    for (let bx = -nb; bx <= nb; bx++) for (let bz = -nb; bz <= nb; bz++) {
+      const x = bx * PAS, z = bz * PAS, r = Math.hypot(x, z), c = PAS - ROUTE; if (r > R || v.eau(x, z) || v.eau(x * 1.0, z - 14) && v.eau(x, z + 14)) continue; plates.push([x, 0, z, 0, c, 0.16, c, bx || bz ? v.trottoir : melange(v.trottoir, 0xffffff, 0.12)]);
+      if (r < 100) this.blocs.push([x, z, c / 2]); const H = v.h;
+      if (r < 140) for (const [ex, ez] of [[1, 1], [-1, -1], [1, -1], [-1, 1]]) if (ex * ez > 0 || r < 60) lampes.push([x + ex * (c / 2 - 0.8), 0.16, z + ez * (c / 2 - 0.8)]);
+      if (!bx && !bz) { for (let k = 0; k < 12; k++) { const a = (k / 12) * D + 0.26, rr = 15.6; const px = Math.max(-15.8, Math.min(15.8, Math.cos(a) * rr * 1.25)), pz = Math.max(-15.8, Math.min(15.8, Math.sin(a) * rr * 1.25)); arbres.push([px, 0.16, pz, al() * 6, 0.85 + al() * 0.25, choix(al, v.feuilles)]); } continue; }
+      const parc = al() < (v.lune ? 0.3 : r < 80 ? 0.2 : 0.1) || (Math.abs(bx) + Math.abs(bz) === 1 && bx + bz === 1 && bz === 1);
+      if (parc) { plates.push([x, 0.1, z, 0, c - 3, 0.12, c - 3, v.lune ? 0xa5b5a8 : i === 3 ? 0xb9cf8a : 0x93cf72]); for (let k = 0; k < 9; k++) arbres.push([x + (al() - 0.5) * (c - 7), 0.2, z + (al() - 0.5) * (c - 7), al() * 6, 1 + al() * 0.6, choix(al, v.feuilles)]); bric.push([x, 0.2, z, 0, 5, 0.5, 5, 0xe6e0d4]); bric.push([x, 0.5, z, 0, 4.2, 0.26, 4.2, v.lune ? 0x7fe0c8 : 0x58c4e6]); continue; }
+      if (v.lune) { for (let k = 0; k < 3; k++) { if (al() < 0.35) continue; const px = x + (al() - 0.5) * 20, pz = z + (al() - 0.5) * 20, e = 3 + al() * 4; domes.push([px, 0.1, pz, al() * 6, e, e, e, choix(al, v.toits)]); if (al() < 0.5) imm.push([px + e + 2, 0.1, pz, 0, 4, 2.6 + al() * 3, 4, choix(al, v.murs)]); } continue; }
+      const div = al() < 0.6 ? 2 : 1 + Math.floor(al() * 3), w = (c - 4.5) / div;
+      for (let a = 0; a < div; a++) for (let b = 0; b < div; b++) {
+        if (al() > v.dens) { arbres.push([x + (a - (div - 1) / 2) * w, 0.16, z + (b - (div - 1) / 2) * w, 0, 1.3, choix(al, v.feuilles)]); continue; }
+        const px = x + (a - (div - 1) / 2) * w, pz = z + (b - (div - 1) / 2) * w, plafond = 9 + Math.max(0, r - 45) * 0.42; const h = Math.min(plafond, H[0] + al() * (H[1] - H[0]) + Math.max(0, r - 60) * v.pente * al()), lw = w * (0.78 + al() * 0.16), ld = w * (0.78 + al() * 0.16), col = melange(choix(al, v.murs), 0xffffff, al() * 0.15);
+        imm.push([px, 0.1, pz, 0, lw, h, ld, col]); const t = choix(al, v.toits);
+        if (al() < v.mansarde) { man.push([px, h, pz, 0, lw * 1.03, 2.6 + al(), ld * 1.03, t]); if (al() < 0.8) bric.push([px + lw * 0.28, h + 1.6, pz, 0, 0.7, 2.4, 1.3, 0xb5654a]); }
+        else { bric.push([px, h, pz, 0, lw * 1.03, 0.35, ld * 1.03, t]); const k = al(); if (h > 24 && k < 0.55) { imm.push([px, h, pz, 0, lw * 0.62, h * 0.26, ld * 0.62, col]); bric.push([px, h * 1.26, pz, 0, 0.35, 5 + al() * 5, 0.35, t]); } else if (k < 0.8) bric.push([px + lw * 0.2, h + 0.3, pz - ld * 0.2, 0, 1.8, 1.3, 1.8, 0xb7c0cc]); if (v.neons && r < 130 && al() < 0.75) this.neon(px, pz, lw, ld, h, al); }
+      }
+    }
+    if (this.neons) { this.maille(this.neons, false); this.neons = null; }
+    const cube = () => new Forme().boite(0, 0, 0, 1, 1, 1, 0xffffff).finir(); this.lot(cube(), plates, this.mat, false); this.lot(cube(), imm, this.matImm); this.lot(cube(), bric);
+    this.lot(new Forme().prisme([[0.5, -0.5], [0.5, 0.5], [-0.5, 0.5], [-0.5, -0.5]], 0, 1, 0xffffff, 0, 0xffffff, false, [[0.34, -0.34], [0.34, 0.34], [-0.34, 0.34], [-0.34, -0.34]]).finir(), man);
+    if (domes.length) this.lot(new Forme().boule(0, 0, 0, 1, 0xf4f6fb, 0.1, 0.82, 1).cyl(0, 0, 0, 1.06, 1.06, 0.16, 0xffffff, 0.5, 14).cyl(0, 0.78, 0, 0.3, 0.3, 0.12, 0xffffff, 0.6, 8).finir(), domes);
+    this.routes(nb, R, v); this.arbres(arbres, v, al); this.lampadaires(lampes, v); this.voitures(v, al); this.monument(i, al); this.chantier(v, al); this.volants(i); this.rivaux(); this.souvenirs(souvenirs);
+  }
+  neon(x, z, w, d, h, al) { const g = (this.neons ||= new Forme()), c = choix(al, [0xff4fa0, 0x43e8ff, 0xffe14f, 0x8dff6a, 0xff6a3c, 0xb06bff]), s = al() < 0.5 ? 1 : -1; if (al() < 0.5) { g.boite(x + w * 0.3, h * 0.3, z + s * (d / 2 + 0.35), 0.9, h * 0.5, 0.35, 0x20243a); for (let k = 0; k < 4; k++) g.boite(x + w * 0.3, h * (0.34 + k * 0.11), z + s * (d / 2 + 0.55), 0.6, h * 0.075, 0.06, c, N); } else { g.boite(x + s * (w / 2 + 0.2), h * 0.55, z, 0.3, h * 0.25, d * 0.6, 0x20243a); g.boite(x + s * (w / 2 + 0.38), h * 0.57, z, 0.06, h * 0.21, d * 0.54, c, 0.85); } }
+  routes(nb, R, v) {
+    const g = new Forme(); const L = R + 20, n = 22; const bande = (x, larg, y, c, sens) => { for (let k = 0; k < n; k++) { const a = -L + (k * 2 * L) / n, b = a + (2 * L) / n, x0 = x - larg / 2, x1 = x + larg / 2; if (sens) g.quad([a, y, x1], [b, y, x1], [b, y, x0], [a, y, x0], 0, 1, 0, c); else g.quad([x0, y, b], [x1, y, b], [x1, y, a], [x0, y, a], 0, 1, 0, c); } };
+    this.axes = []; for (let k = -nb; k < nb; k++) { const x = (k + 0.5) * PAS; if (Math.abs(x) > R) continue; if (!v.eau(x, 0) || v.lune) bande(x, ROUTE, -0.02, v.route, false); if (!v.eau(0, x)) bande(x, ROUTE, -0.03, v.route, true); if (Math.abs(x) < 80) this.axes.push(x); }
+    for (const x of this.axes) for (let k = -26; k < 26; k++) { const t = k * 5.6; const croise = this.axes.some((a) => Math.abs(a - t) < 6.5); if (croise) continue; if (!v.eau(x, t)) g.boite(x, -0.015, t, 0.22, 0.03, 2.3, 0xf3efe2, 0.08); if (!v.eau(t, x)) g.boite(t, -0.015, x, 2.3, 0.03, 0.22, 0xf3efe2, 0.08); }
+    for (const x of [-22.5, 22.5]) for (const z of [-22.5, 22.5]) for (let k = 0; k < 6; k++) for (const s of [-1, 1]) { g.boite(x - 3.4 + k * 1.36, -0.012, z + s * 6.3, 0.7, 0.03, 2, 0xf6f3ea, 0.06); g.boite(x + s * 6.3, -0.012, z - 3.4 + k * 1.36, 2, 0.03, 0.7, 0xf6f3ea, 0.06); }
+    this.maille(g, false);
+  }
+  arbres(l, v) {
+    const g = new Forme(); if (v.arbre === 'palmier') { g.cyl(0, 0, 0, 0.24, 0.14, 4.2, 0xa9774a, 0, 5); for (let k = 0; k < 7; k++) { const a = k * 0.9; g.barre([0, 4.1, 0], [Math.cos(a) * 1.1, 4.6, Math.sin(a) * 1.1], 0.24, 0xffffff); g.barre([Math.cos(a) * 1.1, 4.6, Math.sin(a) * 1.1], [Math.cos(a) * 2, 3.8, Math.sin(a) * 2], 0.18, 0xffffff); } }
+    else if (v.arbre === 'dome') { g.cyl(0, 0, 0, 1, 1, 0.3, 0xe8ecf5, 0, 9); g.cyl(0, 0.3, 0, 0.1, 0.07, 0.8, 0x8a5a3a, 0, 5); g.boule(0, 1.3, 0, 0.6, 0xffffff, 0.1); g.cyl(0, 0.3, 0, 0.98, 0.98, 0.06, 0x8dffd0, 0.8, 9); }
+    else { g.cyl(0, 0, 0, 0.2, 0.13, 1.5, 0x8a5a3a, 0, 5); g.boule(0, 2.3, 0, 1.15, 0xffffff, 0, 1.05); g.boule(0.5, 2.9, 0.2, 0.75, 0xffffff); g.boule(-0.5, 2.6, -0.3, 0.7, 0xffffff); }
+    this.lot(g.finir(), l.map(([x, y, z, a, s, c]) => [x, y, z, a, s, s, s, c]));
+  }
+  lampadaires(l, v) {
+    const g = new Forme().cyl(0, 0, 0, 0.13, 0.08, 3.4, 0x3a4050, 0, 5).boule(0, 3.55, 0, 0.26, 0xffe2a0, N); this.lot(g.finir(), l.map(([x, y, z]) => [x, y, z, 0, 1, 1, 1]), this.mat, false);
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), d = x.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, 'rgba(255,214,140,.9)'); d.addColorStop(0.25, 'rgba(255,190,100,.35)'); d.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = d; x.fillRect(0, 0, 64, 64);
+    const p = new THREE.BufferGeometry(); p.setAttribute('position', new THREE.Float32BufferAttribute(l.flatMap(([a, b, c]) => [a, b + 3.55 - (a * a + c * c) * 0.00035, c]), 3)); this.halos = new THREE.Points(p, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), size: 7, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); this.halos.frustumCulled = false; this.g.add(this.halos);
+    // Flaque de lumière au pied de chaque lampadaire
+    const f = new THREE.CircleGeometry(4.2, 14).rotateX(-Math.PI / 2), m = (this.mFlaque = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); const pr = l.filter(([a, , c]) => Math.hypot(a, c) < 75); const im = new THREE.InstancedMesh(f, m, pr.length); pr.forEach(([a, b, c], i) => im.setMatrixAt(i, new THREE.Matrix4().makeTranslation(a, 0.3 - (a * a + c * c) * 0.00035, c))); im.frustumCulled = false; this.g.add(im);
+  }
+  voitures(v, al) {
+    const g = new Forme(); // avant vers +z
+    if (v.lune) { g.boite(0, 0.55, 0, 1.7, 0.5, 2.8, 0xffffff); g.boite(0, 1.05, -0.2, 1.3, 0.7, 1.4, 0x8fd8ff, 0.4); for (const x of [-0.95, 0.95]) for (const z of [-1, 0, 1]) g.tube(x, 0.4, z, 0.4, 0.3, 0x3a4050, 0, 7); }
+    else { g.boite(0, 0.28, 0, 1.75, 0.55, 3.7, 0xffffff); g.boite(0, 0.83, -0.15, 1.5, 0.55, 1.95, 0x33475f, 0.1); g.boite(0, 1.36, -0.15, 1.42, 0.07, 1.8, 0xffffff); for (const x of [-0.82, 0.82]) for (const z of [-1.15, 1.15]) g.tube(x, 0.32, z, 0.32, 0.24, 0x24262f, 0, 7); }
+    for (const x of [-0.6, 0.6]) { g.boite(x, 0.5, v.lune ? 1.41 : 1.86, 0.32, 0.18, 0.05, 0xfff2c0, N); g.boite(x, 0.55, v.lune ? -1.41 : -1.86, 0.32, 0.14, 0.05, 0xff3b3b, 0.85); } g.quad([-0.8, 0.05, 1.9], [0.8, 0.05, 1.9], [1.7, 0.05, 7], [-1.7, 0.05, 7], 0, 1, 0, 0xfff2c0, 0);
+    const c = [0xe0483c, 0xffc531, 0x4aa8ff, 0xf6f3ec, 0x43c59e, 0x2f3442, 0xff8fb8, 0xb57bee], n = Math.round(this.R.q.voitures * (v.lune ? 0.4 : 1)); g.i.length -= 6; // (le faisceau est géré par le néon des phares)
+    this.vo = []; const voies = []; for (const x of this.axes) for (const o of [0, 1]) for (const s of [-1, 1]) if (!(o ? v.eau(0, x) : v.eau(x, 0) && !v.lune)) voies.push({ x: x + s * (o ? -2.3 : 2.3) * -1, o, s: s, l: [] });
+    voies.sort((a, b) => Math.abs(a.x) - Math.abs(b.x)); for (let k = 0; k < n; k++) { const w = voies[k % Math.min(voies.length, 14)]; const a = { p: ((k * 0.618 + al() * 0.05) % 1) * 280 - 140, v: 0, m: 8 + al() * 5, w }; w.l.push(a); this.vo.push(a); }
+    this.mV = this.vo.length ? this.lot(g.finir(), this.vo.map(() => [0, 0, 0, 0, 1, 1, 1, choix(al, c)])) : null; this.voies = voies.filter((w) => w.l.length); this.feu = 0;
+  }
+  monument(i, al) {
+    const g = new Forme(), P = (x, z) => g.repere(0, x, z);
+    if (i === 0) { // Tour Eiffel, Arc de Triomphe, Seine
+      P(-72, -72); const c = 0xb98a5e, L = [[7.5, 0, 5, 12], [5, 12, 3, 24], [3, 24, 0.5, 58]]; for (const [r0, y0, r1, y1] of L) for (let k = 0; k < 4; k++) { const a = k * 1.5708 + 0.785, b = a + 1.5708, e = y0 > 20 ? 0.8 : 1.3, A = (r, y, t) => [Math.cos(t) * r * 1.4, y, Math.sin(t) * r * 1.4]; g.barre(A(r0, y0, a), A(r1, y1, a), e, c); const n = y0 > 20 ? 5 : 2; for (let j = 0; j < n; j++) { const q0 = j / n, q1 = (j + 1) / n, R0 = r0 + (r1 - r0) * q0, R1 = r0 + (r1 - r0) * q1, Y0 = y0 + (y1 - y0) * q0, Y1 = y0 + (y1 - y0) * q1; if (y0 || j) { g.barre(A(R0, Y0, a), A(R1, Y1, b), 0.4, c); g.barre(A(R0, Y0, b), A(R1, Y1, a), 0.4, c); } } }
+      for (const [y, r] of [[12, 6.6], [24, 4.1], [50, 1.8]]) { g.boite(0, y, 0, r * 2, 1, r * 2, melange(c, 0xffffff, 0.2)); g.boite(0, y + 1, 0, r * 2.05, 0.2, r * 2.05, 0xffd890, 0.85); } g.cyl(0, 58, 0, 0.5, 0.1, 7, c, 0, 5); g.boule(0, 65, 0, 0.5, 0xfff0c0, N); for (let k = 0; k < 60; k++) { const y = 3 + al() * 52, r = y < 12 ? 7.4 - y * 0.2 : y < 24 ? 5 - (y - 12) * 0.16 : 3 - (y - 24) * 0.075, a = Math.floor(al() * 4) * 1.5708 + 0.785; g.boule(Math.cos(a) * r * 1.45, y, Math.sin(a) * r * 1.45, 0.24, 0xffe9a8, N); }
+      P(45, -72); g.boite(-4.5, 0, 0, 4, 12, 6, 0xf0e2c4); g.boite(4.5, 0, 0, 4, 12, 6, 0xf0e2c4); g.boite(0, 9, 0, 13, 5.5, 6.4, 0xf0e2c4); g.boite(0, 14.5, 0, 14, 0.8, 7.2, 0xe0cfa9);
+    } else if (i === 1) { // Empire State, statue de la Liberté, pont
+      P(-112, -90); let y = 0; for (const [w, h] of [[22, 30], [17, 34], [13, 16], [8, 8], [4, 6]]) { g.boite(0, y, 0, w, h, w * 0.8, 0xcfc3ad); for (let k = -2; k <= 2; k++) g.boite(k * w * 0.18, y + 1, w * 0.4 + 0.05, w * 0.07, h - 2, 0.1, 0xffd890, 0.6); y += h; } g.cyl(0, y, 0, 1, 0.1, 20, 0xb7c0cc, 0, 6); g.boite(0, y - 14, 0, 8.2, 1, 6.6, 0x6aa8ff, N); g.boule(0, y + 20, 0, 0.6, 0xff4a4a, N);
+      P(172, -62); g.boite(0, 0, 0, 14, 5, 14, 0xb8a98a); g.boite(0, 5, 0, 8, 8, 8, 0xd6c9ac); g.cyl(0, 13, 0, 3.4, 1.6, 13, 0x7fc4a8, 0, 8); g.boule(0, 28, 0, 1.7, 0x7fc4a8, 0, 1.2, 1); for (let k = 0; k < 7; k++) { const a = (k / 6) * 3.14; g.barre([Math.cos(a) * 1.5, 29.3, 0], [Math.cos(a) * 3.2, 29.3 + Math.sin(a) * 2.6, 0], 0.35, 0x7fc4a8); } g.barre([1.6, 24, 0], [3.8, 33, 0], 1, 0x7fc4a8); g.boule(3.9, 34.5, 0, 1.1, 0xffc531, N, 1.4);
+      P(176, 60); for (const z of [-34, 34]) { g.boite(0, 0, z, 3, 34, 9, 0xa88466); g.boite(0, 12, z, 3.2, 14, 4.5, 0x6b5a50); } g.boite(0, 9, 0, 5, 1.2, 180, 0x6b6f7a);
+    } else if (i === 2) { // Tour de Tokyo, Fuji, torii
+      P(-92, -76); for (let k = 0; k < 7; k++) { const r0 = 10 * (1 - k / 7) ** 1.35 + 0.7, r1 = 10 * (1 - (k + 1) / 7) ** 1.35 + 0.7, y0 = k * 9, y1 = y0 + 9, c = k % 2 ? 0xf6f3ec : 0xf0502e; for (let j = 0; j < 4; j++) { const a = j * 1.5708 + 0.785, b = a + 1.5708, A = (r, y, t) => [Math.cos(t) * r, y, Math.sin(t) * r]; g.barre(A(r0, y0, a), A(r1, y1, a), 0.9, c); g.barre(A(r0, y0, a), A(r1, y1, b), 0.38, c); g.barre(A(r0, y0, b), A(r1, y1, a), 0.38, c); g.barre(A(r1, y1, a), A(r1, y1, b), 0.4, c); } } g.boite(0, 27, 0, 9, 3.2, 9, 0xf6f3ec); g.boite(0, 28, 0, 9.2, 1.4, 9.2, 0x9fdcff, 0.8); g.boite(0, 45, 0, 4.4, 2, 4.4, 0xf6f3ec); g.cyl(0, 63, 0, 0.5, 0.1, 13, 0xf0502e, 0, 5); g.boule(0, 76, 0, 0.6, 0xff4a4a, N);
+      P(-60, -330); g.cyl(0, -10, 0, 190, 42, 112, 0x6a7fb5, 0, 12); g.cyl(0, 70, 0, 77, 41, 32.5, 0xf4f8ff, 0, 12);
+      P(0, 27.5); for (const x of [-5, 5]) g.cyl(x, 0, 0, 0.7, 0.6, 9, 0xe0402c, 0, 8); g.boite(0, 9, 0, 14.5, 1, 1.4, 0xe0402c); g.boite(0, 10, 0, 16, 0.5, 1.8, 0x2f3442); g.boite(0, 7, 0, 10.5, 0.7, 0.9, 0xe0402c);
+    } else if (i === 3) { // Voile, Burj, grande roue
+      P(-60, -166); g.cyl(0, 0, 0, 26, 24, 1.5, 0xf0dcae, 0, 12); for (let k = 0; k < 26; k++) { const e = Math.sin((k / 26) * 1.5), w = 22 * Math.cos((k / 27) * 1.45); g.boite(-9 + e * 9, 1.5 + k * 2.3, 0, 2 + (1 - k / 26) * 12, 2.3, w, k % 5 === 4 ? 0x57c7e8 : 0xffffff, k % 5 === 4 ? 0.7 : 0.05); } g.cyl(2, 60, 0, 0.6, 0.1, 14, 0xffffff, 0, 5); g.boite(8.5, 44, 0, 5, 0.7, 9, 0xffffff);
+      P(-150, 0); let y = 0; for (let k = 0; k < 15; k++) { const w = 13 * (1 - k / 16) + 1, h = 10; g.cyl((k % 3 - 1) * w * 0.12, y, (k % 2 - 0.5) * w * 0.14, w, w * 0.94, h, 0xbfd8e2, 0, 7); g.cyl((k % 3 - 1) * w * 0.12, y + h - 0.5, (k % 2 - 0.5) * w * 0.14, w * 1.02, w * 1.02, 0.5, 0xffe2a0, 0.8, 7); y += h; } g.cyl(0, y, 0, 1, 0.1, 26, 0xe0e8ee, 0, 6);
+      P(78, -112); for (let k = 0; k < 20; k++) { const a = (k / 20) * D, b = ((k + 1) / 20) * D, A = (t, r, z) => [Math.cos(t) * r, 24 + Math.sin(t) * r, z]; for (const z of [-1.2, 1.2]) g.barre(A(a, 20, z), A(b, 20, z), 0.6, 0xffffff, 0.75); if (k % 2) g.barre([0, 24, 0], A(a, 20, 0), 0.18, 0xe8eef4); g.boite(Math.cos(a) * 20, 21.6 + Math.sin(a) * 20, 0, 1.7, 1.9, 1.7, [0xff6f61, 0xffc531, 0x43c59e, 0x4aa8ff][k % 4], 0.3); } for (const s of [-1, 1]) { g.barre([s * 9, 0, 3], [0, 24, 1.8], 0.9, 0xffffff); g.barre([s * 9, 0, -3], [0, 24, -1.8], 0.9, 0xffffff); }
+      const al2 = hasard(3); for (let k = 0; k < 26; k++) { const a = al2() * 3.4 - 0.2, r = 210 + al2() * 150; g.repere(al2() * 3, Math.cos(a) * r, Math.sin(a) * r); g.boule(0, -8, 0, 24 + al2() * 22, melange(0xe2c48c, 0xd19a5a, al2() * 0.5), 0, 0.5, 1); }
+    } else { // Lune : cratères, montagnes, fusée, drapeau
+      const a2 = hasard(12); for (let k = 0; k < 34; k++) { const a = a2() * D, r = 70 + a2() * 230, e = 4 + a2() * 14; g.repere(0, Math.cos(a) * r, Math.sin(a) * r); g.cyl(0, -0.2, 0, e * 1.25, e, e * 0.16, 0xcfd2dd, 0, 11, 0x8f93a5); } for (let k = 0; k < 30; k++) { const a = (k / 30) * D + a2() * 0.2, r = 270 + a2() * 90, e = 26 + a2() * 40; g.repere(a2() * 3, Math.cos(a) * r, Math.sin(a) * r); g.cyl(0, -20, 0, e, e * 0.2, e * 1.3, melange(0x9a9eb2, 0xd5d8e4, a2()), 0, 6); }
+      P(-62, -52); g.cyl(0, 0, 0, 11, 11, 0.8, 0x6a7088, 0, 12); g.cyl(0, 3, 0, 2.6, 3.2, 8, 0xffffff, 0, 10); g.cyl(0, 11, 0, 3.2, 2.7, 9, 0xffffff, 0, 10); g.cyl(0, 20, 0, 2.7, 0.1, 6.5, 0xff5a4a, 0, 10); g.boule(0, 15, 2.6, 1.2, 0x8fd8ff, 0.7, 1, 1); for (let k = 0; k < 4; k++) { const a = k * 1.5708; g.barre([Math.cos(a) * 2.6, 6, Math.sin(a) * 2.6], [Math.cos(a) * 6, 0.6, Math.sin(a) * 6], 1, 0xff5a4a); }
+      P(30, 26); g.cyl(0, 0, 0, 0.12, 0.1, 6, 0xe8ecf5, 0, 5); g.boite(1.6, 4.2, 0, 3, 1.7, 0.08, 0xffc531, 0.4);
+    }
+    g.repere(0); this.maille(g, true);
+  }
+  chantier(v) { // le terrain vague du début : terre, herbes, palissade, cailloux
+    const g = new Forme(), al = hasard(3); const T = v.terrain; g.boite(0, 0.02, 0, 27, 0.17, 27, T); for (let k = 0; k < 26; k++) { const x = al() * 25 - 12.5, z = al() * 25 - 12.5; g.cyl(x, 0.18, z, 0.6 + al() * 2, 0.5 + al() * 1.4, 0.035, melange(T, al() < 0.5 ? 0 : 0xffffff, 0.1), 0, 7); }
+    for (let k = 0; k < 4; k++) { g.repere(k * 1.5708); const n = 13; for (let j = 0; j < n; j++) { if (k === 0 && j > 4 && j < 8) continue; const x = -12.6 + (j * 25.2) / (n - 1); g.boite(x, 0.1, 13.2, 0.16, 1.5, 0.16, 0xe8e2d4); if (j < n - 1 && !(k === 0 && j === 4)) for (const y of [0.55, 1.1]) g.boite(x + 1.05, y, 13.2, 2.1, 0.3, 0.09, j % 2 ? 0xff8a3c : 0xf6f3ec); } } g.repere(0); this.maille(g);
+    this.palissade = this.g.children.at(-1);
+    const d = new Forme(); d.boite(0, 0.02, 0, 27, 0.2, 27, melange(v.trottoir, 0xffffff, 0.25)); for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) if ((x + z) % 2 === 0) d.boite(x * 2.05, 0.2, z * 2.05, 2.05, 0.03, 2.05, melange(v.trottoir, v.toits[0], 0.16));
+    for (let k = 0; k < 4; k++) { d.repere(k * 1.5708); for (const x of [-7.6, 7.6]) { d.boite(x, 0.2, 11.9, 6, 0.5, 1.7, 0xe9e2d2); d.boite(x, 0.7, 11.9, 5.6, 0.08, 1.3, v.lune ? 0x7ddca0 : 0x6fb653); for (let j = 0; j < 9; j++) d.boule(x - 2.5 + j * 0.62, 0.95, 11.9 + (j % 2 - 0.5) * 0.6, 0.24 + al() * 0.12, [0xff6f91, 0xffd23f, 0x5faf58, 0xffffff][Math.floor(al() * 4)]); } d.boite(-3.1, 0.2, 11.6, 1.7, 0.45, 0.6, 0xb9793f); d.boite(3.1, 0.2, 11.6, 1.7, 0.45, 0.6, 0xb9793f); d.boite(0, 0.21, 11, 2.6, 0.04, 5, 0xc4344a); for (const x of [-1.6, 1.6]) { d.cyl(x, 0.2, 12.6, 0.1, 0.1, 1, 0xffc531, 0, 6); d.boule(x, 1.3, 12.6, 0.2, 0xfff0c0, N); d.cyl(x, 0.2, 9.6, 0.1, 0.1, 1, 0xffc531, 0, 6); d.boule(x, 1.3, 9.6, 0.2, 0xfff0c0, N); } } d.repere(0); this.parvis = this.maille(d);
+    const h = new Forme(); this.herbes = null; for (let k = 0; k < 40; k++) { const x = al() * 22 - 11, z = al() * 22 - 11; if (v.lune) { h.boule(x, 0.2, z, 0.2 + al() * 0.5, 0x9ea2b5, 0, 0.7); continue; } if (al() < 0.72) for (let j = 0; j < 4; j++) h.barre([x, 0.15, z], [x + (al() - 0.5) * 0.7, 0.6 + al() * 0.5, z + (al() - 0.5) * 0.7], 0.09, [0x7cb14a, 0x9ac254, 0x5f9a48][j % 3]); else h.boule(x, 0.3, z, 0.2 + al() * 0.4, 0xb9b2a5, 0, 0.7); }
+    h.boite(-6, 0.19, 5, 3, 0.5, 1.6, 0xc9763f, 0, 0.3); h.boite(-5.8, 0.69, 5.1, 2.4, 0.4, 1.4, 0xb5653a, 0, 0.35); h.boite(6, 0.19, -5, 2.6, 0.4, 2.6, 0xb9793f, 0, 0.2); h.boite(6, 0.59, -5, 2, 0.35, 0.3, 0xd9a05f, 0, 0.5); h.tube(6.5, 0.7, 5.5, 0.55, 3.2, 0x9aa3ad, 0, 9, 0.6); h.tube(5.6, 0.7, 6.6, 0.55, 3.2, 0x9aa3ad, 0, 9, 0.6);
+    h.boite(-1.9, 0.1, 7.5, 0.2, 3.4, 0.2, 0x7d4c2b); h.boite(1.9, 0.1, 7.5, 0.2, 3.4, 0.2, 0x7d4c2b); h.boite(0, 1.9, 7.6, 5, 2, 0.16, 0xffc531, 0.15); h.boite(0, 2.02, 7.69, 4.7, 1.76, 0.03, 0x2f3442); this.friche = this.maille(h); this.panneau = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 1.6), new THREE.MeshBasicMaterial({ map: this.R.textePanneau('ICI, BIENTÔT', 'UNE TOUR GÉANTE') })); this.panneau.position.set(0, 2.9, 7.74); this.friche.add(this.panneau);
+  }
+  volants(i) { // montgolfière, avion, satellites : on les croise en montant
+    this.vol = []; const aj = (g, r, y, v, inc = 0, tourne = 0) => { const m = new THREE.Mesh(g.finir(), this.mat); m.frustumCulled = false; this.g.add(m); this.vol.push({ m, r, y, v, a: y * 0.7, inc, tourne }); };
+    const balle = (c1, c2) => { const g = new Forme(); for (let k = 0; k < 6; k++) { const t0 = -1.2 + k * 0.46, t1 = t0 + 0.46; g.cyl(0, 6 + Math.sin(t0) * 3.4, 0, Math.max(0.05, Math.cos(t0) * 3.1), Math.max(0.02, Math.cos(t1) * 3.1), (Math.sin(t1) - Math.sin(t0)) * 3.4, k % 2 ? c1 : c2, 0.2, 10); } g.boite(0, 0, 0, 1.3, 0.9, 1.3, 0xa9683c); for (const [x, z] of [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]]) g.barre([x, 0.9, z], [x * 1.4, 3, z * 1.4], 0.06, 0x5a4030); return g; };
+    if (i !== 4) { aj(balle(0xff6f61, 0xfff1d6), 46, 34, 0.035); aj(balle(0x4aa8ff, 0xffc531), 62, 62, -0.028); aj(balle(0x8b3fd6, 0xff8fb8), 40, 92, 0.03);
+      const a = new Forme(); a.barre([0, 0, -5], [0, 0, 4.5], 1.7, 0xffffff); a.boule(0, 0, 5, 0.95, 0xffffff); a.boite(0, -0.2, 0, 13, 0.24, 2.2, 0xe8eef4); a.boite(0, 0.2, -4.6, 4.6, 0.2, 1.2, 0xe8eef4); a.boite(0, 0.4, -4.8, 0.25, 2.3, 1.5, 0xff6f61); a.boule(6.4, 0, 0, 0.2, 0xff3b3b, N); a.boule(-6.4, 0, 0, 0.2, 0x5aff7a, N); aj(a, 90, 128, 0.14); }
+    const sat = () => { const g = new Forme(); g.boite(0, 0, 0, 1.6, 1.6, 2.4, 0xe9c46a); for (const s of [-1, 1]) { g.boite(s * 4, 0.7, 0, 5, 0.1, 2, 0x2f55b9, 0.2); g.boite(s * 1.2, 0.7, 0, 1, 0.14, 0.2, 0xd0d6e0); } g.cyl(0, 1.6, 0, 0.2, 1.1, 0.6, 0xffffff, 0, 9); g.boule(0, -0.2, 1.3, 0.16, 0xff4a4a, N); return g; };
+    aj(sat(), 52, 208, 0.05, 0.2, 0.3); aj(sat(), 64, 262, -0.045, -0.3, 0.25); const s = new Forme(); s.barre([-7, 0, 0], [7, 0, 0], 1.5, 0xf2f4fa); s.barre([0, 0, -5], [0, 0, 5], 1.7, 0xdfe5f2); for (const x of [-9, 9]) for (const z of [-3.4, 3.4]) s.boite(x, 0, z, 3, 0.12, 5.6, 0x3a5fc4, 0.25); s.boule(0, 0, 5.4, 1, 0x8fd8ff, 0.7); aj(s, 78, 238, 0.06, 0.1, 0.05);
+    const u = new Forme(); u.cyl(0, 0, 0, 1.2, 3, 0.7, 0xb7c0cc, 0, 12); u.cyl(0, 0.7, 0, 3, 1.4, 0.7, 0xdfe5f2, 0, 12); u.boule(0, 1.4, 0, 1.4, 0x8dffb0, 0.75, 0.8, 1); for (let k = 0; k < 8; k++) u.boule(Math.cos(k * 0.785) * 2.6, 0.7, Math.sin(k * 0.785) * 2.6, 0.22, [0xff5fa2, 0x43e8ff][k % 2], N); u.i && aj(u, 66, 296, 0.12, 0.15, 1.5);
+    if (i === 4) { const r = new Forme(); for (let k = 0; k < 14; k++) { const a = hasard(k + 1); r.boule((a() - 0.5) * 40, (a() - 0.5) * 24, (a() - 0.5) * 20, 0.8 + a() * 2.2, 0x8f8a96); } aj(r, 80, 120, 0.02, 0, 0.05); }
+    // Drone de livraison doré
+    const d = new Forme(); d.boite(0, 0, 0, 1.5, 0.35, 1.5, 0xffc531, 0.6); for (const [x, z] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { d.barre([0, 0.2, 0], [x * 1.4, 0.35, z * 1.4], 0.14, 0x3a4050); d.cyl(x * 1.4, 0.45, z * 1.4, 0.75, 0.75, 0.05, 0xffffff, 0.3, 9); } d.boite(0, -1.7, 0, 1.4, 1.3, 1.4, 0xffd84a, 0.8); d.boite(0, -1.7, 0, 0.3, 1.34, 1.44, 0xe0483c, 0.5); d.boite(0, -0.5, 0, 0.08, 0.5, 0.08, 0x3a4050); this.drone = new THREE.Mesh(d.finir(), this.mat); this.drone.visible = false; this.drone.scale.setScalar(1.25); this.g.add(this.drone);
+    // Bus de touristes
+    const b = new Forme(); b.boite(0, 0.35, 0, 2.3, 1.5, 6.4, 0xe0344a, 0.05); b.boite(0, 1.85, 0, 2.3, 0.9, 6.4, 0xff5a6a, 0.05); b.boite(0, 0.95, 0, 2.36, 0.65, 5.6, 0x9fdcf5, 0.5); for (const x of [-1.05, 1.05]) for (const z of [-2, 2]) b.tube(x, 0.42, z, 0.42, 0.3, 0x24262f, 0, 8); for (let k = 0; k < 8; k++) { const x = k % 2 ? 0.5 : -0.5, z = -2.4 + Math.floor(k / 2) * 1.5; b.boite(x, 2.3, z, 0.45, 0.75, 0.35, [0xffc531, 0x43c59e, 0x4aa8ff, 0xff8fb8][k % 4]); b.boule(x, 3.25, z, 0.27, 0xf6cfa8, 0, 1, 1); } this.bus = new THREE.Mesh(b.finir(), this.mat); this.bus.castShadow = true; this.bus.visible = false; this.g.add(this.bus);
+  }
+  // Emplacements des tours rivales : bien visibles autour du joueur
+  rivaux() { this.rv = [[-46, -88], [88, -46], [-88, 44], [44, 90], [92, 46]].map(([x, z]) => { const p = [x, z]; return p; }); const l = this.rv.map(([x, z]) => [x, 0.1, z, 0, 11, 1, 11, 0xffffff]), g = new Forme().boite(0, 0, 0, 1, 1, 1, 0xffffff).finir(); this.mR = this.lot(g, l, this.matImm); this.mR2 = this.lot(new Forme().boite(0, 0, 0, 1, 1, 1, 0xffffff, 0.75).finir(), l.concat(l), this.mat); this.rh = [0, 0, 0, 0, 0]; this.rok = false; }
+  majRivaux(l) { this.rl = l; }
+  souvenirs(l) { (l || []).slice(-6).forEach((s, k) => { const a = 3.6 + k * 0.52, r = 128 + (k % 2) * 26, m = new THREE.Mesh(tourSimple(s.g, s.v, s.t.split(',').map(Number), s.d), this.mat); m.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); m.frustumCulled = false; this.g.add(m); }); }
+
+  maj(dt) {
+    const R = this.R, t = R.temps, bas = R.cam.pos.y < 190; this.friche.visible = R.tour.n < 1 && !R.tour.pose && !R.tour.file.length; this.parvis.visible = R.tour.n >= 6; this.palissade.visible = !this.parvis.visible; this.g.visible = R.ciel.esp < 0.97 || this.i === 4; this.halos.material.opacity = R.ciel.nuit * 0.85; this.mFlaque.opacity = R.ciel.nuit * 0.55; this.halos.visible = R.ciel.nuit > 0.02;
+    if (this.mV && bas) { // circulation avec feux
+      this.feu = (this.feu + dt) % 18; const nsVert = this.feu < 8, eoVert = this.feu > 9 && this.feu < 17; let k = 0;
+      for (const w of this.voies) for (const a of w.l) { let vm = a.m, d = 99; for (const b of w.l) { if (a === b) continue; let e = (b.p - a.p) * w.s; if (e < 0) e += 280; d = Math.min(d, e); } if (d < 9) vm = Math.min(vm, Math.max(0, (d - 5) * 2)); if (!(w.o ? eoVert : nsVert)) for (const c of this.axes) { const e = (c - a.p) * w.s - 7.6; if (e > -0.6 && e < 12) vm = Math.min(vm, Math.max(0, e * 1.6)); } a.v += Math.max(-26 * dt, Math.min(7 * dt, vm - a.v)); a.p += a.v * w.s * dt; if (a.p * w.s > 140) a.p -= 280 * w.s; }
+      for (const a of this.vo) { const w = a.w, e = Math.min(1, (140 - Math.abs(a.p)) / 12); const x = w.o ? a.p : w.x, z = w.o ? w.x : a.p, eau = this.v.eau(x, z); this.poser(this.mV, k++, x, eau ? 0.1 : 0, z, w.o ? (w.s > 0 ? 1.5708 : -1.5708) : w.s > 0 ? 0 : 3.1416, e, e, e); } this.mV.instanceMatrix.needsUpdate = true;
+    }
+    for (const v of this.vol) { v.a += v.v * dt; v.m.position.set(Math.cos(v.a) * v.r, v.y + Math.sin(t * 0.5 + v.r) * 1.2, Math.sin(v.a) * v.r); v.m.rotation.set(v.inc, v.tourne ? t * v.tourne : v.v > 0 ? -v.a : -v.a + Math.PI, v.v * 1.2); v.m.visible = Math.abs(v.y - R.cam.pos.y) < 150; }
+    if (this.rl) for (const r of this.rl) { const k = r.i, h = r.etages * 3; if (this.rh[k] === undefined) continue; if (Math.abs(this.rh[k] - h) > 0.01 || !this.rok) { this.rh[k] += (h - this.rh[k]) * Math.min(1, dt * 2 + (this.rok ? 0 : 1)); const [x, z] = this.rv[k], y = Math.max(0.4, this.rh[k]); this.poser(this.mR, k, x, 0.1, z, 0.4 * k, 10, y, 10, melange(parseInt(r.couleur.slice(1), 16), 0xffffff, 0.35)); this.poser(this.mR2, k, x, y, z, 0.4 * k, 10.6, 0.7, 10.6, r.couleur); this.poser(this.mR2, k + 5, x, y + 0.6, z, 0.4 * k, 0.4, 5, 0.4, r.couleur); this.mR.instanceMatrix.needsUpdate = this.mR2.instanceMatrix.needsUpdate = true; this.mR.instanceColor.needsUpdate = this.mR2.instanceColor.needsUpdate = true; } } if (this.rl) this.rok = true;
+    if (this.drone.visible) { const a = t * 0.55, y = R.cam.cible.y + 3.5 + Math.sin(t * 1.7) * 1.4, r = R.tour.rMax + 5; const az = R.cam.vAz + Math.sin(a) * 0.75; this.drone.position.set(Math.sin(az) * r, y, Math.cos(az) * r); this.drone.rotation.set(Math.sin(t * 3) * 0.1, a, 0); }
+    if (this.bus.visible) { this.busT = Math.min(1, (this.busT || 0) + dt * 0.7); const e = 1 - (1 - this.busT) ** 3; this.bus.position.set(-40 + e * 41, 0, 19.6); this.bus.rotation.y = 1.5708; }
+  }
+  montrerBus(o) { this.bus.visible = o; this.busT = 0; }
+}
+export { INT };
