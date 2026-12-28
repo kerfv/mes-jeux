@@ -46,7 +46,8 @@ export class Scene {
   textePanneau(a, b) { const c = document.createElement('canvas'); c.width = 512; c.height = 182; const x = c.getContext('2d'); x.fillStyle = '#2f3442'; x.fillRect(0, 0, 512, 182); x.textAlign = 'center'; x.fillStyle = '#ffc531'; x.font = '50px "Lilita One", sans-serif'; x.fillText(a, 256, 76); x.fillStyle = '#fff'; x.font = '46px "Lilita One", sans-serif'; x.fillText(b, 256, 138); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
   chargerVille(i, souv) { this.villeI = i; this.souv = souv; this.ville.charger(i, souv); this.foule.peuplerRue(this.q.rue, this.ville.blocs.filter(([x, z]) => Math.hypot(x, z) < 70)); }
-  charger(e) { this.chargerVille(e.ville, e.souvenirs); this.tour.charger(e.graine, e.ville, e.etages, this.atlas); this.cam.vol = null; this.cam.y = this.cam.vY = Math.max(4, this.tour.sommet - 3); this.cam.dist = this.vueNormale; this.cam.vDist = this.cam.dist * 1.8; }
+  redecorer(e, toit) { this.tour.charger(e.graine, e.ville, e.etages, this.atlas, e.deco); if (toit) this.cam.aller(this.tour.sommet - 1); this.fx.confettis(this.cam.cible.y + 3, this.tour.rMax, 70); }
+  charger(e) { this.chargerVille(e.ville, e.souvenirs); this.fete = null; this.tour.charger(e.graine, e.ville, e.etages, this.atlas, e.deco); this.cam.vol = null; this.cam.y = this.cam.vY = Math.max(4, this.tour.sommet - 3); this.cam.dist = this.vueNormale; this.cam.vDist = this.cam.dist * 1.8; }
   get vueNormale() { return this.portrait ? 37 : 41; }
 
   // --- Ce que main.js demande -----------------------------------------------------------

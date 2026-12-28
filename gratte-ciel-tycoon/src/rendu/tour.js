@@ -33,8 +33,8 @@ export class Tour {
   vider() { for (const e of this.etages) this.jeter(e); this.etages = []; this.file = []; this.pose = null; this.croc.visible = this.cable.visible = this.anneau.visible = false; this.selection(-1); }
   jeter(e) { this.g.remove(e.grp); for (const m of [e.coque, e.verre, e.inter]) if (m) m.geometry.dispose(); }
 
-  charger(graine, ville, etages, textures) {
-    this.vider(); const s = (this.style = creerStyle(graine, ville)); this.mEns.map = textures; this.mEns.needsUpdate = true;
+  charger(graine, ville, etages, textures, deco) {
+    this.vider(); const s = (this.style = creerStyle(graine, ville, deco)); this.mEns.map = textures; this.mEns.needsUpdate = true;
     this.rMax = rayonMax(s); const d = this.rMax + 2.6; this.matX = -Math.SQRT1_2 * d; this.matZ = -Math.SQRT1_2 * d; this.L = d + 3.2;
     this.fl.geometry.dispose(); this.fl.geometry = fleche(this.L); this.croc.geometry.dispose(); this.croc.geometry = crochet(4 * 1);
     this.ascR = this.rMax + 0.75; this.ascA = 0.785; const an = this.ascA;
@@ -156,8 +156,8 @@ export class Tour {
 export let palier = () => 0; export const definirPalier = (f) => { palier = f; };
 
 // Tour simplifiée (souvenirs des villes précédentes)
-export function tourSimple(graine, ville, types) {
-  const s = creerStyle(graine, ville), g = new Forme(), n = types.length, k = 0.5;
+export function tourSimple(graine, ville, types, deco) {
+  const s = creerStyle(graine, ville, deco), g = new Forme(), n = types.length, k = 0.5;
   for (let i = 0; i < n; i += 2) { const P = contour(s, i).map(([x, z]) => [x * k, z * k]), a = angle(s, i); g.repere(a, 0, 0); const T = TEINTES[typeId(types[i])]; g.prisme(P, i * H * k, H * k * 2 * 0.62, melange(s.verre, 0x33405c, 0.35), 0.62, s.toit, false); g.prisme(P.map(([x, z]) => [x * 1.05, z * 1.05]), (i + 1.24) * H * k, H * k * 2 * 0.38, T[0], 0.3); }
   g.repere(angle(s, n)); g.cyl(0, n * H * k, 0, 1.6, 0.05, 9, 0xffc531, N * 0.8, 6); return g.finir();
 }

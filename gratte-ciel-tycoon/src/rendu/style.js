@@ -1,5 +1,6 @@
 // Chaque tour a sa propre architecture, tirée au sort à partir de sa graine et de sa ville.
 import { hasard, choix } from './geo.js';
+import { CONFIG } from '../config.js';
 
 const PALETTES = [
   // Paris
@@ -17,7 +18,7 @@ const FORMES = [['carre', 'biseau', 'octo', 'ecusson'], ['carre', 'carre', 'bise
 const TOITS = [['mansarde', 'jardin', 'dome'], ['fleche', 'gradins', 'reservoir'], ['antenne', 'pagode', 'jardin'], ['voile', 'couronne', 'fleche'], ['dome', 'antenne', 'couronne']];
 const FACADES = [[2, 2, 0], [0, 3, 2], [1, 3, 4], [4, 1, 0], [1, 4, 3]];
 
-export function creerStyle(graine, ville) {
+export function creerStyle(graine, ville, deco) {
   const al = hasard(graine * 31 + ville * 977 + 5), [mur, accent, toit, verre] = choix(al, PALETTES[ville]);
   const forme = choix(al, FORMES[ville]);
   const libre = forme === 'carre' || forme === 'biseau' ? 0.55 : 0.75;
@@ -26,7 +27,11 @@ export function creerStyle(graine, ville) {
     [[0, M], [22, 1 + (M - 1) * 0.66], [48, 1 + (M - 1) * 0.33], [74, 1]], [[0, M], [34, 1 + (M - 1) * 0.5], [68, 1]], [[0, M]],
     [[0, 1.02], [12, M], [60, 1.06], [82, 1]],
   ]);
-  return { graine, ville, mur, accent, toit, verre, forme, torsion, profil, facade: choix(al, FACADES[ville]), facade2: Math.floor(al() * 5), alterne: 4 + Math.floor(al() * 7), nomToit: choix(al, TOITS[ville]), balcons: 0.25 + al() * 0.5, colonnes: al() < 0.6 };
+  const st = { graine, ville, mur, accent, toit, verre, forme, torsion, profil, facade: choix(al, FACADES[ville]), facade2: Math.floor(al() * 5), alterne: 4 + Math.floor(al() * 7), nomToit: choix(al, TOITS[ville]), balcons: 0.25 + al() * 0.5, colonnes: al() < 0.6 };
+  // Décoration choisie par le joueur
+  const c = deco && CONFIG.decor.couleurs.find((x) => x.id === deco.c); if (c) [st.mur, st.accent, st.toit, st.verre] = c.tons;
+  if (deco && CONFIG.decor.toits.some((x) => x.id === deco.t)) st.nomToit = deco.t;
+  return st;
 }
 export const echelle = (s, i) => { let k = 1; for (const [n, e] of s.profil) if (i >= n) k = e; return k; };
 export const angle = (s, i) => s.torsion * i;

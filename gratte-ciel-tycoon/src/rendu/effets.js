@@ -27,5 +27,16 @@ export class Effets {
   etoiles(y, r, n = 26, c = 0xffd23f) { for (let i = 0; i < n * this.R.q.effets; i++) { const a = (i / n) * 6.28; this.feu.jet({ x: Math.cos(a) * r, y, z: Math.sin(a) * r, vx: Math.cos(a) * 5, vy: 1 + Math.random() * 5, vz: Math.sin(a) * 5, g: 3, f: 1.6, s: 0.16 + Math.random() * 0.1, v: 0.8 + Math.random() * 0.5, c }); } }
   artifice(n = 1) { for (let i = 0; i < n; i++) this.fus.push({ t: -i * 0.45 - Math.random() * 0.3 }); }
   eclat(x, y, z) { const C = [0xff6f91, 0xffd23f, 0x5fe0ff, 0x8dff9a, 0xd08bff, 0xffffff], c = C[Math.floor(Math.random() * 6)]; for (let i = 0; i < 38 * this.R.q.effets; i++) { const u = R2(1), a = Math.random() * 6.28, s = Math.sqrt(1 - u * u), v = 9 + Math.random() * 3; this.feu.jet({ x, y, z, vx: Math.cos(a) * s * v, vy: u * v, vz: Math.sin(a) * s * v, g: 3.5, f: 1.3, s: 0.24, v: 1.1 + Math.random() * 0.6, c }); } this.R.son?.('artifice'); }
-  maj(dt) { for (const f of this.fus) { f.t += dt; if (f.t > 0 && !f.ok) { f.ok = true; const a = Math.random() * 6.28, r = 13 + Math.random() * 14; this.eclat(Math.cos(a) * r, this.R.cam.cible.y + 4 + R2(9), Math.sin(a) * r); } } this.fus = this.fus.filter((f) => !f.ok); this.fumee.maj(dt); this.piece.maj(dt); this.conf.maj(dt); this.feu.maj(dt); }
+  // Ambiance de la fête locale, tant qu'elle dure
+  ambiance(dt) {
+    const T = this.R.fete; if (!T) return; const y = this.R.cam.cible.y, q = this.R.q.effets, cad = { artifice: 0.9, parade: 26, petales: 24, sable: 34, etoiles: 2.6 }[T] * (T === 'artifice' ? 1 : q); this.tf = (this.tf || 0) + dt * cad;
+    while (this.tf >= 1) {
+      this.tf--; const a = Math.random() * 6.28, r = this.R.tour.rMax + 1.5 + Math.random() * 12, x = Math.cos(a) * r, z = Math.sin(a) * r;
+      if (T === 'artifice') this.artifice(1);
+      else if (T === 'sable') { const c = this.R.cam.vAz, px = Math.cos(c), pz = -Math.sin(c), d = -26 + Math.random() * 10, e = R2(13); this.fumee.jet({ x: px * d + Math.sin(c) * e, y: y + R2(13), z: pz * d + Math.cos(c) * e, vx: px * (15 + Math.random() * 9), vy: R2(1.5), vz: pz * (15 + Math.random() * 9), s: 0.25 + Math.random() * 0.75, v: 2 + Math.random() * 0.8, croit: 1.2, rv: R2(3), c: [0xe9c484, 0xd9a65c, 0xf2d8a4][Math.floor(Math.random() * 3)] }); }
+      else if (T === 'etoiles') { const c = this.R.cam.vAz, px = Math.cos(c), pz = -Math.sin(c), d = -30 + Math.random() * 34, e = -8 - Math.random() * 10, h = y + 12 + Math.random() * 10; for (let k = 0; k < 7; k++) this.feu.jet({ x: px * (d - k * 0.75) + Math.sin(c) * e, y: h + k * 0.42, z: pz * (d - k * 0.75) + Math.cos(c) * e, vx: px * 25, vy: -14, vz: pz * 25, s: 0.34 * (1 - k * 0.12), v: 1.15, c: k ? 0xbfe3ff : 0xfff3b0 }); }
+      else { const C = T === 'petales' ? [0xffb3cd, 0xffd3e2, 0xff8fb8] : [0xff6f61, 0xffc531, 0x43c59e, 0x4aa8ff, 0xb57bee]; this.conf.jet({ x, y: y + 9 + Math.random() * 5, z, vx: 1.4 + R2(1.2), vy: -2.4 - Math.random() * 1.6, vz: R2(1.2), s: 0.24 + Math.random() * 0.18, v: 4.5 + Math.random(), r: Math.random() * 6, rv: R2(4), c: C[Math.floor(Math.random() * C.length)] }); }
+    }
+  }
+  maj(dt) { this.ambiance(dt); for (const f of this.fus) { f.t += dt; if (f.t > 0 && !f.ok) { f.ok = true; const a = Math.random() * 6.28, r = 13 + Math.random() * 14; this.eclat(Math.cos(a) * r, this.R.cam.cible.y + 4 + R2(9), Math.sin(a) * r); } } this.fus = this.fus.filter((f) => !f.ok); this.fumee.maj(dt); this.piece.maj(dt); this.conf.maj(dt); this.feu.maj(dt); }
 }

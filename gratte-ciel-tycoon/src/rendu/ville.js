@@ -146,7 +146,7 @@ export class Ville {
   // Emplacements des tours rivales : bien visibles autour du joueur
   rivaux() { this.rv = [[-46, -88], [88, -46], [-88, 44], [44, 90], [92, 46]].map(([x, z]) => { const p = [x, z]; return p; }); const l = this.rv.map(([x, z]) => [x, 0.1, z, 0, 11, 1, 11, 0xffffff]), g = new Forme().boite(0, 0, 0, 1, 1, 1, 0xffffff).finir(); this.mR = this.lot(g, l, this.matImm); this.mR2 = this.lot(new Forme().boite(0, 0, 0, 1, 1, 1, 0xffffff, 0.75).finir(), l.concat(l), this.mat); this.rh = [0, 0, 0, 0, 0]; this.rok = false; }
   majRivaux(l) { this.rl = l; }
-  souvenirs(l) { (l || []).slice(-6).forEach((s, k) => { const a = 3.6 + k * 0.52, r = 128 + (k % 2) * 26, m = new THREE.Mesh(tourSimple(s.g, s.v, s.t.split(',').map(Number)), this.mat); m.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); m.frustumCulled = false; this.g.add(m); }); }
+  souvenirs(l) { (l || []).slice(-6).forEach((s, k) => { const a = 3.6 + k * 0.52, r = 128 + (k % 2) * 26, m = new THREE.Mesh(tourSimple(s.g, s.v, s.t.split(',').map(Number), s.d), this.mat); m.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); m.frustumCulled = false; this.g.add(m); }); }
 
   maj(dt) {
     const R = this.R, t = R.temps, bas = R.cam.pos.y < 190; this.friche.visible = R.tour.n < 1 && !R.tour.pose && !R.tour.file.length; this.parvis.visible = R.tour.n >= 6; this.palissade.visible = !this.parvis.visible; this.g.visible = R.ciel.esp < 0.97 || this.i === 4; this.halos.material.opacity = R.ciel.nuit * 0.85; this.mFlaque.opacity = R.ciel.nuit * 0.55; this.halos.visible = R.ciel.nuit > 0.02;

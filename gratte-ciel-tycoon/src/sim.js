@@ -60,7 +60,7 @@ export function etatNeuf(graine = (Math.random() * 1e9) | 0) {
     etoiles: 0, atelier: {}, succes: {}, collection: {}, sansRare: 0, plans: 0,
     missions: [], objectif: 0, objCible: null, serie: 0, boosts: [],
     heure: 0.03, tempsVille: 0, temps: 0, ascenseur: 0, evt: null, prochainEvt: C.evenements.premier,
-    battus: 0, souvenirs: [], bonusVilles: 1, dernier: Date.now(), tuto: 0,
+    battus: 0, souvenirs: [], deco: { c: 'ville', t: 'ville', ok: {} }, feteVue: 0, bonusVilles: 1, dernier: Date.now(), tuto: 0,
     stats: {
       clics: 0, ameliorations: 0, construits: 0, parfaits: 0, serieMax: 0, gagne: 0, ascenseurs: 0, paliers: 0,
       voisins: 0, evenements: 0, vip: 0, or: 0, reparations: 0, touristes: 0, atelier: 0, managersTotal: 0,
@@ -88,6 +88,8 @@ export function reparer(brut) {
   e.missions = Array.isArray(e.missions) ? e.missions.filter((m) => m && C.missions.modeles[m.m]) : [];
   e.souvenirs = Array.isArray(e.souvenirs) ? e.souvenirs : [];
   for (const k of Object.keys(e.stats)) e.stats[k] = nombre(e.stats[k]);
+  const dc = e.deco && typeof e.deco === 'object' ? e.deco : {}, vaut = (l, id) => (l.some((x) => x.id === id) ? id : 'ville');
+  e.deco = { c: vaut(C.decor.couleurs, dc.c), t: vaut(C.decor.toits, dc.t), ok: dc.ok && typeof dc.ok === 'object' ? dc.ok : {} }; e.feteVue = nombre(e.feteVue);
   e.evt = null; e.heure = ((nombre(e.heure) % 1) + 1) % 1;
   return e;
 }
@@ -313,6 +315,7 @@ export class Jeu {
   choisirEvt() {
     const l = C.evenements.liste.filter((x) => this.nb >= x.etagesMin && x.id !== this.e.dernierEvt);
     if (!l.length) return null;
+    const fete = l.find((x) => x.id === 'fete'); if (fete && this.e.feteVue !== this.e.stats.villes + 1 && this.e.dernierEvt) return fete; // on découvre vite la fête de la ville
     let r = this.alea() * l.reduce((s, x) => s + x.poids, 0);
     return l.find((x) => (r -= x.poids) <= 0) || l[0];
   }
@@ -327,8 +330,12 @@ export class Jeu {
       for (let k = 0; k < n && l.length; k++) v.pannes.push(l.splice(Math.floor(this.alea() * l.length), 1)[0]);
       v.total = v.pannes.length;
     }
+    if (d.id === 'fete') {
+      this.e.feteVue = this.e.stats.villes + 1; v.fete = C.fetes[this.e.ville]; const h = Math.min(8, this.nb - 1);
+      v.pts = Array.from({ length: d.touches }, (_, k) => ({ k, i: this.nb - 1 - Math.round((k * h) / (d.touches - 1)), a: (k % 2 ? 1 : -1) * (0.3 + this.alea() * 0.35) }));
+    }
     if (d.id === 'touristes') this.e.boosts.push({ k: 'clic', m: d.multiplieClic, t: d.duree, d: d.duree, nom: 'Touristes' });
-    this.e.evt = v; this.e.dernierEvt = d.id; this.calculer(); this.dire('evt', { ...v, def: d }); return v;
+    this.e.evt = v; this.e.dernierEvt = d.id; this.calculer(); this.dire('evt', { ...v, def: v.fete ? { ...d, ...v.fete } : d }); return v;
   }
   finEvt(reussi, extra = {}) {
     const v = this.e.evt; if (!v) return; const d = C.evenements.liste.find((x) => x.id === v.id);
@@ -346,6 +353,20 @@ export class Jeu {
     }
     this.e.stats.or++; this.e.boosts.push({ k: 'gain', m: d.multiplie, t: d.dureeBonus, d: d.dureeBonus, nom: 'Livraison en or' });
     this.finEvt(true, { multiplie: d.multiplie }); return { multiplie: d.multiplie };
+  }
+  toucherFete(k) { // une des 5 choses à toucher de la fête locale
+    const v = this.e.evt; if (v?.id !== 'fete' || !v.pts.some((p) => p.k === k)) return 0;
+    const d = C.evenements.liste.find((x) => x.id === 'fete'); v.pts = v.pts.filter((p) => p.k !== k);
+    const g = Math.max(20, this.revenu * d.secondes); this.gagner(g);
+    if (!v.pts.length) { this.e.boosts.push({ k: 'gain', m: d.multiplie, t: d.dureeBonus, d: d.dureeBonus, nom: v.fete.nom }); this.finEvt(true, { multiplie: d.multiplie }); }
+    return g;
+  }
+  // Décoration : genre 'c' (couleurs) ou 't' (toit). Achetée une fois, gardée pour toujours.
+  decorer(genre, id) {
+    const d = this.e.deco, x = (genre === 'c' ? C.decor.couleurs : C.decor.toits).find((y) => y.id === id), cle = genre + '_' + id;
+    if (id !== 'ville' && !x) return false; if (d[genre] === id) return false;
+    if (x && !d.ok[cle]) { if (this.e.etoiles < x.prix) return false; this.e.etoiles -= x.prix; d.ok[cle] = 1; }
+    d[genre] = id; return true;
   }
   reparerEtage(i) {
     const v = this.e.evt; if (v?.id !== 'tempete' || !v.pannes.includes(i)) return 0;
@@ -437,7 +458,7 @@ export class Jeu {
   partir() {
     if (!this.fini) return false;
     const e = this.e, v = this.ville;
-    e.souvenirs.push({ g: e.graine, v: e.ville, t: e.etages.map((f) => f.t).join(','), min: Math.round(e.tempsVille / 60) });
+    e.souvenirs.push({ g: e.graine, v: e.ville, t: e.etages.map((f) => f.t).join(','), min: Math.round(e.tempsVille / 60), d: { c: e.deco.c, t: e.deco.t } });
     if (e.souvenirs.length > 10) e.souvenirs.shift();
     e.bonusVilles *= v.bonus; e.stats.villes++;
     e.ville++; if (e.ville >= C.villes.length) { e.ville = 0; e.tour++; }

@@ -4,7 +4,9 @@ Un jeu de tycoon en 3D : tu pars d'un terrain vague et tu construis une tour, é
 
 ## Jouer
 
-Ouvre `index.html` dans un navigateur (ordinateur ou téléphone). Tout est dans ce seul fichier : pas besoin d'internet ni d'installation.
+En ligne : <https://kerfv.github.io/mes-jeux/gratte-ciel-tycoon/>
+
+Ou ouvre `index.html` dans un navigateur (ordinateur ou téléphone). Tout est dans ce seul fichier : pas besoin d'internet ni d'installation.
 
 La partie se sauvegarde toute seule. Dans les réglages (la roue), tu peux aussi copier un code de sauvegarde et le recoller ailleurs.
 

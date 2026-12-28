@@ -552,6 +552,194 @@
         "etagesMin": 3,
         "multiplieClic": 8,
         "texte": "Touche la tour le plus vite possible !"
+      },
+      {
+        "id": "fete",
+        "nom": "Fête",
+        "poids": 5,
+        "duree": 30,
+        "etagesMin": 6,
+        "touches": 5,
+        "secondes": 8,
+        "multiplie": 3,
+        "dureeBonus": 30,
+        "texte": ""
+      }
+    ]
+  },
+  "fetes": [
+    {
+      "effet": "artifice",
+      "nom": "Feu d’artifice",
+      "texte": "Touche les 5 fusées pour les lancer !",
+      "fin": "Quel bouquet final !"
+    },
+    {
+      "effet": "parade",
+      "nom": "Grande parade",
+      "texte": "Attrape les 5 ballons !",
+      "fin": "New York t’applaudit !"
+    },
+    {
+      "effet": "petales",
+      "nom": "Fête des cerisiers",
+      "texte": "Cueille les 5 fleurs !",
+      "fin": "La tour est toute fleurie !"
+    },
+    {
+      "effet": "sable",
+      "nom": "Tempête de sable",
+      "texte": "Souffle le sable des 5 étages !",
+      "fin": "La tour brille à nouveau !"
+    },
+    {
+      "effet": "etoiles",
+      "nom": "Pluie d’étoiles filantes",
+      "texte": "Attrape les 5 étoiles !",
+      "fin": "Tous les vœux sont faits !"
+    }
+  ],
+  "decor": {
+    "couleurs": [
+      {
+        "id": "ocean",
+        "nom": "Océan",
+        "prix": 4,
+        "tons": [
+          14217460,
+          2071505,
+          1459822,
+          11069695
+        ]
+      },
+      {
+        "id": "bonbon",
+        "nom": "Bonbon",
+        "prix": 4,
+        "tons": [
+          16765411,
+          16736162,
+          8081315,
+          14021631
+        ]
+      },
+      {
+        "id": "foret",
+        "nom": "Forêt",
+        "prix": 5,
+        "tons": [
+          15655876,
+          5938763,
+          3104058,
+          13496004
+        ]
+      },
+      {
+        "id": "couchant",
+        "nom": "Couchant",
+        "prix": 5,
+        "tons": [
+          16767416,
+          16739146,
+          9056082,
+          16770761
+        ]
+      },
+      {
+        "id": "neige",
+        "nom": "Neige",
+        "prix": 6,
+        "tons": [
+          16777215,
+          9425151,
+          6981304,
+          14874111
+        ]
+      },
+      {
+        "id": "chocolat",
+        "nom": "Chocolat",
+        "prix": 6,
+        "tons": [
+          10118724,
+          15980968,
+          4401179,
+          16771529
+        ]
+      },
+      {
+        "id": "minuit",
+        "nom": "Minuit",
+        "prix": 8,
+        "tons": [
+          4147064,
+          5759192,
+          1514296,
+          12175615
+        ]
+      },
+      {
+        "id": "or",
+        "nom": "Tout en or",
+        "prix": 20,
+        "tons": [
+          16766826,
+          16773560,
+          11762194,
+          16774095
+        ]
+      }
+    ],
+    "toits": [
+      {
+        "id": "mansarde",
+        "nom": "Parisien",
+        "prix": 3
+      },
+      {
+        "id": "jardin",
+        "nom": "Jardin",
+        "prix": 4
+      },
+      {
+        "id": "dome",
+        "nom": "Dôme",
+        "prix": 4
+      },
+      {
+        "id": "reservoir",
+        "nom": "Château d’eau",
+        "prix": 4
+      },
+      {
+        "id": "gradins",
+        "nom": "Gradins",
+        "prix": 5
+      },
+      {
+        "id": "fleche",
+        "nom": "Flèche",
+        "prix": 5
+      },
+      {
+        "id": "antenne",
+        "nom": "Antenne",
+        "prix": 5
+      },
+      {
+        "id": "pagode",
+        "nom": "Pagode",
+        "prix": 8
+      },
+      {
+        "id": "voile",
+        "nom": "Voile",
+        "prix": 8
+      },
+      {
+        "id": "couronne",
+        "nom": "Couronne",
+        "prix": 12
       }
     ]
   },

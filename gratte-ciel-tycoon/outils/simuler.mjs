@@ -12,7 +12,7 @@ const P = PROFILS[profil], temps = [];
 const j = new Jeu(etatNeuf(graine)); const jalons = [], file = [];
 let t = 0, act = 0, clic = 0, dernier = 0, pire = { d: 0 }, dernierAchat = 0, pireAchat = { d: 0 }, premiereAm = 0, debut = 0, villes = 0;
 const plusTard = (d, f) => file.push([t + d, f]);
-j.on('evt', (v) => { if (j.alea() < P.evt) plusTard(4, () => { if (v.id === 'tempete') for (const i of [...(j.e.evt?.pannes || [])]) j.reparerEtage(i); else j.attraper(); }); });
+j.on('evt', (v) => { if (j.alea() < P.evt) plusTard(4, () => { if (v.id === 'tempete') for (const i of [...(j.e.evt?.pannes || [])]) j.reparerEtage(i); else if (v.id === 'fete') for (const x of [...(j.e.evt?.pts || [])]) j.toucherFete(x.k); else j.attraper(); }); });
 j.on('niveau', (r) => { if (!premiereAm) premiereAm = t; if (!r.silencieux) achat('amélioration'); });
 function achat(q) { const d = t - dernierAchat; if (d > pireAchat.d) pireAchat = { d, t, q, nb: j.nb }; dernierAchat = t; }
 const REPERES = [1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 35, 40, 45, 50, 56, 60, 67, 70, 78, 80, 89, 95, 100];

@@ -170,6 +170,38 @@ export const CONFIG = {
       { id: 'or', nom: 'Livraison en or', poids: 4, duree: 22, etagesMin: 1, multiplie: 4, dureeBonus: 25, texte: 'Un drone doré passe. Attrape-le !' },
       { id: 'tempete', nom: 'Tempête', poids: 3, duree: 32, etagesMin: 5, secondes: 10, multiplie: 2, dureeBonus: 40, texte: 'Répare les étages en panne !' },
       { id: 'touristes', nom: 'Bus de touristes', poids: 3, duree: 15, etagesMin: 3, multiplieClic: 8, texte: 'Touche la tour le plus vite possible !' },
+      // Fête locale : 5 choses à toucher, différente dans chaque ville (voir `fetes`)
+      { id: 'fete', nom: 'Fête', poids: 5, duree: 30, etagesMin: 6, touches: 5, secondes: 8, multiplie: 3, dureeBonus: 30, texte: '' },
+    ],
+  },
+
+  // La fête de chaque ville (même ordre que `villes`)
+  fetes: [
+    { effet: 'artifice', nom: 'Feu d’artifice', texte: 'Touche les 5 fusées pour les lancer !', fin: 'Quel bouquet final !' },
+    { effet: 'parade', nom: 'Grande parade', texte: 'Attrape les 5 ballons !', fin: 'New York t’applaudit !' },
+    { effet: 'petales', nom: 'Fête des cerisiers', texte: 'Cueille les 5 fleurs !', fin: 'La tour est toute fleurie !' },
+    { effet: 'sable', nom: 'Tempête de sable', texte: 'Souffle le sable des 5 étages !', fin: 'La tour brille à nouveau !' },
+    { effet: 'etoiles', nom: 'Pluie d’étoiles filantes', texte: 'Attrape les 5 étoiles !', fin: 'Tous les vœux sont faits !' },
+  ],
+
+  // --- Décoration : achetée avec les étoiles, juste pour le plaisir des yeux ------
+  // tons : murs, détails, toit, vitres
+  decor: {
+    couleurs: [
+      { id: 'ocean', nom: 'Océan', prix: 4, tons: [0xd8f0f4, 0x1f9bd1, 0x16466e, 0xa8e8ff] },
+      { id: 'bonbon', nom: 'Bonbon', prix: 4, tons: [0xffd1e3, 0xff5fa2, 0x7b4fa3, 0xd5f3ff] },
+      { id: 'foret', nom: 'Forêt', prix: 5, tons: [0xeee3c4, 0x5a9e4b, 0x2f5d3a, 0xcdeec4] },
+      { id: 'couchant', nom: 'Couchant', prix: 5, tons: [0xffd9b8, 0xff6b4a, 0x8a2f52, 0xffe6c9] },
+      { id: 'neige', nom: 'Neige', prix: 6, tons: [0xffffff, 0x8fd0ff, 0x6a86b8, 0xe2f5ff] },
+      { id: 'chocolat', nom: 'Chocolat', prix: 6, tons: [0x9a6644, 0xf3d9a8, 0x43281b, 0xffe9c9] },
+      { id: 'minuit', nom: 'Minuit', prix: 8, tons: [0x3f4778, 0x57e0d8, 0x171b38, 0xb9c8ff] },
+      { id: 'or', nom: 'Tout en or', prix: 20, tons: [0xffd76a, 0xfff1b8, 0xb37a12, 0xfff3cf] },
+    ],
+    toits: [
+      { id: 'mansarde', nom: 'Parisien', prix: 3 }, { id: 'jardin', nom: 'Jardin', prix: 4 }, { id: 'dome', nom: 'Dôme', prix: 4 },
+      { id: 'reservoir', nom: 'Château d’eau', prix: 4 }, { id: 'gradins', nom: 'Gradins', prix: 5 }, { id: 'fleche', nom: 'Flèche', prix: 5 },
+      { id: 'antenne', nom: 'Antenne', prix: 5 }, { id: 'pagode', nom: 'Pagode', prix: 8 }, { id: 'voile', nom: 'Voile', prix: 8 },
+      { id: 'couronne', nom: 'Couronne', prix: 12 },
     ],
   },
 
