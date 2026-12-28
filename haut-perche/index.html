@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Haut perché</title>
+<meta name="claude:search" content="Un jeu de simulation de vie en 3D, en français, sur des îles flottantes. On crée ses personnages, on les promène au joystick, on construit et décore leur maison avec plus de 250 meubles, on gère besoins, métiers, talents, amours, bébés et animaux. Une histoire à missions, des demandes de voisins, huit mini-jeux (taxi volant, tour, danse, cristaux, bonbons, pêche, cuisine, saute-nuages), des surprises, des niveaux, des coffres et des cartes à collectionner. Style coloré façon maquette. Ressemble à Les Sims ; aussi appelé jeu de vie, life sim, jeu de maison.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Unbounded:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="style.css">
+</head><body class="title">
+<canvas id="view" aria-label="Vue 3D de l’île"></canvas>
+<div id="over"></div>
+<div id="tip" hidden></div>
+
+<section id="home">
+  <h1>Haut perché</h1>
+  <p>Une maison, des voisins, toute une vie. Le tout sur une île qui flotte.</p>
+  <div class="go">
+    <button class="big hot" id="resume" data-do="resume" hidden><i class="ph-fill ph-play"></i><span></span></button>
+    <button class="big hot" id="demo" data-do="demo"><i class="ph-fill ph-play"></i>Jouer tout de suite</button>
+    <button class="big" data-do="fams"><i class="ph-fill ph-users-three"></i>Foyers prêts à jouer</button>
+    <button class="big" data-do="create"><i class="ph-fill ph-user-plus"></i>Créer mon foyer</button>
+    <button class="big" id="bsaves" data-do="saves" hidden><i class="ph-fill ph-floppy-disk"></i>Mes parties</button>
+    <button class="big" data-do="menu:jeu"><i class="ph-fill ph-gear-six"></i>Options</button>
+  </div>
+</section>
+
+<div id="hud">
+  <div id="top">
+    <div class="pill" id="clock"><i id="wic"></i><span><b id="time"></b><small id="date"></small></span></div>
+    <div class="pill speeds" role="group" aria-label="Vitesse"><button data-do="speed:0" title="Pause (espace)" aria-label="Pause"><i class="ph-fill ph-pause"></i></button><button data-do="speed:1" title="Normal (1)" aria-label="Vitesse normale"><i class="ph-fill ph-play"></i></button><button data-do="speed:2" title="Rapide (2)" aria-label="Rapide"><i class="ph-fill ph-fast-forward"></i></button><button data-do="speed:3" title="Très rapide (3)" aria-label="Très rapide"><i class="ph-fill ph-skip-forward"></i></button></div>
+    <div class="pill" id="cash"><i class="ph-fill ph-feather"></i><b id="money"></b></div>
+    <div class="pill" id="fete" hidden></div>
+    <nav class="pill"><button data-do="build" id="bhome" title="Construire (B)"></button><button data-do="phone" title="Téléphone (P)" aria-label="Téléphone"><i class="ph-fill ph-device-mobile"></i><span>Téléphone</span></button><button data-do="photo" title="Mode photo" aria-label="Mode photo"><i class="ph-fill ph-camera"></i></button><button data-do="menu" title="Menu" aria-label="Menu"><i class="ph-fill ph-gear-six"></i></button></nav>
+  </div>
+  <div id="av" hidden><button id="avm" data-do="av:mission"><span id="avl"></span><span id="avt"></span></button><button id="avj" data-do="av:jeux" title="Mini-jeux" aria-label="Mini-jeux"><i class="ph-fill ph-game-controller"></i></button></div>
+  <div id="cam"><button data-do="rot:1" title="Tourner à gauche (A)" aria-label="Tourner à gauche"><i class="ph-fill ph-arrow-arc-left"></i></button><button data-do="rot:-1" title="Tourner à droite (E)" aria-label="Tourner à droite"><i class="ph-fill ph-arrow-arc-right"></i></button><button class="zm" data-do="zoom:.8" title="Zoomer" aria-label="Zoomer"><i class="ph-fill ph-magnifying-glass-plus"></i></button><button class="zm" data-do="zoom:1.25" title="Dézoomer" aria-label="Dézoomer"><i class="ph-fill ph-magnifying-glass-minus"></i></button><button data-do="walls" title="Murs et toit (W)" aria-label="Murs et toit" id="wallb"><i class="ph-fill ph-wall"></i></button></div>
+  <div id="live">
+    <div id="queue"></div><div id="fam"></div>
+    <div id="panel"><header id="phead"></header><div id="mini"></div><div id="tabs"></div><div id="pbody"></div></div>
+  </div>
+  <div id="ctl">
+    <div id="acts"><button id="emob" data-do="emo" title="Émotes (G)" aria-label="Émotes"><i class="ph-fill ph-mask-happy"></i></button><button id="act" data-do="act" title="Agir (F)"></button></div>
+    <div id="stick" role="img" aria-label="Joystick : glissez pour marcher, poussez à fond pour courir"><i class="ph-fill ph-caret-up"></i><i class="ph-fill ph-caret-right"></i><i class="ph-fill ph-caret-down"></i><i class="ph-fill ph-caret-left"></i><div id="knob"></div></div>
+  </div>
+  <div id="buildbar"><div id="btools"></div><div id="bcat"><label><i class="ph-fill ph-magnifying-glass"></i><input id="bfind" type="search" placeholder="Chercher" aria-label="Chercher un objet" autocomplete="off"></label><div id="bcats"></div></div><div id="bitems"></div></div>
+</div>
+<div id="selbar" hidden></div>
+<div id="cas" hidden></div>
+<div id="shot"></div>
+<section id="jeu" aria-label="Mini-jeu" hidden>
+  <canvas id="jcan"></canvas>
+  <div id="jtop"><button data-do="jpause" title="Pause (Échap)" aria-label="Pause"><i class="ph-fill ph-pause"></i></button><div id="jsc"></div><div id="jinf"></div></div>
+  <div id="jflag" role="status" hidden></div><div id="jmsg"></div><div id="jpops"></div><div id="jbtn" hidden></div><div id="jpan" hidden></div>
+</section>
+<div id="ban" role="status" hidden></div>
+<div id="dial" data-do="dial" hidden></div>
+<div id="pop" hidden></div>
+<div id="sheet" hidden></div>
+<div id="toasts" role="status"></div>
+<div id="load">Chargement de l’île…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/data.js"></script><script src="js/models.js"></script><script src="js/objets.js"></script><script src="js/persos.js"></script><script src="js/sim.js"></script><script src="js/vie.js"></script><script src="js/lieux.js"></script><script src="js/world.js"></script><script src="js/audio.js"></script><script src="js/ui.js"></script><script src="js/telephone.js"></script><script src="js/bati.js"></script><script src="js/createur.js"></script><script src="js/plus.js"></script><script src="js/plusobjets.js"></script><script src="js/histoire.js"></script><script src="js/aventure.js"></script><script src="js/coffres.js"></script><script src="js/jeux.js"></script><script src="js/jeux2.js"></script><script src="js/evenements.js"></script><script src="js/joystick.js"></script>
+</body></html>
