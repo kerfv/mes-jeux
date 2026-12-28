@@ -14,17 +14,17 @@ export const CONFIG = {
   construction: {
     base: 50,                 // prix du tout premier étage
     // À chaque étage, le prix est multiplié par : fin + (debut - fin) × exp(-n / vitesse)
-    croissance: { debut: 2.5, fin: 1.305, vitesse: 6 },
+    croissance: { debut: 2.5, fin: 1.304, vitesse: 6 },
   },
   gain: {
     base: 2,                  // pièces par seconde du premier étage au niveau 1
-    vueParEtage: 1.28,       // plus c'est haut, plus la vue rapporte
+    vueParEtage: 1.2835,       // plus c'est haut, plus la vue rapporte
   },
 
   // --- Améliorations ----------------------------------------------------------
   amelioration: {
-    ratio: 0.7,               // 1re amélioration = 70 % du prix de l'étage
-    croissance: 1.152,        // prix de chaque niveau suivant
+    ratio: 0.69,              // 1re amélioration = 69 % du prix de l'étage
+    croissance: 1.1495,       // prix de chaque niveau suivant
     niveauMax: 100,
     // Aux paliers, le décor change et le gain est multiplié.
     paliers: [
@@ -152,13 +152,14 @@ export const CONFIG = {
   // bonus : multiplicateur permanent gagné quand on TERMINE la ville.
   villes: [
     { id: 'paris', nom: 'Paris', couts: 1, bonus: 6, atout: null, atoutTexte: 'Ville de départ' },
-    { id: 'newyork', nom: 'New York', couts: 5, bonus: 7, atout: { types: ['bureaux', 'cinema', 'restaurant'], multiplie: 2 }, atoutTexte: 'Restaurants, bureaux et cinémas ×2' },
-    { id: 'tokyo', nom: 'Tokyo', couts: 32, bonus: 8, atout: { moment: 'nuit', multiplie: 2 }, atoutTexte: 'Tous les gains ×2 la nuit' },
-    { id: 'dubai', nom: 'Dubaï', couts: 240, bonus: 9, atout: { types: ['boutique', 'hotel', 'piscine'], multiplie: 2.5 }, atoutTexte: 'Boutiques, hôtels et piscines ×2,5' },
-    { id: 'lune', nom: 'La Lune', couts: 2000, bonus: 10, atout: { types: ['cafe', 'laboratoire', 'station'], multiplie: 3 }, atoutTexte: 'Cafés, laboratoires et stations ×3' },
+    { id: 'newyork', nom: 'New York', couts: 20, bonus: 7, atout: { types: ['bureaux', 'cinema', 'restaurant'], multiplie: 2 }, atoutTexte: 'Restaurants, bureaux et cinémas ×2' },
+    { id: 'tokyo', nom: 'Tokyo', couts: 100, bonus: 8, atout: { moment: 'nuit', multiplie: 2 }, atoutTexte: 'Tous les gains ×2 la nuit' },
+    { id: 'dubai', nom: 'Dubaï', couts: 1800, bonus: 9, atout: { types: ['boutique', 'hotel', 'piscine'], multiplie: 2.5 }, atoutTexte: 'Boutiques, hôtels et piscines ×2,5' },
+    { id: 'lune', nom: 'La Lune', couts: 22000, bonus: 10, atout: { types: ['cafe', 'laboratoire', 'station'], multiplie: 3 }, atoutTexte: 'Cafés, laboratoires et stations ×3' },
   ],
+  premierEtageOffert: true,   // dans une nouvelle ville, on arrive avec le prix du premier étage
   // Après la Lune, on refait un tour du monde : prix × couts, gains × bonus déjà acquis.
-  tourDuMonde: { couts: 22000 },
+  tourDuMonde: { couts: 130000 },
 
   // --- Événements surprises -----------------------------------------------------
   evenements: {

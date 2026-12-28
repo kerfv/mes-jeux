@@ -104,8 +104,10 @@ export class Forme {
     return this;
   }
   get vide() { return !this.i.length; }
+  // Petits détails rangés à la fin : de loin, on ne les dessine pas
+  fin(o) { if (!this.i2) { this.i1 = this.i; this.i2 = []; } this.i = o ? this.i2 : this.i1; return this; }
   finir() {
-    const g = new THREE.BufferGeometry(), N = this.p.length / 3;
+    const g = new THREE.BufferGeometry(), N = this.p.length / 3; if (this.i2) { g.userData.loin = this.i1.length; this.i = this.i1.concat(this.i2); this.i1 = this.i2 = null; }
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this.p), 3));
     g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(this.n), 4, true));
     g.setAttribute('aCoul', new THREE.BufferAttribute(new Uint8Array(this.c), 4, true));

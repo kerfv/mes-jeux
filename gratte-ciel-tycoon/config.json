@@ -6,17 +6,17 @@
     "base": 50,
     "croissance": {
       "debut": 2.5,
-      "fin": 1.305,
+      "fin": 1.304,
       "vitesse": 6
     }
   },
   "gain": {
     "base": 2,
-    "vueParEtage": 1.28
+    "vueParEtage": 1.2835
   },
   "amelioration": {
-    "ratio": 0.7,
-    "croissance": 1.152,
+    "ratio": 0.69,
+    "croissance": 1.1495,
     "niveauMax": 100,
     "paliers": [
       {
@@ -448,7 +448,7 @@
     {
       "id": "newyork",
       "nom": "New York",
-      "couts": 5,
+      "couts": 20,
       "bonus": 7,
       "atout": {
         "types": [
@@ -463,7 +463,7 @@
     {
       "id": "tokyo",
       "nom": "Tokyo",
-      "couts": 32,
+      "couts": 100,
       "bonus": 8,
       "atout": {
         "moment": "nuit",
@@ -474,7 +474,7 @@
     {
       "id": "dubai",
       "nom": "Dubaï",
-      "couts": 240,
+      "couts": 1800,
       "bonus": 9,
       "atout": {
         "types": [
@@ -489,7 +489,7 @@
     {
       "id": "lune",
       "nom": "La Lune",
-      "couts": 2000,
+      "couts": 22000,
       "bonus": 10,
       "atout": {
         "types": [
@@ -502,8 +502,9 @@
       "atoutTexte": "Cafés, laboratoires et stations ×3"
     }
   ],
+  "premierEtageOffert": true,
   "tourDuMonde": {
-    "couts": 22000
+    "couts": 130000
   },
   "evenements": {
     "premier": 70,

@@ -448,6 +448,7 @@ export class Jeu {
     });
     if (e.objectif < C.objectifs.length) e.objectif = C.objectifs.length;
     for (let k = 0; k < this.atelier('depart'); k++) this.poser(this.conseil(), true);
+    if (C.premierEtageOffert) e.argent = this.prixEtage(this.conseil()); // on arrive avec de quoi poser le premier étage
     this.calculer(); this.remplirMissions(); this.verifier(); this.dire('ville'); return true;
   }
 

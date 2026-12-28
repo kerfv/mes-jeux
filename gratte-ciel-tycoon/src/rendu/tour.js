@@ -62,7 +62,7 @@ export class Tour {
   }
   majDecor(i) { // le niveau a passé un palier : nouveau décor avec un petit « pop »
     const e = this.etages[i]; if (!e) return; const p = palier(e.f.n); if (p === e.p) { e.pulse = Math.max(e.pulse, 0.5); return; }
-    e.p = p; e.coque.geometry.dispose(); e.coque.geometry = coque(this.style, i, e.f, p, e.lie);
+    e.p = p; e.coque.geometry.dispose(); e.coque.geometry = coque(this.style, i, e.f, p, e.lie); e.lo = null;
     if (e.inter) { e.grp.remove(e.inter); e.inter.geometry.dispose(); e.inter = null; } e.pulse = 1.6;
   }
   majToit() {
@@ -122,6 +122,7 @@ export class Tour {
       const d = Math.abs(this.yDe(e.i) - cy), pres = camD < 105 && d < 26 + camD * 0.55 && !(this.pose && this.pose.e !== e && false);
       if (pres && !e.inter && quota > 0) { quota--; e.inter = new THREE.Mesh(interieur(this.style, e.i, e.f, e.p), this.mInter); e.grp.add(e.inter); }
       if (e.inter) { e.inter.visible = pres; e.inter.material = this.pannes.has(e.i) ? this.mPanne : this.mInter; if (d > 130) { e.grp.remove(e.inter); e.inter.geometry.dispose(); e.inter = null; } }
+      const lo = Math.hypot(camD, d) > 95; if (lo !== e.lo) { e.lo = lo; const g = e.coque.geometry; g.setDrawRange(0, lo ? g.userData.loin ?? Infinity : Infinity); }
       e.coque.material = this.pannes.has(e.i) ? this.mPanne : this.mCoque; e.ens.visible = camD < 130 && !this.pannes.has(e.i);
     }
     // Toit

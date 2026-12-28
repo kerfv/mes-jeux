@@ -52,17 +52,17 @@ export function coque(style, i, f, palier, lie) {
       for (let j = 0; j <= n; j++) { g.boite(-L / 2 + j * w, 0.26, 0, 0.46, 2.3, 0.26, mur); }
       g.boite(0, 2.2, 0, L, 0.35, 0.2, mur);
       for (let j = 0; j < n; j++) { const x = -L / 2 + (j + 0.5) * w; for (const q of [-1, 1]) { g.boite(x + q * (w / 2 - 0.32), 1.95, 0, 0.2, 0.3, 0.2, mur); } g.boite(x, 2.25, 0.14, 0.22, 0.34, 0.08, melange(mur, 0xffffff, 0.35)); }
-      g.boite(0, 0.72, 0.36, L, 0.05, 0.05, FER); const b = Math.round(L / 0.28); for (let j = 0; j <= b; j++) g.boite(-L / 2 + (j * L) / b, 0.26, 0.36, 0.035, 0.48, 0.035, FER);
+      g.boite(0, 0.72, 0.36, L, 0.05, 0.05, FER); g.fin(1); const b = Math.round(L / 0.28); for (let j = 0; j <= b; j++) g.boite(-L / 2 + (j * L) / b, 0.26, 0.36, 0.035, 0.48, 0.035, FER); g.fin(0);
     } else if (fac === 3) { for (let j = 0; j <= n; j++) g.boite(-L / 2 + j * w, 0.26, 0.02, 0.1, 2.3, 0.18, style.accent); g.boite(0, 0.26, 0, L, 0.12, 0.14, mur); g.boite(0, 1.85, 0.02, L, 0.08, 0.14, style.accent); }
     else { g.boite(0, 0.26, 0, L, 0.14, 0.16, mur); for (let j = 0; j <= n; j++) g.boite(-L / 2 + j * w, 0.1, 0.22, 0.09, 2.9, 0.56, j % 2 ? mur : style.accent); }
     // Décor des paliers
     const grand = L > 3.6;
-    if (palier >= 1 && !haus) { if (grand) bac(g, 0, 0.26, 0.34, Math.min(L - 1.4, 3), al); else if (kk % 3 === 0) bac(g, 0, 0.26, 0.32, L * 0.7, al); }
-    if (palier >= 1 && haus) for (let j = 0; j < n; j += 2) bac(g, -L / 2 + (j + 0.5) * w, 0.3, 0.2, w * 0.55, al);
+    g.fin(1); if (palier >= 1 && !haus) { if (grand) bac(g, 0, 0.26, 0.34, Math.min(L - 1.4, 3), al); else if (kk % 3 === 0) bac(g, 0, 0.26, 0.32, L * 0.7, al); }
+    if (palier >= 1 && haus) for (let j = 0; j < n; j += 2) bac(g, -L / 2 + (j + 0.5) * w, 0.3, 0.2, w * 0.55, al); g.fin(0);
     if (palier >= 2 && (grand ? kk % 2 === 0 || al() < style.balcons : kk % 4 === 1)) {
       const W = grand ? L * 0.62 : L * 0.95; g.boite(0, 0.08, 0.78, W, 0.16, 1.1, trim, or ? 0.12 : 0); g.boite(0, 0.24, 1.3, W, 0.42, 0.04, melange(style.verre, 0xffffff, 0.3), 0.1); g.boite(0, 0.66, 1.3, W, 0.06, 0.08, or ? OR : BLANC);
-      for (const q of [-1, 1]) g.boite(q * W / 2, 0.24, 0.8, 0.05, 0.46, 1.04, or ? OR : BLANC);
-      g.cyl(-W * 0.36, 0.24, 1.05, 0.16, 0.2, 0.28, 0xc9764a, 0, 6); g.boule(-W * 0.36, 0.72, 1.05, 0.27, 0x58a84f); if (grand) { g.cyl(W * 0.25, 0.24, 0.95, 0.04, 0.04, 1.2, BLANC, 0, 5); g.cyl(W * 0.25, 1.35, 0.95, 0.55, 0.04, 0.26, T[0], 0.1, 8); }
+      g.fin(1); for (const q of [-1, 1]) g.boite(q * W / 2, 0.24, 0.8, 0.05, 0.46, 1.04, or ? OR : BLANC);
+      g.cyl(-W * 0.36, 0.24, 1.05, 0.16, 0.2, 0.28, 0xc9764a, 0, 6); g.boule(-W * 0.36, 0.72, 1.05, 0.27, 0x58a84f); if (grand) { g.cyl(W * 0.25, 0.24, 0.95, 0.04, 0.04, 1.2, BLANC, 0, 5); g.cyl(W * 0.25, 1.35, 0.95, 0.55, 0.04, 0.26, T[0], 0.1, 8); } g.fin(0);
     }
     if (palier >= 3) { g.boite(0, 2.47, 0.2, L, 0.07, 0.07, T[4], N); g.boite(0, 0.2, haus ? 0.44 : 0.29, L, 0.06, 0.05, T[4], N); }
   }
@@ -75,8 +75,8 @@ export function coque(style, i, f, palier, lie) {
     g.repere(a, Math.sin(a) * d, Math.cos(a) * d);
     g.boite(0, 2.36, 0.26, 3.7, 0.76, 0.12, melange(T[0], 0x101428, 0.72)); g.boite(0, 2.3, 0.27, 3.8, 0.06, 0.16, or ? OR : T[4], palier >= 1 ? N : 0.4); g.boite(0, 3.12, 0.27, 3.8, 0.06, 0.16, or ? OR : T[4], palier >= 1 ? N : 0.4);
     if (palier >= 1 && k % 2 === 0) auvent(g, 3.4, T[0], 0xffffff);
-    if (or || f.r) for (const x of [-1.95, 1.95]) { g.boule(x, 2.75, 0.4, 0.24, OR, 0.75); }
-    if (palier >= 2) for (let q = 0; q < 7; q++) g.boule(-1.65 + q * 0.55, 3.2, 0.34, 0.06, 0xffe9a8, N);
+    g.fin(1); if (or || f.r) for (const x of [-1.95, 1.95]) { g.boule(x, 2.75, 0.4, 0.24, OR, 0.75); }
+    if (palier >= 2) for (let q = 0; q < 7; q++) g.boule(-1.65 + q * 0.55, 3.2, 0.34, 0.06, 0xffe9a8, N); g.fin(0);
   });
   return g.repere(0).finir();
 }
