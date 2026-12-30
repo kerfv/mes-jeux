@@ -6,7 +6,7 @@ const SURFACES = {
   terre: { nom: 'Terre', mu: .80, sp: .18, roul: .028, mou: .3, jet: 'poussiere', son: 'gravier' },
   herbe: { nom: 'Herbe', mu: .68, sp: .19, roul: .045, mou: .4, jet: 'terre', son: 'herbe' },
   boue: { nom: 'Boue', mu: .60, sp: .27, roul: .070, mou: 1, jet: 'boue', son: 'boue' },
-  neige: { nom: 'Neige', mu: .44, sp: .22, roul: .048, mou: .8, jet: 'neige', son: 'neige' },
+  neige: { nom: 'Neige', mu: .53, sp: .22, roul: .048, mou: .8, jet: 'neige', son: 'neige' },
   sable: { nom: 'Sable', mu: .64, sp: .32, roul: .085, mou: .9, jet: 'sable', son: 'sable' },
   roche: { nom: 'Roche', mu: .95, sp: .13, roul: .018, mou: 0, jet: null, son: 'route' },
 };

@@ -176,6 +176,7 @@ void main(){
  float loinD=smoothstep(60.,260.,dist);
  // poids des couches
  float pente=1.-N.y,roc=smoothstep(uRoc.x,uRoc.y,pente+(b2.r-.5)*uRoc.z+(b1.g-.5)*uRoc.z);
+ if(uStrate.z>0.)roc=max(roc,(1.-hors)*smoothstep(uStrate.z,uStrate.z+4.,vP.y+(b2.r-.5)*3.)*smoothstep(20.,90.,p.x+260.*smoothstep(14.,22.,vP.y)));
  float pis=smoothstep(.3,.7,m.r+(b2.b-.5)*.35);float solB=smoothstep(uMel.x-uMel.y,uMel.x+uMel.y,b1.r*.65+b2.g*.35+uMel.z);
  vec4 a,n;vec4 A=vec4(0.),T=vec4(0.);float S=0.,h;
  vec4 ca,cn;lire(0,p,gX,gY,A,T);float rel=uRel[0];

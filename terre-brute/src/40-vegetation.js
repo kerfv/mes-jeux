@@ -125,6 +125,10 @@ void main(){float n=ign(gl_FragCoord.xy);if(1.-n>vX.z||n>vX.w)discard;vec3 u=vec
  vec3 N=normalize(vN),T=normalize(vec3(-N.z,1e-3,N.x));N=normalize(N+(T*(m.x*2.-1.)+vec3(0,1,0)*(m.y*2.-1.))*uTon.w);
  float mou=smoothstep(.25,.75,bruitT(vP.xz*.31+vP.y*.13).g+.25*(1.-smoothstep(0.,.12,vC.y)));alb=mix(alb,vec3(.10,.115,.04),mou*.22);
  float nei=vX.y*smoothstep(.1,.6,N.y+bruitT(vec2(vP.x+vP.z,vP.y)*.35).g*.9-.35);alb=mix(alb,vec3(.8,.82,.86),nei);
+#ifdef CACTUS
+ float fr=vU.x*13.,rb=fract(fr)*2.-1.,cr=1.-rb*rb,net=smoothstep(.8,.25,fwidth(fr));vec3 g0=mix(vec3(.10,.135,.055),mix(vec3(.050,.075,.030),vec3(.175,.215,.090),smoothstep(0.,.9,cr)),net)*mix(.8,1.25,fract(vX.x*5.1));
+ float ar=smoothstep(.26,.06,abs(rb))*smoothstep(.55,.2,abs(fract(vU.y*7.)*2.-1.))*net;alb=mix(g0,vec3(.52,.43,.28),ar*.65);alb=mix(alb,vec3(.20,.14,.085),smoothstep(.13,.0,vC.y+(a.g-.4)*.1));N=normalize(normalize(vN)+T*rb*.95*net);m.z=.72;m.w=mix(1.,mix(.5,1.,cr),net);
+#endif
 #ifdef CUIT
  o=CUIT==1?vec4(sqrt(alb),1.):vec4(N*.5+.5,1.);return;
 #else

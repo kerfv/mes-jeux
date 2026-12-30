@@ -50,7 +50,7 @@ nav button:hover,.nom .fleche:hover{background:rgba(26,22,18,.82)}
 #vStats dd i{display:block;height:100%;background:var(--os);border-radius:2px;transition:width .35s ease-out}
 .depart{grid-column:1/-1;display:grid;grid-template-columns:1fr minmax(260px,320px);gap:24px;align-items:end}
 .lieux{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:3px}
-.lieu{position:relative;padding:0;height:auto;aspect-ratio:16/10;min-height:84px;overflow:hidden;text-align:left;border:1px solid var(--trait);background:#3a342d center/cover}
+.lieu{position:relative;padding:0;min-width:0;height:clamp(84px,17vh,150px);overflow:hidden;text-align:left;border:1px solid var(--trait);background:#3a342d center/cover}
 .lieu:hover{border-color:var(--sourd)}
 .lieu span{position:absolute;inset:auto 0 0;padding:26px 12px 8px;background:linear-gradient(0deg,rgba(18,15,12,.86),rgba(18,15,12,0));font-size:18px;line-height:1.1}
 .lieu small{display:block;font:400 13.5px/1.25 Barlow,sans-serif;color:var(--sourd);margin-top:3px}
@@ -126,6 +126,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--rouge2);background:t
 .touches dt{display:flex;gap:5px}
 kbd{font:600 15px/1 "Barlow Semi Condensed","Arial Narrow",sans-serif;min-width:28px;text-align:center;padding:6px 8px;border:1px solid var(--trait);border-radius:4px;background:rgba(241,235,223,.08)}
 
+@media (max-width:1180px){.lieu small{display:none}.lieu span{font-size:16px;padding:22px 8px 7px}}
 /* téléphone tenu droit */
 @media (max-aspect-ratio:1/1){
   #menu{grid-template:auto 1fr auto auto/1fr;gap:12px;padding-inline:calc(16px + var(--gt)) calc(16px + var(--dt));background:linear-gradient(0deg,rgba(24,20,16,.86) 30%,rgba(24,20,16,0) 66%),linear-gradient(180deg,rgba(24,20,16,.42),rgba(24,20,16,0) 16%)}
@@ -138,8 +139,7 @@ kbd{font:600 15px/1 "Barlow Semi Condensed","Arial Narrow",sans-serif;min-width:
   #vStats{grid-template-columns:auto 1fr auto 1fr;gap:6px 10px;font-size:14px}
   .depart{grid-row:4;grid-template-columns:1fr;gap:12px}
   .lieux{display:flex;overflow-x:auto;gap:10px;margin-inline:-16px;padding:3px 16px;scroll-snap-type:x proximity;scrollbar-width:none}
-  .lieu{flex:0 0 156px;height:98px;aspect-ratio:auto;scroll-snap-align:center}
-  .lieu small{display:none}
+  .lieu{flex:0 0 156px;height:98px;scroll-snap-align:center}
   .lance{grid-template-columns:1fr;gap:8px}
   #record{text-align:center}
   #chrono{top:calc(140px + var(--ht));left:calc(16px + var(--gt));transform:none;padding:5px 14px 6px;text-align:left}
@@ -155,17 +155,21 @@ kbd{font:600 15px/1 "Barlow Semi Condensed","Arial Narrow",sans-serif;min-width:
 /* téléphone couché */
 @media (max-height:500px) and (min-aspect-ratio:1/1){
   .ecran{padding-block:calc(10px + var(--ht)) calc(10px + var(--bt))}
-  #menu{gap:6px 20px;grid-template-columns:minmax(230px,270px) 1fr}
+  #menu{gap:4px 20px;grid-template:auto minmax(0,1fr) auto/minmax(230px,270px) 1fr}
+  .veh{align-self:start}.fleche{height:44px}
   h1{font-size:26px}.nom h2{font-size:30px}.nom p{font-size:15px}
   #vTexte{display:none}
   #vStats{gap:3px 12px;font-size:13.5px;margin-top:6px}
-  .lieu{aspect-ratio:auto;height:74px;min-height:0}.lieu span{font-size:15.5px;padding:18px 8px 5px}.lieu small{display:none}
-  .modes button{font-size:14.5px;padding:0 4px}.lance{gap:6px}#record{font-size:14px;line-height:1.2;min-height:1.2em}#bGo{min-height:46px;font-size:18px}
-  .depart{gap:16px;grid-template-columns:1fr 250px}
+  .lieu{height:74px}.lieu span{font-size:13.5px;letter-spacing:-.01em;padding:18px 5px 4px}.lieux{gap:6px}
+  .modes button{font-size:14.5px;padding:0 4px}.lance{gap:6px}#record{font-size:14px;line-height:1.2;min-height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bGo{min-height:46px;font-size:18px}
+  .depart{gap:16px;grid-template-columns:minmax(0,1fr) 250px}
   .fenetre{padding:16px;gap:8px}.fenetre h2{font-size:26px;margin:0}
   #pause,#fin{width:min(560px,100%);grid-template-columns:1fr 1fr}#pause h2,#pMenu,#fMenu,#fin h2,#fin .grand,#fRecord,#tPas,#fPassages{grid-column:1/-1}#tPas{display:none}
   #fPassages{grid-template-columns:repeat(4,1fr);gap:0 18px;font-size:13.5px}
   .fenetre .grand{font-size:40px}
   #tactile{height:180px}
+  #pedales{grid-template-columns:auto auto auto}
+  #tMain{grid-column:auto;width:78px;height:72px;border-radius:14px;line-height:1.15}
 }
+@media (max-height:500px) and (min-aspect-ratio:1/1) and (max-width:720px){.lieu span{font-size:13px;padding-inline:4px}.depart{grid-template-columns:minmax(0,1fr) 224px}.modes button{font-size:13.5px;padding:0 2px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

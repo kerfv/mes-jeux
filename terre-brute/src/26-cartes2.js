@@ -14,14 +14,14 @@ const marches = (h, pas, net) => { const t = h / pas, f = Math.floor(t); return 
       brume: { couleur: '#d99f7d', force: 1.05, soleil: '#ffb56b', forceSoleil: 2.3, densite: .0021, pente: .010, base: 0, debut: 30, expo: 5 }, sol: '#c08a60', lisiere: 0,
     },
     etalonnage: { expo: .92, sat: .93, contraste: 1.03, ombres: [1.0, .985, 1.03], lumieres: [1.03, 1.0, .965], bloom: .06, rayons: .30, grain: .022 },
-    sols: { noms: ['sable', 'terre', 'terre', 'roche', 'sable', 'gravier', 'ecorce'], tuiles: [6.5, 3.4, 3.2, 8, 5.2, 3], teintes: [['#ffe2c2', 1.12], ['#ffd2ae', 1.08], ['#ffd8b8', 1.14], ['#ffc09c', 1.12], ['#ffe0bf', 1.14], ['#ffdcc0', 1.1]], melange: [.60, .10, 0, .35], roche: [.17, .32, .10], couv: [1.4, 1.7, .5, .3], relief: [.55, .9, .9, 1.5, .55, 1], strates: [.85, 1, 0, 0], sec: 1 },
+    sols: { noms: ['sable', 'terre', 'terre', 'roche', 'sable', 'gravier', 'ecorce'], tuiles: [6.5, 3.4, 3.2, 8, 5.2, 3], teintes: [['#ffe2c2', 1.12], ['#ffd2ae', 1.08], ['#ffd8b8', 1.14], ['#ffc09c', 1.12], ['#ffe0bf', 1.14], ['#ffdcc0', 1.1]], melange: [.60, .10, 0, .35], roche: [.17, .32, .10], couv: [1.4, 1.7, .5, .3], relief: [.55, .9, .9, 1.5, .55, 1], strates: [.85, 1, 9.5, 0], sec: 1 },
     base(x, z, n) {
       dp = dp || versPiste(points); const D = Math.max(Math.abs(x), Math.abs(z)) < 560 ? dp(x, z) : 400, k = lisse(70, 170, x + 34 * n.g(x / 90, z / 90)), u = x * .8 + z * .6, v = -x * .6 + z * .8, ph = u / 96 + n.g(u / 210, v / 260) * 1.6 + n.g(v / 140, 3) * .5, f = ph - Math.floor(ph), s = f < .72 ? f / .72 : (1 - f) / .28, A = 10.5 * borne(.62 + .9 * n.g(v / 170 + 3, u / 300), .15, 1.4);
       const dune = s * s * (3 - 2 * s) * A * mel(1, .72, lisse(26, 6, D)) + n.f(x / 260, z / 260, 3) * 9, l = 15 + 11 * n.g(x / 46 + 7, z / 46) + 9 * n.g(x / 130, z / 130 + 4), mur = lisse(l, l + 15, D) * (27 + 20 * n.f(x / 120 + 2, z / 120, 3)) + lisse(l + 34, l + 60, D) * 19 * lisse(-.12, .1, n.f(x / 90, z / 90 + 6, 3)), butte = lisse(.17, .25, n.f(x / 170 + 11, z / 170 + 5, 3)) * lisse(34, 60, D) * 38; return mel(dune + butte, 3 + n.f(x / 200, z / 200, 3) * 8 + mur, k);
     },
-    fin(x, z, h, n, d) { const k = lisse(8.5, 13, h) * lisse(4, 11, d) * lisse(40, 120, x + 260 * lisse(14, 24, h)); return k > 0 ? mel(h, marches(h + n.g(x / 19, z / 19) * 2.2, 8.5, .21), k * .92) : h; },
+    fin(x, z, h, n, d) { const k = lisse(8.5, 13, h) * lisse(4, 11, d) * lisse(40, 120, x + 260 * lisse(14, 24, h)); return k > 0 ? mel(h, marches(h + n.g(x / 19, z / 19) * 2.2, 8.5, .31), k * .82) : h; },
     horizon: (x, z, n) => { const t = n.f(x / 620 + 3, z / 620, 4); return marches(lisse(-.02, .16, t) * 150 + lisse(.18, .3, t) * 95, 40, .16); },
-    couverture(x, z, h, ny, n) { return .62 * lisse(.84, .99, ny) + .30 * n.g(x / 11, z / 11) + .22 * n.g(x / 37, z / 37) - .30 * lisse(70, 150, x) * (h < 9 ? 1 : 0); },
+    couverture(x, z, h, ny, n) { return .62 * lisse(.84, .99, ny) + .30 * n.g(x / 11, z / 11) + .22 * n.g(x / 37, z / 37) - .30 * lisse(70, 150, x) * (h < 9 ? 1 : 0) - .95 * lisse(9.5, 14, h) * lisse(20, 90, x + 260 * lisse(14, 22, h)); },
     piste: { points, largeur: 3.4, epaule: 4.2, ornieres: .07, bosses: 1.15, humide: 0, adoucir: 11, nbFlaques: 0 },
     matieres: { base: 'sable', piste: 'terre', cov: 'sable', dur: 'gravier' }, vent: [.9, .3, .7, .7],
     vegetation: {
@@ -96,8 +96,8 @@ const marches = (h, pas, net) => { const t = h / pas, f = Math.floor(t); return 
     base(x, z, n) { const r = Math.abs(n.f(x / 330 + 2.4, z / 330 + 1.2, 3)) * 2.1; return -1.75 + lisse(.025, .16, r) * 4.4 + lisse(.14, .5, r) * 11 + n.f(x / 120, z / 120, 3) * 7 * lisse(.08, .3, r) + n.f(x / 40 + 5, z / 40, 2) * 1.2 * lisse(.05, .2, r); },
     horizon: (x, z, n) => 30 + n.crete(x / 700 + 2, z / 700, 5) * 190,
     couverture(x, z, h, ny, n) { return .34 + .65 * n.f(x / 26, z / 26 + 3, 3) + .25 * lisse(1.6, .3, h) - .2 * lisse(.9, .7, ny); },
-    eau: { niveau: 0, couleur: '#6a5f38', absorption: [1.15, 1.05, 1.9], ondes: [1.3, .62, 1.3], flux: [.42, .22], ecume: .30 }, flaque: { couleur: '#7a5636', absorption: [5, 7, 10], ondes: [1.2, .16, 1.2] },
-    piste: { points, largeur: 2.9, epaule: 3.4, ornieres: .15, bosses: 1.1, humide: .85, adoucir: 15, plancher: -.44, gues: true, nbFlaques: 38 },
+    eau: { niveau: 0, couleur: '#6a5f38', absorption: [1.15, 1.05, 1.9], ondes: [1.3, .62, 1.3], flux: [.42, .22], ecume: .15 }, flaque: { couleur: '#7a5636', absorption: [5, 7, 10], ondes: [1.2, .16, 1.2] },
+    piste: { points, largeur: 3.0, epaule: 6.5, ornieres: .15, bosses: 1.0, humide: .85, adoucir: 27, plancher: -.44, gues: true, nbFlaques: 38 },
     matieres: { base: 'herbe', piste: 'boue', cov: 'herbe', dur: 'gravier' }, vent: [.6, .5, .55, 1.2], phares: 2.6, gouttes: true, meteo: { type: 'pluie', n: 8000, vitesse: [1.6, -15, .7], taille: [.0042, .22], opacite: .5, boite: [26, 15, 26] },
     vegetation: {
       arbres: [
@@ -131,12 +131,12 @@ const marches = (h, pas, net) => { const t = h / pas, f = Math.floor(t); return 
       brume: { couleur: '#bfd0dc', force: 1.25, soleil: '#fff0d6', forceSoleil: 2.0, densite: .0019, pente: .004, base: 0, debut: 30, expo: 6 }, sol: '#3a3c34', lisiere: 0,
     },
     etalonnage: { expo: .76, sat: .97, contraste: 1.02, ombres: [.98, 1.0, 1.03], lumieres: [1.02, 1.0, .98], bloom: .05, rayons: .22, grain: .02 },
-    sols: { noms: ['sable', 'gravier', 'gravier', 'basalte', 'mousse', 'gravier', 'ecorce'], tuiles: [5.5, 3.2, 3.0, 7, 3.0, 3], teintes: [['#8b8b90', .32], ['#a3a1a4', .42], ['#aaa5a2', .52], ['#98979b', .50], ['#e3e6a8', .92], ['#a09c9c', .5]], melange: [.50, .14, 0, .75], roche: [.20, .36, .10], couv: [1.55, 1.1, .6, .3], relief: [.7, 1.1, 1.1, 1.5, 1.1, 1] },
+    sols: { noms: ['sable', 'gravier', 'gravier', 'basalte', 'mousse', 'gravier', 'ecorce'], tuiles: [5.5, 3.2, 3.0, 7, 3.0, 3], teintes: [['#8b8b90', .32], ['#a3a1a4', .42], ['#aaa5a2', .52], ['#98979b', .50], ['#dcdcaa', .80], ['#a09c9c', .5]], melange: [.50, .14, 0, .75], roche: [.20, .36, .10], couv: [1.55, 1.1, .6, .3], relief: [.7, 1.1, 1.1, 1.5, 1.1, 1] },
     base(x, z, n) {
       dp = dp || versPiste(points); const D = Math.max(Math.abs(x), Math.abs(z)) < 560 ? dp(x, z) : 60, zc = 196 + n.f(x / 250 + 3, 1.7, 3) * 105, s = zc - z; if (s < 0) return Math.max(-14, s * .11 - .25 + n.g(x / 30, z / 30) * .3); const pl = .15 + lisse(0, 70, s) * 2.7, haut = lisse(80, 190, s) * 19 + lisse(150, 420, s) * 14, fal = lisse(-.05, .22, n.g(x / 120 + 4, .5)) * lisse(24, 44, s) * lisse(8, 20, D) * lisse(150, 90, s) * 11; return pl + haut + fal + n.f(x / 130, z / 130 + 2, 4) * 13 * lisse(70, 170, s) * lisse(2, 34, D) + n.f(x / 48, z / 48, 3) * 2.6 * lisse(60, 120, s);
     },
     horizon: (x, z, n) => { const r = Math.hypot(x + 1150, z + 900), a = Math.atan2(z + 900, x + 1150), cone = Math.max(0, 1 - r / 1180) ** 1.5 * 640; let h = cone * (1 + .10 * n.g(a * 5, r / 260) + .05 * n.g(a * 13, r / 90)); if (r < 175) h = Math.min(h, 640 * (1 - 175 / 1180) ** 1.5 * (.93 + .05 * n.g(a * 3, 1)) - (175 - r) * .55); return z > 150 ? h * lisse(420, 150, z) : h + n.crete(x / 800, z / 800 + 3, 4) * 110 * lisse(-200, -600, z); },
-    couverture(x, z, h, ny, n) { return lisse(3.4, 9, h + n.g(x / 14, z / 14) * 2.4) * (.92 + .5 * n.f(x / 40, z / 40, 3)) * lisse(.62, .84, ny) * lisse(330, 150, h); },
+    couverture(x, z, h, ny, n) { return lisse(7.5, 15, h + n.g(x / 14, z / 14) * 3 + n.g(x / 60, z / 60) * 5) * (.92 + .5 * n.f(x / 40, z / 40, 3)) * lisse(.62, .84, ny) * lisse(330, 150, h); },
     eau: { niveau: 0, couleur: '#0d3f48', absorption: [.42, .15, .11], ondes: [.42, 1.5, 1.0], flux: [0, 0], ecume: 1, mer: true, houle: .52, clair: .92 }, flaque: { couleur: '#3a3a3a', absorption: [2.4, 2.3, 2.2], ondes: [1.2, .12, 1] },
     piste: { points, largeur: 3.2, epaule: 4, ornieres: .09, bosses: .9, humide: .35, adoucir: 14, plancher: .35, nbFlaques: 16 },
     matieres: { base: 'sable', piste: 'gravier', cov: 'herbe', dur: 'gravier' }, vent: [-.5, -.85, 1.1, 1.4],
@@ -145,14 +145,14 @@ const marches = (h, pas, net) => { const t = h / pas, f = Math.floor(t); return 
       bas: [
         { type: 'buisson', feuille: r => FEUILLES.broussaille(r, 62, 26, 27), modele: { n: 7, T: 1.1, H: .75 }, pas: 6, echelle: [.5, 1.3], ton: [1.05, 1.0, .72], densite: (x, z, h, ny, n) => h < 6 ? 0 : .20 + .7 * n.f(x / 30 + 7, z / 30, 2), portee: 100 },
         { type: 'rosette', feuille: r => FEUILLES.palme(r, 84), modele: { n: 10, L: .9, larg: .24 }, pas: 5, echelle: [.5, 1.1], ton: [1.1, 1.05, .75], trans: .9, densite: (x, z, h, ny, n) => h < 6 ? 0 : .12 + .6 * n.f(x / 22, z / 22, 2), portee: 62, ombre: false },
-        { type: 'souche', variantes: 3, pas: 17, echelle: [.6, 1.4], densite: (x, z, h) => h < 4.5 ? .5 : .06, portee: 110, souple: 0, tonBois: [2.1, 2.0, 1.95] },
+        { type: 'souche', variantes: 3, pas: 17, echelle: [.6, 1.4], densite: (x, z, h) => h < 4.5 ? .5 : .02, portee: 110, souple: 0, tonBois: [1.45, 1.36, 1.28] },
       ],
       rochers: [
-        { pas: 17, variantes: 4, taille: [1.3, 3.4], expo: 1.6, grappe: 3, forme: { colonne: true }, elance: [.8, 1.9], marge: 5.5, densite: (x, z, h, ny, n, d) => (h < 7 ? .10 : .05) + .8 * lisse(.05, .3, n.f(x / 60 + 5, z / 60, 2)), ton: [.46, .46, .50], ech: .5, neige: .5, cov: [.17, .19, .05], eau: 2.5, portee: 600, enfonce: .1 },
+        { pas: 17, variantes: 4, taille: [1.3, 3.4], expo: 1.6, grappe: 3, pente: .62, forme: { colonne: true }, elance: [.8, 1.9], marge: 5.5, densite: (x, z, h, ny, n, d) => (h < 7 ? .10 : .05) + .8 * lisse(.05, .3, n.f(x / 60 + 5, z / 60, 2)), ton: [.46, .46, .50], ech: .5, neige: .5, cov: [.17, .19, .05], eau: 2.5, portee: 600, enfonce: .1 },
         { pas: 9, variantes: 5, taille: [.22, 1.5], expo: 2.4, grappe: 4, densite: (x, z, h, ny, n) => (h < 3 ? .34 : .16) + .5 * n.f(x / 40, z / 40 + 3, 2), ton: [.44, .44, .48], ech: .34, neige: .8, cov: [.17, .19, .05], eau: 1.2 },
         { pas: 5, variantes: 3, taille: [.07, .26], expo: 1.5, densite: (x, z, h, ny, n, d) => h < 4 ? .40 : .12, ton: [.5, .5, .54], ech: .9, neige: .4, cov: [.17, .19, .05], eau: .3, portee: 70, enfonce: .3 },
       ],
-      herbe: { n: 58000, rayon: 30, eau: 5.2, palette: [[66, 32, 30], [58, 32, 38], [50, 34, 46], [70, 26, 26]], tonA: [1.0, 1.0, .70], tonB: [1.05, .98, .66], fond: [.20, .19, .07], larg: .24, haut: .46, regle: [.55, 9, .6, .8] },
+      herbe: { n: 58000, rayon: 30, eau: 5.2, palette: [[62, 25, 29], [54, 26, 36], [47, 28, 43], [68, 22, 25]], tonA: [.95, .95, .74], tonB: [1.0, .94, .70], fond: [.20, .19, .07], larg: .24, haut: .46, regle: [.55, 9, .6, .8] },
     },
     boue: '#33302f', voile: '#6a6664', salissure: '#3c3937', poussiere: null, jets: { sable: '#4a484a', poussiere: '#7a7572', eau: '#e2ecf0' }, son: { vent: 1.7, vagues: 1 },
   };

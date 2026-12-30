@@ -11,7 +11,7 @@ const Interface = {
   },
   majChoix(c) {
     const v = VEHICULES[c.vehicule]; $('vNom').textContent = v.nom; $('vType').textContent = v.type; $('vTexte').textContent = v.texte; document.querySelectorAll('#vStats dd').forEach(d => { const n = v.stats[d.dataset.k]; d.firstElementChild.style.width = n + '%'; d.setAttribute('aria-label', n + ' sur 100'); }); const coche = (l, f) => l.forEach(b => { const on = f(b); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }); coche(document.querySelectorAll('.lieu'), b => b.dataset.c === c.carte); coche(document.querySelectorAll('.modes button'), b => b.dataset.mode === c.mode);
-    const r = Records.lire(c.carte, c.vehicule), g = Records.meilleur(c.carte); $('record').textContent = c.mode === 'libre' ? 'Sans chronomètre, partout sur la carte.' : r ? `Votre record : ${temps(r.t)}` : g ? `Pas encore de temps avec ce véhicule. Record du lieu : ${temps(g.t)}` : 'Pas encore de temps sur ce parcours.';
+    const r = Records.lire(c.carte, c.vehicule), g = Records.meilleur(c.carte); $('record').textContent = c.mode === 'libre' ? 'Sans chronomètre, où vous voulez.' : r ? `Votre record : ${temps(r.t)}` : g ? `Pas encore de temps avec ce véhicule. Record du lieu : ${temps(g.t)}` : 'Pas encore de temps sur ce parcours.';
   },
   message(txt, duree = 1.6, petit) { const m = $('message'); m.textContent = txt; m.classList.toggle('petit', !!petit); m.classList.add('vu'); clearTimeout(this.tm); this.tm = setTimeout(() => m.classList.remove('vu'), duree * 1000); },
   astuce(txt, duree = 9) { const m = $('astuce'); m.textContent = txt; m.classList.add('vu'); clearTimeout(this.ta); this.ta = setTimeout(() => m.classList.remove('vu'), duree * 1000); },

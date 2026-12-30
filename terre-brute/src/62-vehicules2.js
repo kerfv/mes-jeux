@@ -122,7 +122,7 @@ VEHICULES.titan = {
   coul: { peinture: ['#666b4c', .6, .15], toit: ['#666b4c', .6, .15], jante: ['#4b4e39', .6], toile: ['#8b8465', .95], caisse: ['#54583f', .6] }, haut: 3.0, demi: [1.55, 1.85, 4.15], centre: [0, 1.72, -.15],
   roue: { R: .62, L: .40, J: .30, style: 'camion', crampons: 'boue', n: 26 }, roues: [...roueS(1.04, .62, 2.35, { dir: 1, mot: 1 }), ...roueS(1.04, .62, -1.35, { mot: 1, frein: 1 }), ...roueS(1.04, .62, -2.75, { mot: 1, frein: 1 })],
   phys: { m: 8200, cg: [1.12, .05], I: [31000, 33000, 9000], k: 128000, c: 13500, course: .40, barre: 42000, couple: 1250, regimes: [650, 2900], rapports: [7.2, 4.4, 2.8, 1.85, 1.25, .92], pont: 5.0, vmax: 25, braquage: .52, mu: 1.12, glisse: .93, aero: 2.4, roulis: .55, freins: 26000, inertieR: 9 },
-  cam: { d: 8.6, h: 3.7, v: 1.75 }, capot: [0, 2.62, 3.30], son: { cyl: 6, grave: .52, aspe: .7, diesel: 1 }, feux: [[1.05, 1.18, -3.85], [-1.05, 1.18, -3.85]], phare: [0, 1.25, 3.6], liens: 'pont',
+  cam: { d: 8.6, h: 3.7, v: 1.75 }, capot: [0, 3.36, 2.05], son: { cyl: 6, grave: .52, aspe: .7, diesel: 1 }, feux: [[1.05, 1.18, -3.85], [-1.05, 1.18, -3.85]], phare: [0, 1.25, 3.6], liens: 'pont',
   construire(a) {
     const AV = 2.35, cy = .66, r = .80; a.fl = p => { const t = borne((p.y - 1.95) / .95, 0, 1); p.x *= 1 - .075 * t; if (p.z > 3.0) p.z -= .20 * t * borne((p.z - 3) / .4, 0, 1) + .06 * (p.x / 1.2) ** 2 * borne((p.z - 3) / .4, 0, 1); return p; }; a.maxi = .5;
     a.sym(() => {
