@@ -7,7 +7,7 @@ void main(){vec3 V=normalize(uCam-vP),N=normalize(vN),Lo=normalize(vLN);float dv
  vec3 alb=uCoul;float rug=uMat.x,met=uMat.y,ver=uMat.z,a=1.;vec3 an=abs(Lo);
  if(uDecoP.x>0.&&uRoue<.5){vec4 d=an.y>.62?texture(uDecoD,vec2(vL.x/uDecoP.w*.5+.5,vL.z/uDecoP.x*.5+.5)):texture(uDecoC,vec2((vL.x>0.?-1.:1.)*vL.z/uDecoP.x*.5+.5,(vL.y-uDecoP.y)/uDecoP.z));if(an.z<.75||an.y>.62)alb=mix(alb,pow(d.rgb,vec3(2.2)),d.a);}
  vec2 q=an.x>.55?vL.zy:(an.y>.6?vL.xz:vL.xy*vec2(1.,1.)+3.7);vec4 b1=bruitT(q*.37+.13),b2=bruitT(q*1.31+.41),b3=bruitT(q*4.3+.7);
- float bas=uRoue>.5?.9:smoothstep(uHt*.80,uHt*.16,vL.y+(b1.g-.5)*.55),arr=smoothstep(.35,.9,-Lo.z)*.42+smoothstep(.5,1.,Lo.y)*.10,s=uSale.x*uMat.w,k=clamp(bas*.95+arr,0.,1.2);
+ float bas=uRoue>.5?.9:smoothstep(uHt*.80,uHt*.16,vL.y+(b1.g-.5)*.55),arr=smoothstep(.35,.9,-Lo.z)*.42+smoothstep(.5,1.,Lo.y)*.10,s=pow(clamp(uSale.x,0.,1.),.55)*uMat.w,k=clamp(bas*.95+arr,0.,1.2);
  float film=smoothstep(.42,.95,s*k*1.25+(b1.r-.5)*.8+(b2.b-.5)*.5-.10),mouch=smoothstep(mix(.86,.50,clamp(s*(.42+k*.62),0.,1.)),mix(.90,.55,clamp(s*(.42+k*.62),0.,1.)),b3.g*.62+b2.a*.38+(b2.g-.5)*.35),gros=smoothstep(mix(.84,.52,s*k),mix(.90,.58,s*k),b2.g*.7+b1.b*.3);
  float voile=s*(.16+.30*k)*(.6+.8*b1.b);float sal=clamp(max(film,max(mouch*.85,gros*.9)*step(.02,s)),0.,1.);vec3 bc=uBoueC*mix(.62,1.25,b2.b*.6+b3.r*.4);
  alb=mix(alb,uBoueC*1.15,voile*(1.-sal)*.55);alb=mix(alb,bc,sal);rug=mix(mix(rug,.75,voile*.7),mix(.88,.40,uSale.y),sal);ver*=(1.-sal)*(1.-voile*.6);met*=1.-sal;rug=mix(rug,max(.08,rug*.55),uSale.y*.6);
