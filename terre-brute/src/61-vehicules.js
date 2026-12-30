@@ -8,7 +8,7 @@ VEHICULES.baroudeur = {
   coul: { peinture: ['#cbb987', .42, .8], toit: ['#e4dcc4', .5, .5], jante: ['#1d1c1b', .5] }, haut: 2.0, demi: [1.12, 1.15, 2.62], centre: [0, 1.12, -.05],
   roue: { R: .41, L: .29, J: .235, style: 'multi', crampons: 'mixte', n: 30 }, roues: [...roueS(.79, .41, 1.42, { dir: 1, mot: 1 }), ...roueS(.79, .41, -1.43, { mot: 1, frein: 1 })],
   phys: { m: 2150, cg: [.66, .02], I: [3300, 3600, 1050], k: 46000, c: 4300, course: .30, barre: 9000, couple: 500, regimes: [850, 4900], rapports: [4.1, 2.5, 1.65, 1.2, .92], pont: 4.0, vmax: 40, braquage: .60, mu: 1.0, glisse: .86, aero: .95, roulis: .42, freins: 9000, inertieR: 1.7 },
-  cam: { d: 5.5, h: 2.35, v: 1.15 }, capot: [.0, 1.52, .84], son: { cyl: 6, grave: 1, aspe: .5 }, feux: [[.80, .60, -2.33], [-.80, .60, -2.33]], phare: [0, .95, 2.2], liens: 'pont',
+  cam: { d: 5.5, h: 2.35, v: 1.15 }, capot: [.0, 1.52, .84], son: { cyl: 6, moteur: ['ralenti', 'v6'], clair: .9, basses: 4 }, feux: [[.80, .60, -2.33], [-.80, .60, -2.33]], phare: [0, .95, 2.2], liens: 'pont',
   construire(a) {
     a.fl = p => { const t = borne((p.y - 1.22) / .7, 0, 1); p.x *= 1 - .062 * t; return p; }; a.maxi = .75;
     const AV = 1.42, AR = -1.43, cy = .43, r = .53;

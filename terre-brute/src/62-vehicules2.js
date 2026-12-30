@@ -4,7 +4,7 @@ VEHICULES.colosse = {
   coul: { peinture: ['#27434f', .34, 1], jante: ['#4a4743', .4], toit: ['#27434f', .34, 1] }, haut: 2.05, demi: [1.25, 1.2, 3.1], centre: [0, 1.15, -.1],
   roue: { R: .46, L: .33, J: .25, style: 'beadlock', crampons: 'boue', n: 28 }, roues: [...roueS(.87, .46, 1.78, { dir: 1, mot: 1 }), ...roueS(.87, .46, -1.92, { mot: 1.25, frein: 1 })],
   phys: { m: 2950, cg: [.74, .16], I: [5900, 6500, 1650], k: 56000, c: 5200, course: .32, barre: 13000, couple: 1050, regimes: [750, 5400], rapports: [3.7, 2.3, 1.55, 1.15, .86], pont: 3.7, vmax: 49, braquage: .54, mu: .98, glisse: .84, aero: 1.05, roulis: .46, freins: 11000, inertieR: 2.6 },
-  cam: { d: 6.5, h: 2.6, v: 1.2 }, capot: [0, 1.66, .95], son: { cyl: 8, grave: .78, aspe: .8 }, feux: [[.93, 1.1, -3.0], [-.93, 1.1, -3.0]], phare: [0, 1.05, 2.75], liens: 'pont',
+  cam: { d: 6.5, h: 2.6, v: 1.2 }, capot: [0, 1.66, .95], son: { cyl: 8, moteur: ['ralenti', 'v8'], basses: 6, petarade: 1 }, feux: [[.93, 1.1, -3.0], [-.93, 1.1, -3.0]], phare: [0, 1.05, 2.75], liens: 'pont',
   construire(a) {
     a.fl = p => { const t = lisse(0, 1, (p.y - 1.24) / .74), f = Math.max(0, (p.z - 2.0) / .75), x0 = p.x; p.x *= (1 - .155 * t) * (1 - .10 * f * f) * (1 - .035 * ((p.y - .95) / .36) ** 2 * mel(1, .6, lisse(1.12, 1.32, p.y))); if (p.z > 2.3) p.z -= .13 * (x0 / 1.0) ** 2 * Math.min(1, (p.z - 2.3) / .3); return p; }; a.maxi = .30;
     const AV = 1.78, AR = -1.92, cy = .48, r = .60;
@@ -44,7 +44,7 @@ VEHICULES.frelon = {
   coul: { peinture: ['#c2491a', .36, .9], jante: ['#b9b4aa', .35], noir: ['#201f1e', .5] }, haut: 1.7, demi: [1.12, 1.0, 2.0], centre: [0, .95, 0],
   roue: { R: .43, L: .37, J: .20, style: 'beadlock', crampons: 'boue', n: 24 }, roues: [...roueS(.84, .38, 1.45, { dir: 1, mot: .8, roue: { R: .38, L: .25, J: .19, n: 24 } }), ...roueS(.80, .43, -1.32, { mot: 1.2, frein: 1 })],
   phys: { m: 960, cg: [.58, -.10], I: [900, 1050, 330], k: 17500, c: 1950, course: .46, barre: 2600, couple: 330, regimes: [1200, 8200], rapports: [3.3, 2.2, 1.6, 1.22, .98], pont: 4.6, vmax: 47, braquage: .62, mu: 1.06, glisse: .88, aero: .7, roulis: .38, freins: 4800, inertieR: 1.1 },
-  cam: { d: 4.9, h: 1.95, v: .95 }, capot: [0, 1.18, .95], son: { cyl: 4, grave: 1.35, aspe: 1 }, feux: [[.42, 1.0, -1.85], [-.42, 1.0, -1.85]], phare: [0, .75, 1.9], liens: 'bras', bras: .30, brasC: 'metal',
+  cam: { d: 4.9, h: 1.95, v: .95 }, capot: [0, 1.18, .95], son: { cyl: 4, moteur: ['ralenti', 'sport'], clair: 1.2, basses: 0 }, feux: [[.42, 1.0, -1.85], [-.42, 1.0, -1.85]], phare: [0, .75, 1.9], liens: 'bras', bras: .30, brasC: 'metal',
   construire(a) {
     const R = .027; a.m('noir');
     a.sym(() => {
@@ -78,7 +78,7 @@ VEHICULES.fleche = {
   coul: { peinture: ['#ece8df', .28, 1], janteB: ['#e9e4d6', .35, .5] }, haut: 1.5, demi: [1.05, .95, 2.25], centre: [0, .78, 0],
   roue: { R: .33, L: .235, J: .205, style: 'rallye', crampons: 'route', n: 34 }, roues: [...roueS(.80, .33, 1.28, { dir: 1, mot: .9 }), ...roueS(.80, .33, -1.24, { mot: 1.1, frein: 1 })],
   phys: { m: 1240, cg: [.44, .05], I: [1550, 1750, 480], k: 34000, c: 3300, course: .22, barre: 9000, couple: 470, regimes: [1300, 7600], rapports: [3.2, 2.2, 1.65, 1.3, 1.05, .87], pont: 4.1, vmax: 58, braquage: .62, mu: 1.02, glisse: .74, aero: .62, roulis: .30, freins: 7200, inertieR: .9, appui: 1.6 },
-  cam: { d: 4.9, h: 1.75, v: .85 }, capot: [0, 1.16, .60], son: { cyl: 4, grave: 1.12, aspe: 1.25, turbo: 1 }, feux: [[.62, .74, -1.92], [-.62, .74, -1.92]], phare: [0, .72, 1.95], liens: 'bras', bras: .34,
+  cam: { d: 4.9, h: 1.75, v: .85 }, capot: [0, 1.16, .60], son: { cyl: 4, moteur: ['ralenti', 'rallye'], clair: 1.25, basses: 2, turbo: 1, petarade: 1 }, feux: [[.62, .74, -1.92], [-.62, .74, -1.92]], phare: [0, .72, 1.95], liens: 'bras', bras: .34,
   construire(a) {
     const W = a.fl = p => { const x0 = p.x, y = p.y, z = p.z, t = borne((y - .88) / .50, 0, 1), f = Math.max(0, (z - 1.05) / .95), b = Math.max(0, (-z - 1.05) / .87); let k = 1 - .275 * t ** 1.12; if (y < .88) k *= 1 - .055 * ((y - .66) / .36) ** 2; k *= 1 - .185 * f ** 2.3; k *= 1 - .115 * b ** 2.3; p.x = x0 * k; const e = (x0 / .92) ** 2; if (z > 1.45) p.z = z - .21 * e * Math.min(1, (z - 1.45) / .4); if (z < -1.5) p.z = z + .13 * e * Math.min(1, (-z - 1.5) / .3); return p; }; a.maxi = .125;
     const AV = 1.28, AR = -1.24, cy = .335, r = .405;
@@ -122,7 +122,7 @@ VEHICULES.titan = {
   coul: { peinture: ['#666b4c', .6, .15], toit: ['#666b4c', .6, .15], jante: ['#4b4e39', .6], toile: ['#8b8465', .95], caisse: ['#54583f', .6] }, haut: 3.0, demi: [1.55, 1.85, 4.15], centre: [0, 1.72, -.15],
   roue: { R: .62, L: .40, J: .30, style: 'camion', crampons: 'boue', n: 26 }, roues: [...roueS(1.04, .62, 2.35, { dir: 1, mot: 1 }), ...roueS(1.04, .62, -1.35, { mot: 1, frein: 1 }), ...roueS(1.04, .62, -2.75, { mot: 1, frein: 1 })],
   phys: { m: 8200, cg: [1.12, .05], I: [31000, 33000, 9000], k: 128000, c: 13500, course: .40, barre: 42000, couple: 1250, regimes: [650, 2900], rapports: [7.2, 4.4, 2.8, 1.85, 1.25, .92], pont: 5.0, vmax: 25, braquage: .52, mu: 1.12, glisse: .93, aero: 2.4, roulis: .55, freins: 26000, inertieR: 9 },
-  cam: { d: 8.6, h: 3.7, v: 1.75 }, capot: [0, 3.36, 2.05], son: { cyl: 6, grave: .52, aspe: .7, diesel: 1 }, feux: [[1.05, 1.18, -3.85], [-1.05, 1.18, -3.85]], phare: [0, 1.25, 3.6], liens: 'pont',
+  cam: { d: 8.6, h: 3.7, v: 1.75 }, capot: [0, 3.36, 2.05], son: { cyl: 6, moteur: ['ralenti', 'gros'], clair: .8, basses: 5, diesel: 1 }, feux: [[1.05, 1.18, -3.85], [-1.05, 1.18, -3.85]], phare: [0, 1.25, 3.6], liens: 'pont',
   construire(a) {
     const AV = 2.35, cy = .66, r = .80; a.fl = p => { const t = borne((p.y - 1.95) / .95, 0, 1); p.x *= 1 - .075 * t; if (p.z > 3.0) p.z -= .20 * t * borne((p.z - 3) / .4, 0, 1) + .06 * (p.x / 1.2) ** 2 * borne((p.z - 3) / .4, 0, 1); return p; }; a.maxi = .5;
     a.sym(() => {
