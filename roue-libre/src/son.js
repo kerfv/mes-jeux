@@ -1,0 +1,51 @@
+// Tous les sons sont fabriqués en direct : vent, pneus, roue libre qui cliquette, sonnette, moutons et musique.
+import { graine, choix } from './hasard.js';
+
+export class Son {
+  constructor() { this.c = null; this.on = true; this.mus = true; }
+  demarre() { // à appeler depuis un geste du joueur
+    if (this.c) { if (this.c.state === 'suspended') this.c.resume(); return; }
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = (this.c = new C()); this.maitre = c.createGain(); this.maitre.gain.value = this.on ? 0.9 : 0; const comp = c.createDynamicsCompressor(); this.maitre.connect(comp).connect(c.destination);
+    this.gm = c.createGain(); this.gm.gain.value = this.mus ? 0.5 : 0; this.gm.connect(this.maitre); const echo = c.createDelay(1), r = c.createGain(), f = c.createBiquadFilter(); echo.delayTime.value = 0.31; r.gain.value = 0.32; f.frequency.value = 2200; this.echo = c.createGain(); this.echo.gain.value = 0.35; this.echo.connect(echo); echo.connect(f).connect(r).connect(echo); r.connect(this.maitre);
+    const n = c.sampleRate * 2, b = (this.bruit = c.createBuffer(1, n, c.sampleRate)), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const boucle = (buf, type, fr, q) => { const s = c.createBufferSource(), fi = c.createBiquadFilter(), g = c.createGain(); s.buffer = buf; s.loop = true; fi.type = type; fi.frequency.value = fr; fi.Q.value = q; g.gain.value = 0; s.connect(fi).connect(g).connect(this.maitre); s.start(); return { s, f: fi, g: g.gain }; };
+    this.vent = boucle(b, 'bandpass', 500, 0.6); this.pneu = boucle(b, 'lowpass', 300, 0.4);
+    const t = c.createBuffer(1, c.sampleRate, c.sampleRate), e = t.getChannelData(0); for (let k = 0; k < 24; k++) { const o = Math.floor((k / 24) * c.sampleRate); for (let i = 0; i < 260; i++) e[o + i] = Math.sin(i * 0.9) * Math.exp(-i / 34) * (k % 2 ? 0.8 : 1); } this.clic = boucle(t, 'highpass', 1800, 0.5);
+    this.ambiance(this.monde);
+  }
+  regle(on, mus) { this.on = on; this.mus = mus; if (!this.c) return; const t = this.c.currentTime; this.maitre.gain.setTargetAtTime(on ? 0.9 : 0, t, 0.05); this.gm.gain.setTargetAtTime(mus ? 0.5 : 0, t, 0.1); }
+  note(f, t, d, v, type = 'sine', o = {}) { const c = this.c, s = c.createOscillator(), g = c.createGain(); s.type = type; s.frequency.setValueAtTime(f, t); if (o.vers) s.frequency.exponentialRampToValueAtTime(o.vers, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + (o.att || 0.004)); g.gain.exponentialRampToValueAtTime(0.0001, t + d); let n = s; if (o.filtre) { const q = c.createBiquadFilter(); q.type = o.ft || 'lowpass'; q.frequency.setValueAtTime(o.filtre, t); if (o.fv) q.frequency.exponentialRampToValueAtTime(o.fv, t + d); q.Q.value = o.q || 0.7; n = s.connect(q); } n.connect(g).connect(o.sortie || this.maitre); if (o.echo) g.connect(this.echo); s.start(t); s.stop(t + d + 0.05); return s; }
+  souffle(t, d, v, f0, f1, q = 1, type = 'bandpass') { const c = this.c, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.bruit; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(f).connect(g).connect(this.maitre); s.start(t, Math.random()); s.stop(t + d + 0.02); }
+  joue(k, o = {}) {
+    if (!this.c || !this.on) return; const t = this.c.currentTime + 0.005, n = this;
+    ({
+      grelot() { const f = 1180 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19][Math.min(8, o.suite || 0)] / 12); n.note(f, t, 0.32, 0.12, 'sine', { echo: 1 }); n.note(f * 2.76, t, 0.16, 0.05); n.note(f * 1.01, t + 0.05, 0.25, 0.06); },
+      sonnette() { for (const q of [0, 0.13, 0.4, 0.53]) for (const [f, v, d] of [[2090, 0.12, 0.6], [2790, 0.09, 0.42], [4170, 0.05, 0.3], [5600, 0.03, 0.16]]) n.note(f * (q % 0.4 ? 1.012 : 1), t + q, d, v, 'sine', { echo: 1 }); },
+      saut() { n.souffle(t, 0.32, 0.22, 400, o.fort ? 2600 : 1400); n.note(190, t, 0.2, 0.09, 'triangle', { vers: 420 }); },
+      lance() { n.souffle(t, 0.6, 0.16, 700, 2400, 2); },
+      pose() { const v = Math.min(1, (o.choc || 5) / 12); n.note(110, t, 0.18, 0.34 * v, 'sine', { vers: 46 }); n.souffle(t, 0.16, 0.24 * v, 900, 220, 0.7, 'lowpass'); if (o.rate) n.joue('racle'); },
+      figure() { const b = 523 * Math.pow(2, Math.min(5, o.serie - 1) * 2 / 12); [1, 1.26, 1.5, 2].forEach((m, i) => n.note(b * m, t + i * 0.06, 0.4, 0.09, 'triangle', { echo: 1 })); },
+      mult() { [1, 1.5].forEach((m, i) => n.note(660 * m, t + i * 0.08, 0.3, 0.07, 'triangle', { echo: 1 })); },
+      frole() { n.souffle(t, 0.28, 0.24, 2600, 500, 1.6); },
+      double() { [784, 988, 1318].forEach((f, i) => n.note(f, t + i * 0.09, 0.36, 0.08, 'triangle', { echo: 1 })); },
+      racle() { n.souffle(t, 0.26, 0.2, 1500, 700, 2.5); },
+      chute() { n.note(140, t, 0.34, 0.42, 'sine', { vers: 38 }); n.souffle(t, 0.5, 0.34, 1400, 160, 0.6, 'lowpass'); for (let i = 0; i < 5; i++) { n.note(700 + Math.random() * 1500, t + 0.08 + i * 0.09 + Math.random() * 0.04, 0.12, 0.07, 'square', { filtre: 3000 }); } },
+      bete() { const h = { mouton: 420, chevre: 540, vache: 135, ane: 260, chameau: 170, robot: 800, grue: 900, lapin: 1200, ecureuil: 1500 }[o.type] || 330; if (o.type === 'robot') { [1, 1.5, 0.8].forEach((m, i) => n.note(h * m, t + i * 0.09, 0.09, 0.07, 'square', { filtre: 2600 })); return; } const c = n.c, s = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain(), f1 = c.createBiquadFilter(), d = o.type === 'vache' ? 0.95 : 0.6; s.type = 'sawtooth'; s.frequency.setValueAtTime(h * 1.05, t); s.frequency.linearRampToValueAtTime(h * 0.86, t + d); l.frequency.value = o.type === 'vache' ? 4 : 11; lg.gain.value = h * 0.05; l.connect(lg).connect(s.frequency); f1.type = 'bandpass'; f1.frequency.value = o.type === 'vache' ? 520 : 1050; f1.Q.value = 1.6; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.32, t + 0.05); g.gain.setTargetAtTime(0.0001, t + d * 0.6, 0.09); s.connect(f1).connect(g).connect(n.maitre); s.start(t); l.start(t); s.stop(t + d + 0.4); l.stop(t + d + 0.4); },
+      passant() { n.note(620, t, 0.12, 0.08, 'triangle', { vers: 900 }); n.note(900, t + 0.13, 0.2, 0.08, 'triangle', { vers: 520 }); },
+      fini() { [523, 659, 784, 1047, 1318].forEach((f, i) => { n.note(f, t + i * 0.1, 0.9, 0.09, 'triangle', { echo: 1 }); n.note(f / 2, t + i * 0.1, 0.9, 0.05, 'sine'); }); },
+      etoile() { n.note(880 * Math.pow(1.26, o.n || 0), t, 0.5, 0.11, 'triangle', { echo: 1 }); },
+      clic() { n.note(520, t, 0.07, 0.07, 'triangle'); },
+    })[k]?.();
+  }
+  roule(p, ville, actif) {
+    if (!this.c) return; const t = this.c.currentTime, v = actif ? p.v : 0, k = 0.08; this.vent.g.setTargetAtTime(Math.min(0.2, Math.pow(v / 26, 2) * 0.2) * (p.air ? 1.5 : 1), t, k); this.vent.f.frequency.setTargetAtTime(320 + v * 32, t, k);
+    this.pneu.g.setTargetAtTime(p.air || p.etat === 'chute' ? 0 : Math.min(0.34, (v / 22) * (0.16 + 0.2 * (p.herbe || 0))), t, 0.04); this.pneu.f.frequency.setTargetAtTime(ville ? 190 + v * 8 : 330 + v * 16 + 500 * (p.herbe || 0), t, k); this.clic.s.playbackRate.setTargetAtTime(Math.max(0.1, v / 17), t, k); this.clic.g.setTargetAtTime(v > 2 ? (p.air ? 0.075 : 0.022) : 0, t, k);
+  }
+  ambiance(monde) { this.monde = monde; clearInterval(this.boucle); if (!this.c || !monde) return; const m = monde.musique, r = graine(monde.graine + 5), pas = 60 / m.tempo / 2, G = m.gamme, nt = (d) => m.base * Math.pow(2, (G[((d % G.length) + G.length) % G.length] + 12 * Math.floor(d / G.length)) / 12);
+    // Une petite mélodie en quatre phrases (A A' B A), toujours la même pour une ville donnée
+    const phrase = () => { let d = 2 + ((r() * 4) | 0); return Array.from({ length: 16 }, (_, i) => { if (i % 4 !== 0 && r() > 0.52) return null; d += choix(r, [-2, -1, -1, 1, 1, 2]); d = Math.max(0, Math.min(9, d)); return d; }); }, A = phrase(), Bb = phrase(), A2 = A.map((n, i) => (i > 11 ? (n === null ? null : Math.max(0, n - 1)) : n)), chant = [...A, ...A2, ...Bb, ...A], bas = [0, 0, 3, 2, 0, 3, 1, 0]; let i = 0, t = this.c.currentTime + 0.3; this.energie = 0;
+    const T = { guitare: (f, q, v) => this.note(f, q, 0.7, v, 'triangle', { filtre: 2600, fv: 500, sortie: this.gm, echo: 1 }), koto: (f, q, v) => { this.note(f, q, 0.9, v, 'sawtooth', { filtre: 3800, fv: 380, sortie: this.gm, echo: 1 }); }, accordeon: (f, q, v) => { this.note(f, q, 0.42, v * 0.5, 'sawtooth', { filtre: 1900, att: 0.03, sortie: this.gm, echo: 1 }); this.note(f * 1.006, q, 0.42, v * 0.5, 'sawtooth', { filtre: 1900, att: 0.03, sortie: this.gm }); }, piano: (f, q, v) => { this.note(f, q, 1.1, v, 'triangle', { filtre: 1800, fv: 400, sortie: this.gm, echo: 1 }); this.note(f * 2, q, 0.5, v * 0.25, 'sine', { sortie: this.gm }); }, cristal: (f, q, v) => { this.note(f * 2, q, 1.8, v * 0.8, 'sine', { att: 0.01, sortie: this.gm, echo: 1 }); this.note(f * 5.4, q, 0.4, v * 0.12, 'sine', { sortie: this.gm }); } }[m.timbre];
+    this.boucle = setInterval(() => { if (!this.c || this.c.state !== 'running') return; if (t < this.c.currentTime) t = this.c.currentTime + 0.05; while (t < this.c.currentTime + 0.35) { const n = chant[i % 64], ac = bas[Math.floor(i / 8) % 8]; if (n !== null && (i % 256 < 192 || i % 2 === 0)) T(nt(n + 5), t, 0.15); if (i % 8 === 0) { this.note(nt(ac) / 2, t, pas * 7, 0.17, 'sine', { att: 0.02, sortie: this.gm }); for (const e of [0, 2, 4]) this.note(nt(ac + e), t, pas * 8.4, 0.034, 'triangle', { att: 0.25, filtre: 900, sortie: this.gm }); } if (i % 4 === 2) T(nt(ac + 2 + (i % 8 ? 2 : 0)), t, 0.06); if (this.energie > 0.4 && i % 2) this.coup(t, 0.05 * this.energie); if (this.energie > 0.65 && i % 8 === 0) this.note(92, t, 0.16, 0.2, 'sine', { vers: 44, sortie: this.gm }); i++; t += pas; } }, 120);
+  }
+  coup(t, v) { const c = this.c, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.bruit; f.type = 'highpass'; f.frequency.value = 6500; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); s.connect(f).connect(g).connect(this.gm); s.start(t, Math.random()); s.stop(t + 0.06); }
+}
