@@ -1,0 +1,15 @@
+{
+  "name": "cap-minuit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node outils/construire.mjs",
+    "verifier": "node outils/verifier.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.0.0",
+    "esbuild": "^0.28.0",
+    "three": "^0.180.0"
+  }
+}
