@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Roue libre</title>
+<meta name="claude:search" content="Jeu de vélo en 3D à la première personne, en français : on descend une crête de montagne sur un petit vélo, puis on traverse des villes géantes suspendues dans le ciel, sur les murs et au plafond. Huit mondes, sauts, saltos, sonnette, grelots à ramasser. Style peint, lumière dorée. Genre : course, runner, VTT, bike ride.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#20303f">
+<meta name="description" content="Un petit vélo, huit villes suspendues dans le ciel. Jeu gratuit, sans pub, sur téléphone et ordinateur.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roue libre">
+<meta property="og:description" content="Un petit vélo, huit villes suspendues dans le ciel.">
+<meta property="og:url" content="https://kerfv.github.io/mes-jeux/roue-libre/">
+<meta property="og:image" content="https://kerfv.github.io/mes-jeux/roue-libre/apercu.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<meta name="apple-mobile-web-app-title" content="Roue libre">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="vue" aria-label="Le jeu"></canvas>
+<div id="voile"></div>
+
+<div id="hud" hidden>
+  <div id="trajet" aria-hidden="true"><i></i></div>
+  <div id="legende" aria-live="polite"><b></b><span></span></div>
+  <div id="droite">
+    <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div id="compte"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M4.6 13h14.8M12 5.5V3M12 16.5v4"/></svg><b>0</b></div>
+    <div id="elan"><b>×1</b><i><u></u></i></div>
+  </div>
+  <div id="annonces" aria-live="polite"></div>
+  <div id="aide"></div>
+  <button id="bSonne" class="rond">Sonner</button>
+  <button id="bSaut" class="rond">Sauter</button>
+</div>
+
+<main id="accueil" class="ecran" hidden>
+  <div class="mats">
+    <h1 class="panneau grand">Roue libre</h1>
+    <p id="accroche">Un petit vélo, huit villes suspendues dans le ciel.</p>
+  </div>
+  <div class="boutons">
+    <button id="rouler" class="fleche"><svg viewBox="0 0 48 30"><circle cx="10" cy="20" r="8"/><circle cx="38" cy="20" r="8"/><path d="M10 20 18 8h13l7 12M18 8l7 12h-15M25 20l6-12M15 5h6M31 8l-2-5h5"/></svg><span>Rouler<small></small></span></button>
+    <div class="paire"><button id="villes" class="plaque">Les villes</button><button id="garage" class="plaque">Le garage</button></div>
+  </div>
+</main>
+
+<section id="liste" class="ecran plein" hidden><header><h2>Les villes</h2><button class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="grille"></div></section>
+<section id="atelier" class="ecran" hidden><header><h2>Le garage</h2><button class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p id="bourse"></p><div class="grille"></div></section>
+
+<section id="arret" class="ecran" hidden>
+  <h2>Pause</h2>
+  <button id="reprendre" class="fleche simple">Reprendre</button>
+  <div class="paire"><button id="refaire" class="plaque">Recommencer</button><button id="quitter" class="plaque">Accueil</button></div>
+  <div class="reglages"><button id="rSon" class="bascule" role="switch">Sons</button><button id="rMus" class="bascule" role="switch">Musique</button><button id="rDoux" class="bascule" role="switch">Image calme<small>moins de secousses, pas de tête à l’envers</small></button></div>
+</section>
+
+<section id="arrivee" class="ecran" hidden>
+  <div class="panneau grand sortie" id="nomFin"></div>
+  <div id="etoiles" aria-hidden="true"></div>
+  <dl id="bilan"></dl>
+  <button id="suite" class="fleche simple"></button>
+  <div class="paire"><button id="encore" class="plaque">Refaire</button><button id="retour" class="plaque">Accueil</button></div>
+</section>
+
+<div id="charge" class="ecran"><div class="panneau grand" id="nomCharge">Roue libre</div><div id="jauge"><i></i></div><p id="motCharge">On gonfle les pneus…</p></div>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+// Tous les mondes du jeu. Pour changer une ville, une couleur ou un animal, c'est ici et nulle part ailleurs.
+// soleil : [côté en degrés (0 = droit devant, + = à gauche), hauteur en degrés]
+const BASE = {
+  crete: 860, chute: 285, trace: 'plafond', miroir: false, gravite: 17, glisse: 1,
+  foret: [0.9, 0.12], abri: 'chalet', betes: ['mouton', 'mouton', 'vache'], particules: 'pollen',
+};
+export const MONDES = [
+  {
+    ...BASE, id: 'prague', nom: 'Prague-sur-Ciel', sous: 'Les alpages et les toits rouges', graine: 12,
+    ciel: { haut: '#8fa5b8', horizon: '#ffe3b0', lueur: '#ffd58c', brume: '#8497ac', bas: '#7d90a4', nuage: '#fff3dd', nuageOmbre: '#a7a6ad', soleil: [58, 33], couleurSoleil: '#ffdca0', forceSoleil: 4.6, hemiHaut: '#b9cbe0', hemiBas: '#8a7452', forceHemi: 1.55, portee: 1500 },
+    fond: { type: 'champs', a: '#7f9a4a', b: '#a9b765', c: '#c79a62', eau: '#5d7b93', bois: '#2f4a33' },
+    terre: { herbe: ['#4c5c2c', '#86904a'], sec: '#97885a', chemin: ['#8c6a4e', '#54402f'], roche: '#857d70', bois: '#5f4a36' },
+    plantes: { arbres: { sapin: 1 }, touffe: ['#5f7236', '#9aa05a'], feuille: ['#2c3a24', '#64743c'], fleurs: [['#a873ac', 'epi', 1], ['#f0e9d2', 'point', 0.8], ['#e9c33d', 'point', 0.5]] },
+    ville: { murs: ['#e9dcc0', '#d9c49c', '#e6cfa8', '#c9b48f', '#efe6d2', '#d3a57c', '#b9b09c'], toits: ['#c4553a', '#b1452f', '#d06a48', '#9c4a38', '#c4553a', '#5d5b62', '#4f8a78'], formes: { pignon: 8, croupe: 3, pyramide: 0.8, plat: 0.8 }, etages: [2, 5], fenetre: 'croisee', reperes: ['eglise', 'dome', 'clocher', 'verriere'], pierre: '#a89f8c', cote: '#8f8a7c', cuivre: '#4f9a86', arbre: ['#5d7a33', '#7f9440'], allume: 0.16 },
+    musique: { gamme: [0, 2, 4, 7, 9], base: 196, tempo: 92, timbre: 'guitare' },
+  },
+  {
+    ...BASE, id: 'paris', nom: 'Paris-sur-Ciel', sous: 'La lavande et les toits de zinc', graine: 41, trace: 'plongeon', miroir: true, foret: [0.6, 0.16], abri: 'mas', betes: ['chevre', 'mouton', 'ane'],
+    ciel: { haut: '#8d9cc4', horizon: '#ffcfb0', lueur: '#ffb27e', brume: '#9a94b4', bas: '#8f8cab', nuage: '#ffe4d6', nuageOmbre: '#a894ae', soleil: [40, 24], couleurSoleil: '#ffc490', forceSoleil: 4.7, hemiHaut: '#c5c3e6', hemiBas: '#94715a', forceHemi: 1.6, portee: 1500 },
+    fond: { type: 'champs', a: '#8a9a5c', b: '#b9b070', c: '#9b83b8', eau: '#6d7ea6', bois: '#3d5240' },
+    terre: { herbe: ['#77803a', '#b2a852'], sec: '#c2a45c', chemin: ['#d3b184', '#a47d52'], roche: '#b0a48e', bois: '#8a6b42' },
+    plantes: { arbres: { cypres: 1.2, rond: 1 }, touffe: ['#8f9446', '#c0b25e'], feuille: ['#4a5c31', '#7f8b45'], fleurs: [['#8f7cc4', 'epi', 3.2], ['#e0483a', 'point', 0.6]] },
+    ville: { murs: ['#efe3cc', '#e6d8bd', '#f2e9d8', '#dfceb0', '#e9dcc6'], toits: ['#66707e', '#5a6472', '#75808d', '#5f6b7b'], formes: { mansarde: 9, plat: 0.6 }, etages: [4, 6], fenetre: 'haussmann', reperes: ['eiffel', 'dome', 'eglise', 'verriere'], pierre: '#c3b498', cote: '#b2a58c', cuivre: '#6fa392', arbre: ['#6b7f3a', '#93994a'], allume: 0.2 },
+    musique: { gamme: [0, 2, 3, 7, 9], base: 174.6, tempo: 104, timbre: 'accordeon' },
+  },
+  {
+    ...BASE, id: 'kyoto', nom: 'Kyoto-sur-Ciel', sous: 'Les cerisiers et les pagodes', graine: 77, trace: 'plafond', foret: [0.75, 0.24], abri: 'the', betes: ['cerf', 'cerf', 'grue'], particules: 'petales', portiques: true,
+    ciel: { haut: '#93a9c9', horizon: '#ffdcd6', lueur: '#ffc0b0', brume: '#a7a5c0', bas: '#9aa0bb', nuage: '#fff0ee', nuageOmbre: '#b7a5bb', soleil: [62, 36], couleurSoleil: '#ffe0c0', forceSoleil: 4.3, hemiHaut: '#d0cfe8', hemiBas: '#8f7a68', forceHemi: 1.65, portee: 1400 },
+    fond: { type: 'champs', a: '#7d9f63', b: '#a7ba78', c: '#d7a9b4', eau: '#7d99b4', bois: '#3b5a47' },
+    terre: { herbe: ['#5b7a34', '#8da64c'], sec: '#c99aa0', chemin: ['#b59a7c', '#7d6650'], roche: '#8b8a88', bois: '#a5736e' },
+    plantes: { arbres: { cerisier: 2.4, bambou: 1, sapin: 0.25 }, sapin: ['#2c3a24', '#64743c'], touffe: ['#6b8f3a', '#9fb55a'], feuille: ['#e58fae', '#ffd3df'], fleurs: [['#f7bccb', 'point', 1.4], ['#7f7fd0', 'epi', 0.7]] },
+    ville: { murs: ['#e9dcc4', '#7d5a41', '#6a4a36', '#d8c7a5', '#8d6547', '#efe7d6'], toits: ['#4b5560', '#3f4a56', '#5a636c', '#3d5a5c', '#6a4b45'], formes: { pagode: 7, pignon: 2 }, etages: [1, 3], fenetre: 'shoji', reperes: ['pagode', 'torii', 'chateau', 'pagode'], pierre: '#8f887c', cote: '#7a6a5a', cuivre: '#b5402f', arbre: ['#e79ab5', '#ffc9d8'], allume: 0.4 },
+    musique: { gamme: [0, 1, 5, 7, 8], base: 220, tempo: 80, timbre: 'koto' },
+  },
+  {
+    ...BASE, id: 'marrakech', nom: 'Marrakech-sur-Ciel', sous: 'Le désert et les murs ocre', graine: 131, trace: 'montagnes', foret: [0.35, 0.2], abri: 'tente', betes: ['chameau', 'chevre', 'chameau'], particules: 'sable',
+    ciel: { haut: '#7fa9c4', horizon: '#ffd9a0', lueur: '#ffc070', brume: '#b79a86', bas: '#b0957f', nuage: '#ffeccb', nuageOmbre: '#c0a08c', soleil: [50, 42], couleurSoleil: '#ffd890', forceSoleil: 5, hemiHaut: '#c9d3dc', hemiBas: '#b07a48', forceHemi: 1.6, portee: 1350 },
+    fond: { type: 'dunes', a: '#d9a565', b: '#efc588', c: '#b87a44', eau: '#4f8f8f', bois: '#5e7a3c' },
+    terre: { herbe: ['#c4884a', '#dfae6c'], sec: '#e6bd80', chemin: ['#b0714a', '#85502f'], roche: '#b07a50', bois: '#c4884a' },
+    plantes: { arbres: { palmier: 1.6, cactus: 0.8 }, touffe: ['#a59a4c', '#cdb469'], feuille: ['#5a7a34', '#8f9d48'], fleurs: [['#e0567a', 'point', 0.5], ['#e8a53a', 'epi', 0.3]], touffes: 0.3 },
+    ville: { murs: ['#cf9a70', '#bf7f58', '#dcb088', '#b4744f', '#e6c7a2', '#c98a68'], toits: ['#c98a5c', '#d9a678', '#b87448', '#2f8f83'], formes: { cube: 9, coupole: 1.2 }, etages: [1, 4], fenetre: 'arabe', reperes: ['minaret', 'dome', 'minaret', 'chateau'], pierre: '#bd9c7c', cote: '#ab8260', cuivre: '#2f9a8c', arbre: ['#5f8038', '#86994a'], allume: 0.2 },
+    musique: { gamme: [0, 1, 4, 5, 7, 8], base: 185, tempo: 100, timbre: 'guitare' },
+  },
+  {
+    ...BASE, id: 'newyork', nom: 'New York-sur-Ciel', sous: 'L’automne et les gratte-ciel', graine: 205, trace: 'grand', miroir: true, foret: [1, 0.28], abri: 'chalet', betes: ['cerf', 'ecureuil', 'cerf'], particules: 'feuilles',
+    ciel: { haut: '#5a6f9a', horizon: '#ffb98a', lueur: '#ff9a62', brume: '#6f7798', bas: '#666f90', nuage: '#ffcfb2', nuageOmbre: '#7f7393', soleil: [36, 17], couleurSoleil: '#ffb070', forceSoleil: 4.9, hemiHaut: '#a9b2dc', hemiBas: '#7d5c4a', forceHemi: 1.6, portee: 1450 },
+    fond: { type: 'champs', a: '#a07b3c', b: '#c0903f', c: '#a8512f', eau: '#5a6f94', bois: '#7a4a28' },
+    terre: { herbe: ['#6e6a2c', '#a38c3a'], sec: '#c0702f', chemin: ['#8c5c3c', '#5c3a26'], roche: '#7c756e', bois: '#a5552a' },
+    plantes: { arbres: { erable: 3, sapin: 0.6 }, sapin: ['#2a3524', '#6a6a34'], touffe: ['#8a7f34', '#b9963f'], feuille: ['#c4502a', '#f0a23c'], fleurs: [['#e8b13c', 'point', 0.7]] },
+    ville: { murs: ['#a4563f', '#8a4636', '#b98a6a', '#c9b89c', '#6f7683', '#9a6a52', '#d6cbb8'], toits: ['#5b554f', '#6a6058', '#4a5058'], formes: { plat: 9, gradins: 2 }, etages: [4, 9], fenetre: 'brique', reperes: ['gratteciel', 'gratteciel', 'dome', 'gratteciel'], pierre: '#8d8276', cote: '#6f6a68', cuivre: '#5f9a88', arbre: ['#c4602c', '#e8a23c'], allume: 0.5 },
+    musique: { gamme: [0, 3, 5, 6, 7, 10], base: 146.8, tempo: 96, timbre: 'piano' },
+  },
+  {
+    ...BASE, id: 'santorin', nom: 'Santorin-sur-Ciel', sous: 'La mer et les coupoles bleues', graine: 318, trace: 'plongeon', foret: [0.4, 0.16], abri: 'chapelle', betes: ['chevre', 'chevre', 'ane'],
+    ciel: { haut: '#5fa0d8', horizon: '#fff0d8', lueur: '#fff0c0', brume: '#8fb9d8', bas: '#6fa6cc', nuage: '#ffffff', nuageOmbre: '#b9cbdc', soleil: [48, 46], couleurSoleil: '#fff0cc', forceSoleil: 4.6, hemiHaut: '#c4e0f8', hemiBas: '#a89a80', forceHemi: 1.6, portee: 1700 },
+    fond: { type: 'mer', a: '#1f6fa0', b: '#3fa8c4', c: '#d9c49a', eau: '#2a86b0', bois: '#8a9a5a' },
+    terre: { herbe: ['#8d9148', '#c0b464'], sec: '#dac48a', chemin: ['#d9bd94', '#b08f66'], roche: '#a48c78', bois: '#b89a68' },
+    plantes: { arbres: { olivier: 1.6, cypres: 0.8 }, touffe: ['#a3a050', '#d0bf70'], feuille: ['#6f8258', '#a3b184'], fleurs: [['#e23f8f', 'point', 1.4], ['#f5e04a', 'point', 0.8]] },
+    ville: { murs: ['#ffffff', '#fbf7ee', '#f5efe2', '#ffffff', '#f3dcc0', '#dfeaf2'], toits: ['#fbf7ee', '#ffffff', '#2f73c0', '#f0e8d8'], formes: { cube: 7, coupole: 3, voute: 1.4 }, etages: [1, 3], fenetre: 'grecque', reperes: ['chapelle', 'moulin', 'chapelle', 'dome'], pierre: '#efe8da', cote: '#d9d2c4', cuivre: '#2468b8', arbre: ['#7d8f52', '#a3ad6a'], allume: 0.05 },
+    musique: { gamme: [0, 2, 4, 5, 7, 9], base: 233, tempo: 112, timbre: 'guitare' },
+  },
+  {
+    ...BASE, id: 'reykjavik', nom: 'Reykjavik-sur-Ciel', sous: 'La neige et l’aurore boréale', graine: 402, trace: 'grand', foret: [0.8, 0.2], abri: 'chalet', betes: ['renne', 'renne', 'mouton'], particules: 'neige', glisse: 0.55, nuit: true,
+    ciel: { haut: '#131f4a', horizon: '#6f86b8', lueur: '#9fc0e8', brume: '#3f5382', bas: '#33456f', nuage: '#a3b4d8', nuageOmbre: '#4a5b88', soleil: [52, 30], couleurSoleil: '#b9d2ff', forceSoleil: 2.6, hemiHaut: '#7fa0e0', hemiBas: '#4a5578', forceHemi: 1.7, portee: 1500, etoiles: 1, aurore: 1 },
+    fond: { type: 'neige', a: '#a9bede', b: '#d5e2f4', c: '#7d95bf', eau: '#1f3560', bois: '#4a628a' },
+    terre: { herbe: ['#b9c9e2', '#eaf2ff'], sec: '#d5e0f2', chemin: ['#9fb2d2', '#7f94ba'], roche: '#5f6b84', bois: '#c4d2ea' },
+    plantes: { arbres: { sapinneige: 1 }, touffe: ['#8fa3c4', '#d5e2f4'], feuille: ['#2f4a4c', '#5a7672'], fleurs: [], touffes: 0.25 },
+    ville: { murs: ['#c0473c', '#d9a53a', '#3f7fa8', '#e8e4da', '#4f8a6a', '#a85a7a', '#e2d5bc'], toits: ['#e9f1ff', '#dce8fb', '#f5f9ff', '#cddcf2'], formes: { pignon: 9, croupe: 1 }, etages: [1, 3], fenetre: 'croisee', reperes: ['eglise', 'clocher', 'phare', 'eglise'], pierre: '#8f9ab4', cote: '#6f7b99', cuivre: '#dfeaff', arbre: ['#c9d8f0', '#eaf2ff'], allume: 0.62 },
+    musique: { gamme: [0, 2, 3, 7, 10], base: 164.8, tempo: 72, timbre: 'cristal' },
+  },
+  {
+    ...BASE, id: 'lune', nom: 'Lune-sur-Rien', sous: 'Les cratères et les serres', graine: 555, trace: 'montagnes', miroir: true, foret: [0.45, 0.2], abri: 'capsule', betes: ['robot', 'lapin', 'lapin'], particules: 'poussiere', gravite: 7.5, nuit: true,
+    ciel: { haut: '#04050d', horizon: '#1c2140', lueur: '#5a628f', brume: '#20264a', bas: '#141935', nuage: '#39406a', nuageOmbre: '#151933', soleil: [54, 34], couleurSoleil: '#fff4e2', forceSoleil: 4.8, hemiHaut: '#7f8ad0', hemiBas: '#4a4a68', forceHemi: 1.1, portee: 2100, etoiles: 1.6, planete: 1 },
+    fond: { type: 'lune', a: '#6c6e7c', b: '#9a9ca8', c: '#4a4c5a', eau: '#2c2e3c', bois: '#55586a' },
+    terre: { herbe: ['#85868f', '#b9bac2'], sec: '#a3a4ae', chemin: ['#c9c6c0', '#8a8890'], roche: '#6c6d78', bois: '#8f909a' },
+    plantes: { arbres: { cloche: 1.4, cristal: 1 }, touffe: ['#7fe0d0', '#b9a4ff'], feuille: ['#4f9a5a', '#9fd06a'], fleurs: [['#7ff0e0', 'epi', 0.6]], touffes: 0.12 },
+    ville: { murs: ['#e9ebf2', '#cfd4e2', '#f5f6fa', '#b0b7ca', '#ff9f6a'], toits: ['#8fd8e8', '#aee6f0', '#e9ebf2', '#ff8a5a'], formes: { coupole: 5, plat: 3, voute: 3 }, etages: [2, 5], fenetre: 'hublot', reperes: ['dome', 'gratteciel', 'verriere', 'fusee'], pierre: '#a9b0c4', cote: '#7f86a0', cuivre: '#8fe0f0', arbre: ['#5faa5f', '#a3d470'], allume: 0.6 },
+    musique: { gamme: [0, 2, 4, 6, 9], base: 130.8, tempo: 66, timbre: 'cristal' },
+  },
+];
+export const VELOS = [
+  { id: 'rouge', nom: 'Le Coquelicot', prix: 0, cadre: '#c8382b', guidon: '#17181b', poignee: '#1d1d20', pneu: '#1b1b1d' },
+  { id: 'menthe', nom: 'Le Diabolo', prix: 60, cadre: '#2fa58a', guidon: '#cfd3d6', poignee: '#7a4a2a', pneu: '#e6dcc4' },
+  { id: 'jaune', nom: 'Le Maillot jaune', prix: 140, cadre: '#f0b81e', guidon: '#17181b', poignee: '#f0b81e', pneu: '#1b1b1d' },
+  { id: 'bleu', nom: 'Le Facteur', prix: 240, cadre: '#2a5fb0', guidon: '#d9dcdf', poignee: '#f5d23c', pneu: '#26262a' },
+  { id: 'rose', nom: 'La Guimauve', prix: 360, cadre: '#ee86a8', guidon: '#f5f2ee', poignee: '#ee86a8', pneu: '#f3ece0' },
+  { id: 'or', nom: 'Le Vélo d’or', prix: 600, cadre: '#d9a53a', guidon: '#d9a53a', poignee: '#5a3a1e', pneu: '#2a2420' },
+];
