@@ -1,7 +1,7 @@
 // Les règles : vol libre, courses, frôlements, atterrissage, pièces et médailles.
 import * as T from 'three';
 import { AVIONS, LIVREES, GAINS, FROLEMENT, ALLURES } from './config.js';
-import { partie, garder } from './sauvegarde.js';
+import { partie, garder, garderBientot } from './sauvegarde.js';
 import { Plan } from './monde/plan.js';
 import { creerAvion } from './rendu/avion.js';
 import { creerAnneau, creerEtoile, creerPorte, Trainee, Etincelles } from './rendu/effets.js';
@@ -28,7 +28,7 @@ export class Jeu {
   accueil() { this.nettoyer(); this.etat = 'accueil'; this.mode = null; this.cam.vue = 'cinema'; if (this.idAvion !== partie.avion || this.essai) this.mettreAvion(partie.avion); this.essai = false; this.ui.ecran('accueil'); this.temps = 1; }
   hangar() { this.nettoyer(); this.etat = 'hangar'; this.cam.vue = 'hangar'; this.ui.ecran('hangar'); }
   nettoyer() { this.scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); this.scene.clear(); this.anneaux = null; this.fantome = null; this.portes = null; this.combo = null; this.avantCrash = null; for (const q of this.tr) q.vider(); this.av && (this.av.visible = true); this.et.D.array.fill(-99); this.et.D.needsUpdate = true; this.m.post.u.noir.value = 0; }
-  gagner(n) { n = Math.round(n); partie.pieces += n; this.gainVol = (this.gainVol || 0) + n; }
+  gagner(n) { n = Math.round(n); partie.pieces += n; this.gainVol = (this.gainVol || 0) + n; garderBientot(); }
 
   // --- Départ d'une partie
   lancer(type, i = 0) {
