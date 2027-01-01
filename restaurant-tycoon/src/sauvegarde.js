@@ -11,9 +11,9 @@ export function etatNeuf() {
     objets, plats: { hotdog: 0 }, livre: { hotdog: 1 }, secrets: [], essais: {}, indices: {}, etoiles: 0, serie: 0,
     succes: {}, coeurs: {}, trophees: 0, renommee: 0, ligue: 0, rivaux: C.rivaux.map((r) => r.depart),
     stats: { servis: 0, plats: 0, gagne: 0, etoiles: 0, vip: 0, flambees: 0, geantes: 0, livres: 0, achats: 0, secrets: 0, caresses: 0, duels: 0, mecontents: 0, maxSerie: 0, coeurs: 0, voyages: 0 },
-    missions: [], missionSuiv: 0, missionTour: 0, missionsFaites: 0, gagneIci: 0, taux: 0, temps: 0, dernier: 0, tuto: 0,
+    missions: [], missionSuiv: 0, missionTour: 0, missionsFaites: 0, gagneIci: 0, taux: 0, temps: 0, dernier: 0, tuto: 0, jourCadeau: '',
     minuteries: { vip: 60, critique: C.clientsSpeciaux.critique.premier, habitue: 35, geante: C.geante.premier, meteo: 90, chat: C.chat.premier, duel: 0, flambee: 20 },
-    meteo: 'soleil', reglages: { son: true, musique: true, qualite: 'auto', vibre: true },
+    meteo: 'soleil', reglages: { son: true, musique: true, qualite: 'auto', vibre: true, eco: false },
   };
 }
 

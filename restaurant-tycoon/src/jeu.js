@@ -439,7 +439,7 @@ export class Jeu {
   voyager(i) {
     const s = this.s; if (!this.peutVoyager(i)) return false;
     const n = etatNeuf(), bonus = s.bonusPays * eco.bonusVoyage(s, i);
-    for (const k of ['livre', 'secrets', 'essais', 'indices', 'etoiles', 'succes', 'coeurs', 'trophees', 'renommee', 'ligue', 'rivaux', 'stats', 'missions', 'missionSuiv', 'missionTour', 'missionsFaites', 'reglages', 'temps', 'heure']) n[k] = s[k];
+    for (const k of ['livre', 'secrets', 'essais', 'indices', 'etoiles', 'succes', 'coeurs', 'trophees', 'renommee', 'ligue', 'rivaux', 'stats', 'missions', 'missionSuiv', 'missionTour', 'missionsFaites', 'reglages', 'temps', 'heure', 'jourCadeau']) n[k] = s[k];
     n.pays = i; n.voyages = s.voyages + 1; n.bonusPays = bonus; n.finMonde = s.finMonde || i === C.pays.length - 1; n.stats.voyages++; n.tuto = 2; n.livre.hotdog = 1;
     n.minuteries.duel = 0; this.s = n; this.pret(); this.emettre('voyage', { pays: i, bonus }); return true;
   }
@@ -583,6 +583,20 @@ export class Jeu {
     const carte = this.carte(); for (const id of carte) if (!TOUS_PLATS[id].secret && s.plats[id] < C.platNiveauMax) l.push({ t: 'recette', k: id, cout: eco.coutNiveauPlat(s, id), nom: `${TOUS_PLATS[id].nom} niveau ${s.plats[id] + 1}` });
     return l.sort((a, b) => a.cout - b.cout);
   }
+  // Achète tout ce qui est abordable, du moins cher au plus cher. Avec « essai », ne fait que compter.
+  toutAcheter(genre, essai) {
+    const s = this.s, o = {}; for (const k in s.objets) o[k] = { ...s.objets[k] }; const f = { ...s, objets: o, plats: { ...s.plats } }, l = [], ids = this.carte().filter((id) => !TOUS_PLATS[id].secret && s.plats[id] !== undefined); let total = 0;
+    while (l.length < 200) {
+      let m = null; const voir = (t, k, cout) => { if (!m || cout < m.cout) m = { t, k, cout }; };
+      if (genre === 'carte') { for (const id of ids) if (f.plats[id] < C.platNiveauMax) voir('recette', id, eco.coutNiveauPlat(f, id)); }
+      else for (const k in o) { if (o[k].n < eco.maxUnites(f, k)) voir('unite', k, eco.coutUnite(f, k)); if (o[k].l < eco.maxNiveau(f) && (o[k].n > 0 || k === 'deco')) voir('niveau', k, eco.coutNiveau(f, k)); }
+      if (!m || total + m.cout > s.argent) break; total += m.cout; l.push(m); if (m.t === 'recette') f.plats[m.k]++; else if (m.t === 'unite') o[m.k].n++; else o[m.k].l++;
+    }
+    let n = l.length; if (!essai) { n = 0; for (const a of l) if (this.acheter(a)) n++; } return { n, cout: total };
+  }
+  // Un petit cadeau par jour. La date vient de l'interface pour que le moteur reste indépendant.
+  cadeauPret(jour) { return this.s.jourCadeau !== jour && this.s.stats.servis >= C.cadeauDuJour.apresClients; }
+  prendreCadeau(jour) { if (!this.cadeauPret(jour)) return 0; this.s.jourCadeau = jour; const v = Math.max(C.cadeauDuJour.minimum, Math.round(this.s.taux * C.cadeauDuJour.secondes)); this.gagner(v); return v; }
   acheter(a) { return a.t === 'unite' ? this.acheterUnite(a.k) : a.t === 'niveau' ? this.acheterNiveau(a.k) : a.t === 'plat' ? this.acheterPlat(a.k) : a.t === 'recette' ? this.ameliorerPlat(a.k) : a.t === 'etape' ? this.agrandir() : false; }
   objectif() {
     const s = this.s, l = this.achats(), o = s.objets, trouve = (t, k) => l.find((a) => a.t === t && (!k || a.k === k));

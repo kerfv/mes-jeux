@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Versant</title>
+<meta name="claude:search" content="Jeu de ski et de snowboard en 3D : on descend une montagne enneigée réaliste sur cinq pistes, guidé par une carte et un tracé sur la neige. Trois modes : chrono contre son fantôme, course contre cinq rivaux, fuite devant une avalanche. Saltos, vrilles, rails, turbo, flocons d’or, cristaux cachés, missions, défi du jour et tenues à débloquer. Clavier, manette ou tactile. Dans l’esprit de SSX, Steep ou Alto’s Adventure.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden aria-hidden="true">
+  <symbol id="i-flocon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.700 7"/><path d="m9.200 3.800 2.800 2.400 2.800-2.400M9.200 20.200l2.800-2.400 2.800 2.400M3.600 10.500l3.500-1.300-.7-3.600M20.400 13.500l-3.500 1.300.7 3.600M3.600 13.500l3.500 1.300-.7 3.600M20.400 10.500l-3.500-1.300.7-3.600"/></g></symbol>
+  <symbol id="i-cristal" viewBox="0 0 24 24"><path d="M12 1.500 18.500 12 12 22.500 5.500 12z" fill="currentColor"/><path d="M12 1.500 14.500 12 12 22.500 9.500 12z" fill="#fff" opacity=".45"/></symbol>
+  <symbol id="i-medaille" viewBox="0 0 64 64"><path d="M18 2h10l8 22h-10zM46 2H36l-8 22h10z" fill="#ef4b36"/><circle cx="32" cy="42" r="19" fill="currentColor"/><path d="M20 50l9-15 5 7 3-4 7 12z" fill="#0d1b2e"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24"><path d="m5 12.500 4.700 4.700L19.500 7.500" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M12 2.500 21 20.500 12 16 3 20.500z" fill="currentColor"/></symbol>
+</svg>
+<canvas id="toile" aria-label="Vue 3D de la descente"></canvas>
+
+<section id="charge">
+  <h1>Versant</h1>
+  <p>3 373 m au départ, un village tout en bas.</p>
+  <div id="rail"><i id="barre"></i></div>
+  <span id="etape">Relevé du massif</span>
+</section>
+
+<section id="hud" hidden>
+  <div id="neige" aria-hidden="true"></div>
+  <div class="tl"><b id="temps">0:00,0</b><span id="alt">Altitude 3 373 m</span><b id="place"></b></div>
+  <div class="tr">
+    <canvas id="carte" role="img" aria-label="Carte : votre position et le chemin à suivre"></canvas>
+    <div class="cpt">
+      <div class="prog" aria-hidden="true"><i id="rempli"></i><i id="curseur"></i></div>
+      <b id="dist">0 m</b><span class="or"><svg><use href="#i-flocon"/></svg><b id="nOr">0</b></span>
+    </div>
+  </div>
+  <div class="bl"><b id="vit">0</b><span>km/h</span><i class="trait"><i id="jauge"></i></i><i class="trait bleu"><i id="jTurbo"></i></i></div>
+  <div id="cap" aria-live="polite"><svg id="capF" aria-hidden="true"><use href="#i-fleche"/></svg><b id="capT"></b></div>
+  <div id="annonce" aria-live="polite"><b id="aNom"></b><span id="aPts"></span></div>
+  <div id="note" aria-live="polite"></div>
+  <div id="conseil" aria-live="polite"></div>
+  <div id="rebours" aria-hidden="true"></div>
+  <div class="elan" aria-hidden="true"><i id="elan"></i></div>
+  <button id="bPause" type="button" aria-label="Pause"><i></i><i></i></button>
+  <div id="manche" aria-hidden="true"><i id="bille"></i></div>
+  <button id="bPrise" class="rond" type="button">Prise</button>
+  <button id="bTurbo" class="rond" type="button">Turbo</button>
+  <button id="bSaut" class="rond" type="button">Saut</button>
+  <button id="bArr" class="rond" type="button">Derrière</button>
+</section>
+
+<section id="titre" class="voile" hidden>
+  <header class="haut">
+    <h1>Versant</h1>
+    <div class="etat"><button id="tNiv" type="button"></button><span class="or"><svg aria-hidden="true"><use href="#i-flocon"/></svg><b id="tOr">0</b></span></div>
+  </header>
+  <div class="bloc">
+    <div class="onglets" role="tablist" aria-label="Menu">
+      <button type="button" role="tab" id="o-piste" aria-controls="p-piste">Piste</button>
+      <button type="button" role="tab" id="o-missions" aria-controls="p-missions">Missions</button>
+      <button type="button" role="tab" id="o-vestiaire" aria-controls="p-vestiaire">Vestiaire</button>
+      <button type="button" role="tab" id="o-reglages" aria-controls="p-reglages">Réglages</button>
+    </div>
+    <div class="page" id="p-piste" role="tabpanel" aria-labelledby="o-piste">
+      <div id="cPis" class="choix pistes" role="radiogroup" aria-label="Piste"></div>
+      <p class="fiche" aria-live="polite"><b id="pNiv"></b> <span id="pInfo"></span><span id="pTxt"></span></p>
+      <div id="cMode" class="choix modes" role="radiogroup" aria-label="Mode de jeu"></div>
+      <p id="mTxt" aria-live="polite"></p>
+    </div>
+    <div class="page" id="p-missions" role="tabpanel" aria-labelledby="o-missions" hidden></div>
+    <div class="page" id="p-vestiaire" role="tabpanel" aria-labelledby="o-vestiaire" hidden></div>
+    <div class="page" id="p-reglages" role="tabpanel" aria-labelledby="o-reglages" hidden>
+      <div class="ligne"><span id="lMat">Matériel</span><div id="cMat" class="choix" role="radiogroup" aria-labelledby="lMat"></div></div>
+      <div class="ligne"><span id="lAmb">Lumière</span><div id="cAmb" class="choix" role="radiogroup" aria-labelledby="lAmb"></div></div>
+      <div class="ligne"><span id="lGui">Chemin</span><div id="cGui" class="choix" role="radiogroup" aria-labelledby="lGui"></div></div>
+      <div class="ligne"><span id="lSens2">Direction</span><div id="cSens2" class="choix" role="radiogroup" aria-labelledby="lSens2"></div></div>
+      <div class="ligne"><span id="lSon2">Son</span><div id="cSon2" class="choix" role="radiogroup" aria-labelledby="lSon2"></div></div>
+      <div class="ligne vibre"><span id="lVib">Vibrations</span><div id="cVib" class="choix" role="radiogroup" aria-labelledby="lVib"></div></div>
+      <div class="rangee"><button id="plein" type="button">Plein écran</button><claude-share hidden><button type="button">Partager le jeu</button></claude-share></div>
+    </div>
+    <button id="go" class="fort" type="button">Descendre</button>
+  </div>
+  <aside class="cote">
+    <canvas id="plan" role="img" aria-label="Plan des pistes, touchez une piste pour la choisir"></canvas>
+    <dl class="aide clavier">
+      <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Tourner, vriller en l’air</dd></div>
+      <div><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Schuss et frein, saltos en l’air</dd></div>
+      <div><dt><kbd>Espace</kbd></dt><dd>Tenir puis relâcher : sauter</dd></div>
+      <div><dt><kbd>Maj</kbd><kbd>F</kbd></dt><dd>Prise en l’air, turbo</dd></div>
+      <div><dt><kbd>C</kbd><kbd>V</kbd><kbd>R</kbd></dt><dd>Vue, derrière, retour en piste</dd></div>
+    </dl>
+  </aside>
+</section>
+
+<section id="grand" hidden>
+  <canvas id="planG" role="img" aria-label="Plan des pistes, touchez une piste pour la choisir"></canvas>
+  <div class="pied"><b id="gNom" aria-live="polite"></b><button id="fermer" type="button" aria-label="Fermer le plan">Fermer</button></div>
+</section>
+
+<section id="pause" class="voile" hidden>
+  <div class="bloc">
+    <h2>Pause</h2>
+    <button id="reprendre" class="fort" type="button">Reprendre</button>
+    <div class="duo2"><button id="recommencer" type="button">Recommencer</button><button id="menu" type="button">Quitter la piste</button></div>
+    <div class="ligne"><span id="lSens">Direction</span><div id="cSens" class="choix" role="radiogroup" aria-labelledby="lSens"></div></div>
+    <div class="ligne"><span id="lSon">Son</span><div id="cSon" class="choix" role="radiogroup" aria-labelledby="lSon"></div></div>
+    <ul id="paMis" class="missions"></ul>
+  </div>
+  <canvas id="planP" role="img" aria-label="Plan des pistes et votre position"></canvas>
+</section>
+
+<section id="fin" class="voile" hidden>
+  <div class="bloc">
+    <div class="res"><svg id="medaille" aria-hidden="true"><use href="#i-medaille"/></svg><div><h2 id="fTitre">Arrivée au village</h2><span id="fRec"></span></div></div>
+    <b id="fTotal">0</b>
+    <div id="fNiv" hidden></div>
+    <div id="fGains"></div>
+    <ul id="fMis" class="missions"></ul>
+    <dl id="fListe"></dl>
+    <div class="duo"><button id="rejouer" class="fort" type="button">Rejouer</button><button id="menu2" type="button">Menu</button></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script type="module" src="js/jeu.js"></script>
+</body>
+</html>

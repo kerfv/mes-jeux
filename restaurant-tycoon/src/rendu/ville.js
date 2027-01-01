@@ -88,14 +88,14 @@ export class Ville {
     this.placer(P);
   }
   placer(P) { this.P = P; this.rue.position.z = P.zf; this.fond.position.z = P.zb - (P.etape === 6 ? 1.5 : 0); }
-  maj(dt, meteo, leger) {
+  maj(dt, meteo, leger, cam) {
     this.t += dt; const o = this.o, t = this.t;
     if (this.voit) { this.voit.visible = !leger; if (!leger) { this.v.forEach((v, i) => { let d = 99; for (const w of this.v) if (w !== v && w.d === v.d) { const e = (w.x - v.x) * v.d; if (e > 0 && e < d) d = e; } v.x += v.d * v.v * dt * (d < 5 ? 0.4 : 1); if (v.x * v.d > 46) v.x = -46 * v.d; o.position.set(v.x, -0.28, v.z); o.rotation.set(0, v.d > 0 ? PI / 2 : -PI / 2, 0); o.scale.setScalar(1); o.updateMatrix(); this.voit.setMatrixAt(i, o.matrix); }); this.voit.instanceMatrix.needsUpdate = true; } }
     const esp = this.pays === 'espace'; this.nuages.visible = !esp; if (!esp) { for (let i = 0; i < 9; i++) { const x = ((i * 23 + t * 0.55) % 150) - 75; o.position.set(x, 21 + alea(i) * 9, -34 - alea(i + 3) * 26); o.rotation.set(0, i, 0); o.scale.setScalar(1 + alea(i + 8) * 0.8); o.updateMatrix(); this.nuages.setMatrixAt(i, o.matrix); } this.nuages.instanceMatrix.needsUpdate = true; }
     const eau = meteo === 'pluie', nei = meteo === 'neige', but = eau || nei ? 1 : 0; this.force += (but - this.force) * Math.min(1, dt * 0.8); if (but) this.genre = meteo; this.pluie.visible = this.force > 0.03;
     if (this.pluie.visible) {
       const n = Math.floor((leger ? 160 : 420) * this.force), ne = this.genre === 'neige', P = this.P; this.pluie.material.color.set(ne ? '#ffffff' : esp ? '#ffd9ff' : '#bfe0ff'); this.pluie.material.opacity = ne ? 0.95 : 0.5; let k = 0;
-      for (let i = 0; i < n; i++) { const g = this.gouttes[i]; g.y -= (ne ? 1.5 : 15) * g.v * dt; if (g.y < -0.2) { g.y = 12; g.x = Math.random(); g.z = Math.random(); } const x = (g.x - 0.5) * 46 + (ne ? Math.sin(t + i) * 0.4 : 0), z = P.zb - 9 + g.z * (P.D + 24); if (x > P.x0 - 0.3 && x < P.W / 2 + 0.3 && z > P.zb - 0.4 && z < P.zf + 0.3) continue; o.position.set(x, g.y, z); o.rotation.set(0, 0, ne ? i : 0.08); ne ? o.scale.set(3.6, 0.15, 3.6) : o.scale.set(1, 1, 1); o.updateMatrix(); this.pluie.setMatrixAt(k++, o.matrix); }
+      for (let i = 0; i < n; i++) { const g = this.gouttes[i]; g.y -= (ne ? 1.5 : 15) * g.v * dt; if (g.y < -0.2) { g.y = 12; g.x = Math.random(); g.z = Math.random(); } const x = (g.x - 0.5) * 46 + (ne ? Math.sin(t + i) * 0.4 : 0), z = P.zb - 9 + g.z * (P.D + 24); if (x > P.x0 - 0.3 && x < P.W / 2 + 0.3 && z > P.zb - 0.4 && z < P.zf + 0.3) continue; if (cam) { const dx = x - cam.x, dy = g.y - cam.y, dz = z - cam.z; if (dx * dx + dy * dy + dz * dz < 500) continue; } o.position.set(x, g.y, z); o.rotation.set(0, 0, ne ? i : 0.08); ne ? o.scale.set(3.6, 0.15, 3.6) : o.scale.set(1, 1, 1); o.updateMatrix(); this.pluie.setMatrixAt(k++, o.matrix); }
       this.pluie.count = k; this.pluie.instanceMatrix.needsUpdate = true;
     }
   }

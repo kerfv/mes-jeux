@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Belvédère</title>
+<meta name="claude:search" content="Belvédère est un jeu de construction de ville en 3D jouable dans le navigateur, dans l’esprit des grands city-builders comme Cities: Skylines ou SimCity. On trace des routes courbes, on peint des zones, on gère électricité, eau, services, budget, trafic et transports. Terrain, cycle jour/nuit, circulation, monuments. Interface en français.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="Vue de la ville en 3D"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <header id="plate">
+    <button id="plateBtn" class="plate" title="Renommer la ville"><span id="cname"></span></button>
+    <div id="rank"><b id="rname"></b><span id="rprog"></span><i><u id="rbar"></u></i></div>
+  </header>
+  <nav id="side" aria-label="Gestion"></nav>
+  <section id="tuto" aria-label="Premiers pas"></section>
+  <aside id="insp" hidden></aside>
+  <aside id="sheet" hidden></aside>
+  <aside id="legend" hidden></aside>
+  <div id="ticker" hidden></div>
+  <button id="tilt" aria-label="Incliner la vue"></button>
+  <footer id="dock">
+    <div id="act" hidden></div>
+    <div id="palette" hidden></div>
+    <div id="bar">
+      <div id="info"></div>
+      <div id="cats" role="toolbar" aria-label="Construction"></div>
+      <div id="time"></div>
+    </div>
+  </footer>
+</div>
+<div id="tip" hidden></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="level" hidden></div>
+<button id="unphoto" hidden>Revenir au jeu</button>
+<button id="hnd" hidden aria-label="Ajuster la position"></button>
+
+<main id="menu">
+  <div class="mwrap">
+    <h1 class="plate big"><span>Belvédère</span></h1>
+    <p id="mload">Chargement du moteur 3D…</p>
+    <div id="mbody" hidden></div>
+  </div>
+</main>
+
+<script>
+window.addEventListener('error', e => { const m = document.getElementById('mload'); if (m && !m.dataset.ok) m.textContent = 'Le jeu n’a pas pu démarrer : ' + (e.message || 'une ressource est bloquée') + '. Rechargez la page ou essayez un autre navigateur.'; }, true);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/models.js"></script>
+<script src="js/roads.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/traffic.js"></script>
+<script src="js/render.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/touch.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/city.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

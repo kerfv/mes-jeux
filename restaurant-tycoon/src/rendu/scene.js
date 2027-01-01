@@ -1,5 +1,6 @@
 // Met tout en scène : lumière, caméra, restaurant, commandes en cours, effets.
 import * as THREE from 'three';
+import { GSAISON, gCadeau, gDrapeau, gMat, saisonDuJour } from './saison.js';
 import { CONFIG as C, TOUS_PLATS } from '../config.js';
 import { niveauAmitie } from '../economie.js';
 import { geo, matiere, uniformes, alea } from './geo.js';
@@ -49,7 +50,7 @@ export class Rendu {
     this.plats = {}; this.o = new THREE.Object3D(); this.resto = new THREE.Group(); this.s.add(this.resto); this.pieces = []; this.decos = []; this.lots = {}; this.sc = new THREE.InstancedMesh(B.gScooter(), this.mat, 6); this.sc.frustumCulled = false; this.sc.castShadow = true; this.sc.count = 0; this.s.add(this.sc);
     this.camion = new THREE.Mesh(B.gCamion(), this.mat); this.camion.castShadow = true; this.camion.visible = false; this.s.add(this.camion); this.camionX = 40;
     this.vue = { az: 0.55, pi: 0.66, zoom: 1, x: 0, z: 0 }; this.v = { az: 0.95, pi: 0.5, d: 60, x: 0, y: 1, z: 0 }; this.marges = { h: 0, b: 0, g: 0, d: 0 }; this.touches = new Map(); this.secousse = 0; this.taille();
-    this.qualite('haute'); this.commandes(); this.construire(false);
+    this.saison = saisonDuJour(); this.qualite('haute'); this.commandes(); this.construire(false);
   }
   icone(id) { return this.photo.url(id); }
   qualite(nom) {
@@ -67,11 +68,20 @@ export class Rendu {
     met(B.sol(P, e), 0, 'sol'); for (const p of B.murs(P, e)) met(p.g, 0.35 + p.delai); for (const p of B.cuisine(P, e)) met(p.g, 0.45 + p.delai);
     const S = B.STYLES[e - 1], lw = Math.min(P.W * 0.62, 6.5), ens = B.panneau(S.nom, lw, lw * 0.2, { fond: ['#fff1d8', '#2b2630', '#3f7a3a', '#2b1c18', '#143629', '#26376e'][e - 1], bord: S.accent, couleur: ['#e5432d', '#ff7aa8', '#fff6e6', '#ffd98a', '#f0c25a', '#ffd76b'][e - 1], neon: e === 2, lum: 0.3, nuit: 0.9 });
     const cx = e === 1 ? (P.frigos[0].x - 1 + P.W / 2) / 2 : 0, hy = e === 1 ? 2.75 : S.h; ens.scale.setScalar(e === 1 ? 0.72 : 1); const G = new THREE.Group(); ens.position.set(cx, hy + lw * 0.13, P.zb + 0.22); G.add(ens); this.enseignes.push(ens);
-    const em = new THREE.Mesh(B.gEmbleme(e), this.mat); em.castShadow = true; em.position.set(cx, hy + lw * (e === 1 ? 0.22 : 0.27), P.zb + 0.05); em.scale.setScalar(e === 1 ? 0.95 : 1.15); if (e === 3) { em.rotation.x = PI / 2.6; em.position.y += 0.75; } this.embleme = em; G.add(em); met(G, 1.5);
+    const em = new THREE.Mesh(B.gEmbleme(e), this.mat); em.castShadow = true; em.position.set(cx, hy + lw * (e === 1 ? 0.22 : 0.27), P.zb + 0.05); em.scale.setScalar(e === 1 ? 0.95 : 1.15); if (e === 3) { em.rotation.x = PI / 2.6; em.position.y += 0.75; } this.embleme = em; G.add(em); met(G, 1.5); this.coinDeRue(met);
     const L = this.lots = { four: new Lot(this.s, B.gFour(e, this.grade('four')), this.mat, 6), plan: new Lot(this.s, B.gPlan(e, this.grade('plan')), this.mat, 6), table: new Lot(this.s, B.gTable(e, this.grade('table')), this.mat, 16), chaise: new Lot(this.s, B.gChaise(e), this.mat, 32) };
     const o = j.s.objets, d = anime ? 1.9 : undefined; L.four.mettre(P.fours.slice(0, o.four.n), d); L.plan.mettre(P.plans.slice(0, o.plan.n), anime ? 2.1 : undefined); L.table.mettre(P.tables.slice(0, o.table.n), anime ? 2.3 : undefined); L.chaise.mettre(P.places.slice(0, o.table.n * 2).map((p) => ({ x: p.x, z: p.z, ry: p.dir })), anime ? 2.45 : undefined);
     for (let i = 5 * (e - 1); i < o.deco.n; i++) this.decorer(i, anime ? 2.6 + i * 0.05 : undefined); this.portraits(); this.cadres = o.deco.n;
     if (anime) { this.chantier = 3.4; this.fx.poussiere(0, 0.4, 0, 60, P.W, '#f0e4d0'); this.secousse = 0.5; this.orbite = 5; } this.placerSoleil(true); this.sol = P;
+  }
+  habiller(l, id, part) { // chapeaux de saison, seulement pour ceux qui n'ont rien sur la tête
+    const c = { noel: 'bonnet', halloween: 'sorcier' }[this.saison]; if (!c || ((id * 0.618) % 1) > part) return l;
+    for (const k of ['toque', 'casquette', 'chapeau', 'casque', 'beret', 'sombrero', 'kasa', 'antennes', 'couronne']) if (l.acc[k]) return l; return { ...l, acc: { ...l.acc, [c]: '#ffffff' } };
+  }
+  coinDeRue(met) { // décor de saison, cadeau du jour et drapeau du pays
+    const P = this.P, X = P.W / 2; this.lieuCadeau = { x: X + 1.15, z: P.zf + 1.05 }; if (this.saison) { const m = met(geo(GSAISON[this.saison], 0.1), 2.7, 'pop'); m.position.set(X + 2.6, -0.05, P.zf + 0.72); }
+    this.drapeau = null; if (this.pays !== 'ville') { const G = new THREE.Group(), d = new THREE.Mesh(geo(gDrapeau(this.pays)), this.mat); d.castShadow = true; d.position.set(0.05, 3.25, 0); G.add(new THREE.Mesh(geo(gMat), this.mat), d); this.drapeau = d; met(G, 2.4, 'pop').position.set(X + (this.e === 6 ? 4.4 : 0.55), 0, this.e === 6 ? P.zf + 0.6 : P.zb + 0.2); }
+    const c = this.cadeau = met(geo(gCadeau, 0.1), 3, 'pop'); c.position.set(this.lieuCadeau.x, -0.05, this.lieuCadeau.z); c.visible = false;
   }
   grade(k) { return Math.min(6, Math.floor(this.jeu.s.objets[k].l / 5)); }
   decorer(i, retard) {
@@ -95,7 +105,7 @@ export class Rendu {
       case 'coupe': break;
       case 'flambee': fx.etincelles(v.x, 1.2, v.z, 40, '#ff9a3a', 3); for (let i = 0; i < 36; i++) fx.flamme(v.x, 1 + Math.random() * 0.8, v.z + 0.1, 2, 0.95, i % 3 ? '#ff7a1c' : '#ffd34a'); this.secousse = 0.18; break;
       case 'achat': this.achat(v); break;
-      case 'plat': this.vueVite = v.plat; break;
+      case 'plat': this.vueVite = v.plat; break; case 'cadeau': fx.confettis(v.x, 0.8, v.z, 50, 4.5); fx.lancerPieces(v.x, 0.8, v.z, 18); break;
       case 'etape': case 'voyage': this.construire(true); fx.confettis(0, 5, P.zf, 140, 7); break;
       case 'etoile': fx.etincelles(v.x, 2, v.z, 50, '#ffe07a', 4); fx.confettis(v.x, 2, v.z, 60); break;
       case 'coeur': fx.coeurs(v.x, 1.8, v.z, 3 + v.n * 2, at.icone('coeur', 1)); if (v.palier === 1) { this.portraits(); fx.confettis(P.x0 + 1, 2, 0, 40); } break;
@@ -161,7 +171,7 @@ export class Rendu {
   dessinerGens(dt) {
     const F = this.foule, j = this.jeu, pays = this.pays, fx = this.fx, at = this.atlas; F.debut(); let ns = 0; const o = this.o;
     for (const c of j.clients) {
-      c.lk ||= lookClient(c, pays); const s = c.look.taille * rebond(borne(c.ne / 0.5, 0, 1)); const imp = c.patience < c.patienceMax * 0.4 && (c.etat === 'file' || c.etat === 'table'); F.perso({ x: c.x, z: c.z, dir: c.dir, s, anim: c.anim, ph: this.t + c.id * 1.7, assis: c.assis, look: c.lk, humeur: c.humeur || (imp ? 'impatient' : null) });
+      c.lk ||= this.habiller(lookClient(c, pays), c.id, 0.55); const s = c.look.taille * rebond(borne(c.ne / 0.5, 0, 1)); const imp = c.patience < c.patienceMax * 0.4 && (c.etat === 'file' || c.etat === 'table'); F.perso({ x: c.x, z: c.z, dir: c.dir, s, anim: c.anim, ph: this.t + c.id * 1.7, assis: c.assis, look: c.lk, humeur: c.humeur || (imp ? 'impatient' : null) });
       if (this.sansBulles) continue; const Y = (c.assis ? 1.95 : 2.12) * c.look.taille + (c.type !== 'normal' ? 0.18 : 0); let img = -1, ta = 0.72;
       if (c.etat === 'file' && c.rang === 0 && !c.chemin) img = at.signe('cmd', '!', '#e5432d', '#fff4c8'); else if ((c.etat === 'table' || c.etat === 'versTable') && c.commande) img = at.plat(c.commande.plat, c.type === 'vip' ? 'vip' : c.cheri ? 'cheri' : ''); else if (c.humeur === 'fache') { img = at.humeur('fache'); ta = 0.5; } else if (c.etat === 'part' && c.humeur === 'content' && c.id % 2) { img = at.humeur('ravi'); ta = 0.42; }
       if (img >= 0) { if (imp) ta *= 1 + Math.sin(this.t * 9) * 0.07; fx.doux.met(c.x, Y + 0.12, c.z, ta, '#ffffff', 1, 1, img); if (c.etat === 'table' || (c.etat === 'file' && c.rang === 0 && !c.chemin)) { const p = borne(c.patience / c.patienceMax, 0, 1); if (p < 0.85) fx.doux.met(c.x, Y + 0.16, c.z, ta * 1.12, p > 0.5 ? '#5ac04a' : p > 0.25 ? '#ffae2a' : '#f0402a', 0.95, 3, p); } }
@@ -170,22 +180,25 @@ export class Rendu {
     const porte = new Set(); for (const q of j.commandes) if (q.phase === 'main' && q.par) porte.add(q.par);
     for (const a of j.equipe) {
       if (a.role === 'livreur') { const p = this.P.scooters[a.i]; if (p && !a.cache) { const R = a.roule; o.position.set(R ? a.x : p.x, 0.02, R ? a.z : p.z); o.rotation.set(0, R ? a.dir : -PI / 2 - 0.35, 0); o.scale.setScalar(1.1); o.updateMatrix(); if (ns < 6) this.sc.setMatrixAt(ns++, o.matrix); } if (a.cache) continue; }
-      a.lk ||= lookEmploye(a, this.e); if (a.salut > 0) a.salut -= dt; const et = a.salut > 0 ? Math.sin(a.salut * 14) * 0.12 * a.salut : 0, R = a.roule; F.perso({ x: a.x, z: a.z, y: R ? 0.24 : 0, dir: a.dir, s: a.role === 'heros' ? 1.08 : 1, anim: a.salut > 0.2 && a.anim === 'repos' ? 'saluer' : j.encTemps > 0 && a.anim === 'repos' ? 'joie' : a.anim, ph: this.t * (j.encTemps > 0 ? 1.5 : 1) + a.id * 2.3, assis: R, porte: porte.has(a), look: a.lk, etire: et });
+      a.lk ||= this.habiller(lookEmploye(a, this.e), a.id, 1); if (a.salut > 0) a.salut -= dt; const et = a.salut > 0 ? Math.sin(a.salut * 14) * 0.12 * a.salut : 0, R = a.roule; F.perso({ x: a.x, z: a.z, y: R ? 0.24 : 0, dir: a.dir, s: a.role === 'heros' ? 1.08 : 1, anim: a.salut > 0.2 && a.anim === 'repos' ? 'saluer' : j.encTemps > 0 && a.anim === 'repos' ? 'joie' : a.anim, ph: this.t * (j.encTemps > 0 ? 1.5 : 1) + a.id * 2.3, assis: R, porte: porte.has(a), look: a.lk, etire: et });
       if (j.encTemps > 0 && a.role !== 'livreur' && Math.random() < dt * 3) fx.etincelles(a.x, 1.6, a.z, 1, '#8affc0', 0.7);
     }
     this.sc.count = ns; this.sc.visible = ns > 0; this.sc.instanceMatrix.needsUpdate = true; F.fin(); this.chat.maj(j.chat, this.t); if (j.chat?.cadeau) fx.doux.met(j.chat.x, 1.75 + Math.sin(this.t * 4) * 0.05, j.chat.z, 0.75, '#ffffff', 1, 1, at.icone('chat'));
+    if (this.cadeau?.visible && !this.sansBulles) fx.doux.met(this.lieuCadeau.x, 1.55 + Math.sin(this.t * 4) * 0.06, this.lieuCadeau.z, 0.85, '#ffffff', 1, 1, at.icone('cadeau'));
     if (!j.auto() && !this.sansBulles) { const h = j.heros, k = j.actionPossible(); if (k === 'cuisiner' && !h.etapes.length) { const f = this.P.plans[0]; fx.doux.met(f.x, 2.05 + Math.sin(this.t * 5) * 0.06, f.z, 0.85, '#ffffff', 1, 1, at.icone('cuisinier')); } }
   }
   maj(dt) {
-    this.t += dt; const j = this.jeu, fx = this.fx; this.taille(); this.ambiance(dt); this.ville.maj(dt, j.s.meteo, this.q.leger);
+    this.t += dt; const j = this.jeu, fx = this.fx; this.taille(); this.ambiance(dt); this.ville.maj(dt, j.s.meteo, this.q.leger, this.cam.position);
     for (const p of this.pieces) { if (p.t > 1.4) { if (p.t < 9) { p.m.scale.setScalar(1); p.m.position.y = p.y0 ?? p.m.position.y; p.t = 9; } continue; } p.y0 ??= p.m.position.y; const av = p.t; p.t += dt; if (p.genre === 'secoue') { const u = borne((p.t - 0.2) / 0.6, 0, 1); p.m.scale.set(1, 1 + Math.sin(u * PI * 3) * (1 - u) * 0.08, 1); continue; } const s = rebond(p.t / 0.95); p.m.visible = p.t > 0; if (p.genre === 'sol') p.m.scale.set(Math.max(0.01, s), 1, Math.max(0.01, s)); else if (p.genre === 'pop') p.m.scale.setScalar(Math.max(0.001, s)); else { p.m.scale.set(1, Math.max(0.001, s), 1); } if (av <= 0 && p.t > 0 && p.genre !== 'secoue' && this.chantier > 0) { fx.poussiere((Math.random() - 0.5) * this.P.W, 0.3, (Math.random() - 0.5) * this.P.D, 16, 1.6); this.son?.('chantier'); this.secousse = Math.max(this.secousse, 0.16); } }
     if (this.chantier > 0) this.chantier -= dt; if (this.mur) this.mur.visible = !(this.chantier > 1.8); for (const k in this.lots) this.lots[k].maj(dt); this.embleme.rotation.y = Math.sin(this.t * 0.6) * 0.35;
     for (const d of this.decos) { if (d.eau) { const p = d.m.position; if (Math.random() < dt * 26 * this.q.dens) fx.ajoute({ k: 'doux', x: p.x, y: 1.5, z: p.z, vx: (Math.random() - 0.5) * 1.1, vy: 2.1, vz: (Math.random() - 0.5) * 1.1, g: -6, d: 0.85, s: 0.13, s2: 0.09, c: '#d4f4ff', a: 0.9 }); } const f = d.m.userData.poissons; if (f) f.forEach((q, i) => { const a = this.t * (0.35 + i * 0.09) + i * 1.7; if (d.bassin === 1) { q.position.set(Math.cos(a) * 0.75, 0.17, Math.sin(a) * 1.15); q.rotation.y = -a; } else { q.position.set(0.33, 1 + Math.sin(a * 1.7 + i) * 0.3 + (i % 2) * 0.2, Math.sin(a) * 1.35); q.rotation.y = Math.cos(a) > 0 ? 0 : PI; q.scale.setScalar(0.85); } }); }
     if (this.e === 6 && j.s.objets.deco.n >= 30 && this.nuit > 0.7 && Math.random() < dt * 0.35) { const x = (Math.random() - 0.5) * 24, y = 15 + Math.random() * 5, z = this.P.zb - 12, c = ['#ff6fa0', '#ffd34a', '#7ad0ff', '#8affc0'][Math.floor(Math.random() * 4)]; for (let i = 0; i < 40; i++) { const a = Math.random() * 6.28, b = Math.acos(2 * Math.random() - 1), v = 4.5; fx.ajoute({ k: 'feu', x, y, z, vx: Math.cos(a) * Math.sin(b) * v, vy: Math.cos(b) * v, vz: Math.sin(a) * Math.sin(b) * v, g: -1.6, fr: 1.1, d: 1.6, s: 0.55, s2: 0.1, c, a: 1 }); } }
+    if (this.drapeau) this.drapeau.rotation.y = 0.25 + Math.sin(this.t * 1.3) * 0.22 + Math.sin(this.t * 3.1) * 0.06;
+    if (this.cadeau) { const ok = this.cadeau.visible = !!this.aCadeau && !(this.chantier > 0), c = this.lieuCadeau; if (ok) { this.cadeau.rotation.set(0, 0.4, Math.max(0, Math.sin(this.t * 2)) * Math.sin(this.t * 22) * 0.05); if (Math.random() < dt * 3) fx.etincelles(c.x, 0.7, c.z, 1, '#ffe07a', 0.8); } }
     // camion des commandes géantes
     const cv = j.geante || j.offre; this.camion.visible = !!cv || this.camionX < 38; const but = cv ? 1.5 : 42; if (cv && !this.cvAvant) this.camionX = -40; this.cvAvant = !!cv; const dx = but - this.camionX; this.camionX += Math.sign(dx) * Math.min(Math.abs(dx), dt * (cv ? Math.max(1.2, Math.min(15, Math.abs(dx) * 1.7)) : 12)); this.camion.position.set(this.camionX, -0.28 + Math.abs(Math.sin(this.t * 9)) * (Math.abs(dx) > 0.5 ? 0.04 : 0), this.P.zf + 4.6);
     fx.vols = fx.vols.filter((v) => { v.t += dt / 0.75; const u = v.t; if (u >= 1) { this.s.remove(v.im); v.im.geometry.dispose(); return false; } v.im.position.lerpVectors(v.a, v.b, u); v.im.position.y += Math.sin(u * PI) * 3.2; v.im.rotation.y = u * 9; v.im.scale.setScalar(1.6); return true; });
-    this.camera(dt); const n = fx.maj(dt, this.cam); this.dessinerPlats(dt); this.dessinerGens(dt); fx.fin(); this.r.render(this.s, this.cam); return n;
+    this.camera(dt); const n = fx.maj(dt, this.cam); this.dessinerPlats(dt); this.dessinerGens(dt); fx.fin(); const O = this.r.shadowMap; O.autoUpdate = false; if (this.nomQ === 'haute' || (this.nImg = (this.nImg || 0) + 1) % 2 === 0) O.needsUpdate = true; this.r.render(this.s, this.cam); return n;
   }
   // ------------------------------------------------------------------ caméra
   camera(dt) {
@@ -220,7 +233,7 @@ export class Rendu {
   // Ce que le joueur a touché : le point intéressant le plus proche du doigt.
   viser(x, y) {
     const j = this.jeu, P = this.P, L = [], met = (t, X, Y, Z, d, r = 46, pr = 0) => { const e = this.ecran(X, Y, Z), q = Math.hypot(e.x - x, e.y - y); if (e.ok && q < r) L.push({ t, d, q: q - pr }); };
-    for (const o of j.commandes) if (o.phase === 'four' && o.flambee === 1) { met('flambee', P.fours[o.idx].x, 1.3, P.fours[o.idx].z, o, 70, 60); met('flambee', P.fours[o.idx].x, 2.2, P.fours[o.idx].z, o, 50, 60); } if (j.chat) met('chat', j.chat.x, j.chat.cadeau ? 1 : 0.4, j.chat.z, j.chat, 48, j.chat.cadeau ? 40 : 10);
+    for (const o of j.commandes) if (o.phase === 'four' && o.flambee === 1) { met('flambee', P.fours[o.idx].x, 1.3, P.fours[o.idx].z, o, 70, 60); met('flambee', P.fours[o.idx].x, 2.2, P.fours[o.idx].z, o, 50, 60); } if (this.cadeau?.visible) { met('cadeau', this.lieuCadeau.x, 0.4, this.lieuCadeau.z, null, 60, 30); met('cadeau', this.lieuCadeau.x, 1.6, this.lieuCadeau.z, null, 50, 30); } if (j.chat) met('chat', j.chat.x, j.chat.cadeau ? 1 : 0.4, j.chat.z, j.chat, 48, j.chat.cadeau ? 40 : 10);
     for (const c of j.clients) if (c.etat !== 'part') { met('client', c.x, 1.2, c.z, c, 40); met('client', c.x, 2.2, c.z, c, 34); } for (const o of j.commandes) if (o.phase === 'passe') met('passe', P.passe[o.idx].x, 1, P.passe[o.idx].z, o, 40); if (j.actionPossible() === 'cuisiner' || !j.auto()) for (const p of [...P.fours.slice(0, 1), ...P.plans.slice(0, 1)]) { met('cuisine', p.x, 1, p.z, null, 60); met('cuisine', p.x, 2, p.z, null, 40); }
     L.sort((a, b) => a.q - b.q); return L[0] || null;
   }

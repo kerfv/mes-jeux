@@ -38,6 +38,8 @@ const PARTIES = {
   casque: [1, (g) => { g.sph(0.32, '#ffffff', 0, 0.27, -0.02, { ...L, demi: 1, n: 14, rug: 0.2 }); g.sph(0.31, '#ffffff', 0, 0.27, -0.05, { ...L, sz: 0.9, sy: 0.75, n: 12, rug: 0.2 }); g.boite(0.4, 0.07, 0.05, '#2a2630', 0, 0.37, 0.25, { rug: 0.1 }); }],
   beret: [1, (g) => { g.sph(0.31, '#ffffff', 0.05, 0.43, -0.02, { ...L, sy: 0.32, n: 12 }); g.cyl(0.015, 0.02, 0.08, '#ffffff', 0.06, 0.51, -0.02, { n: 5 }); }],
   sombrero: [1, (g) => { g.cyl(0.55, 0.5, 0.05, '#ffffff', 0, 0.37, 0, { n: 18, j: 0 }); g.tore(0.53, 0.045, '#ffffff', 0, 0.42, 0, { rx: PI / 2, n: 18 }); g.cone(0.24, 0.36, '#ffffff', 0, 0.4, 0, { n: 12 }); g.cyl(0.235, 0.25, 0.05, '#e5432d', 0, 0.42, 0, { n: 12 }); }],
+  bonnet: [1, (g) => { g.tore(0.255, 0.07, '#ffffff', 0, 0.36, -0.01, { rx: PI / 2, n: 14, j: 0 }); g.cone(0.27, 0.34, '#e0332d', 0, 0.38, -0.01, { n: 12, j: 0 }); g.cone(0.13, 0.26, '#e0332d', 0.12, 0.6, -0.02, { n: 8, rz: -1.15, j: 0 }); g.sph(0.075, '#ffffff', 0.27, 0.62, -0.02, { ...L, n: 8 }); }],
+  sorcier: [1, (g) => { g.cyl(0.43, 0.45, 0.035, '#4a3a6a', 0, 0.36, 0, { n: 16, j: 0 }); g.cone(0.25, 0.55, '#4a3a6a', 0, 0.38, 0, { n: 12, j: 0 }); g.cyl(0.235, 0.25, 0.06, '#ff8a1f', 0, 0.39, 0, { n: 12, j: 0 }); }],
   kasa: [1, (g) => g.cone(0.48, 0.28, '#ffffff', 0, 0.36, 0, { n: 16 })],
   antennes: [1, (g) => { for (const s of [-1, 1]) { g.cyl(0.012, 0.018, 0.24, '#ffffff', s * 0.1, 0.46, 0, { rz: -s * 0.3, n: 5 }); g.sph(0.05, '#ffe14a', s * 0.17, 0.72, 0, { ...L, lum: 0.9, n: 7 }); } }],
   echarpe: [1, (g) => { g.tore(0.13, 0.055, '#ffffff', 0, 0.48, 0, { rx: PI / 2, n: 12 }); g.boite(0.1, 0.3, 0.05, '#ffffff', 0.08, 0.16, 0.18, { b: 0.015 }); }],
@@ -117,7 +119,7 @@ export class Foule {
     X.makeRotationY(hy); Y.makeRotationX(hx - tx); X.multiply(Y); Y.makeRotationZ(hz); X.multiply(Y); X.setPosition(0, 0.51, 0); H.multiplyMatrices(T, X);
     this.met('tete', H, k.peau); this.met('visage', H); this.met(p.humeur === 'fache' ? 'grimace' : p.humeur === 'content' || an === 'joie' || (an === 'mange' && Math.sin(ph * 5.3) > 0) ? 'rire' : 'sourire', H);
     if (!acc.casque) this.met('c' + (k.coupe % 6), H, k.chev);
-    for (const n of ['barbe', 'moustache', 'toque', 'casquette', 'chapeau', 'casque', 'beret', 'sombrero', 'kasa', 'antennes']) if (acc[n]) this.met(n, H, acc[n]);
+    for (const n of ['barbe', 'moustache', 'toque', 'casquette', 'chapeau', 'casque', 'beret', 'sombrero', 'kasa', 'antennes', 'bonnet', 'sorcier']) if (acc[n]) this.met(n, H, acc[n]);
     for (const n of ['lunettes', 'binocles', 'couronne']) if (acc[n]) this.met(n, H);
   }
   fin() { for (const k in this.c) { const im = this.c[k]; im.visible = im.count > 0; if (im.count) { im.instanceMatrix.clearUpdateRanges(); im.instanceMatrix.addUpdateRange(0, im.count * 16); im.instanceMatrix.needsUpdate = true; im.instanceColor.clearUpdateRanges(); im.instanceColor.addUpdateRange(0, im.count * 3); im.instanceColor.needsUpdate = true; } } }

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Terre Brute</title>
+<meta name="claude:search" content="Jeu de conduite tout-terrain en 3D, en français. Cinq véhicules (4x4, pick-up, buggy, voiture de rallye, camion six roues) et cinq lieux : forêt de sapins, désert, montagne enneigée, jungle, côte volcanique. Balade libre ou contre-la-montre, au clavier ou au doigt.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1916">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/*CSS*/
+</style>
+</head>
+<body class="charge">
+<canvas id="toile" aria-label="Vue 3D du jeu"></canvas>
+
+<!-- Chargement -->
+<section id="chargement" class="ecran" aria-live="polite">
+  <div class="bloc">
+    <p class="titre">Terre Brute</p>
+    <p id="chLieu">Conduite tout-terrain</p>
+    <div class="jauge" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" id="chBarre"><i></i></div>
+    <p id="chTexte">Ouverture de l’atelier</p>
+  </div>
+</section>
+
+<!-- Panne : bibliothèque ou carte graphique indisponible -->
+<section id="panne" class="ecran">
+  <div class="bloc">
+    <p class="titre">Terre Brute</p>
+    <p id="panneTexte">Le moteur 3D n’a pas pu se charger. Vérifiez la connexion à Internet, puis rechargez la page.</p>
+    <button type="button" class="fort" onclick="location.reload()">Recharger</button>
+  </div>
+</section>
+
+<!-- Menu : véhicule, lieu, mode -->
+<section id="menu" class="ecran" hidden>
+  <header>
+    <h1>Terre Brute</h1>
+    <nav>
+      <button type="button" id="bReglages">Réglages</button>
+      <button type="button" id="bAide">Commandes</button>
+    </nav>
+  </header>
+  <div class="veh">
+    <div class="nom">
+      <button type="button" class="fleche" id="vPrec" aria-label="Véhicule précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div aria-live="polite"><h2 id="vNom"></h2><p id="vType"></p></div>
+      <button type="button" class="fleche" id="vSuiv" aria-label="Véhicule suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p id="vTexte"></p>
+    <dl id="vStats"></dl>
+  </div>
+  <div class="depart">
+    <div class="lieux" id="lieux" role="radiogroup" aria-label="Lieu"></div>
+    <div class="lance">
+      <div class="modes" role="radiogroup" aria-label="Mode de jeu">
+        <button type="button" role="radio" data-mode="libre">Balade libre</button>
+        <button type="button" role="radio" data-mode="chrono">Contre-la-montre</button>
+      </div>
+      <p id="record"></p>
+      <button type="button" class="fort" id="bGo">Démarrer</button>
+    </div>
+  </div>
+</section>
+
+<!-- Affichage en course -->
+<section id="hud" hidden>
+  <canvas id="carte" width="264" height="264" aria-hidden="true"></canvas>
+  <div id="chrono" hidden><b id="cTemps">0:00,00</b><span id="cPorte"></span></div>
+  <div id="outils">
+    <button type="button" id="bCam" aria-label="Changer de caméra"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+    <button type="button" id="bRemet" aria-label="Remettre sur ses roues"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 1 2.2 5.1"/><path d="M4.4 7.2L5 12l4.6-1.4"/></svg></button>
+    <button type="button" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></svg></button>
+  </div>
+  <div id="compteur"><div class="vit"><b id="vit">0</b><span>km/h</span></div><div class="reg"><i id="reg"></i></div><span id="rap">1</span></div>
+  <p id="message" role="status"></p>
+  <p id="astuce"></p>
+  <div id="tactile" hidden>
+    <div id="volant" aria-label="Direction"><span class="g"></span><span class="d"></span><i></i></div>
+    <div id="pedales">
+      <button type="button" id="tMain" aria-label="Frein à main">Frein à main</button>
+      <button type="button" id="tFrein">Frein</button>
+      <button type="button" id="tGaz" aria-pressed="false">Gaz</button>
+    </div>
+  </div>
+</section>
+
+<!-- Fenêtres -->
+<div id="voile" hidden>
+  <section id="pause" class="fenetre" role="dialog" aria-modal="true" aria-labelledby="tPause" hidden>
+    <h2 id="tPause">Pause</h2>
+    <button type="button" class="fort" id="pReprendre">Reprendre</button>
+    <button type="button" id="pRecommencer">Recommencer</button>
+    <button type="button" id="pReglages">Réglages</button>
+    <button type="button" id="pAide">Commandes</button>
+    <button type="button" id="pMenu">Changer de véhicule ou de lieu</button>
+  </section>
+  <section id="fin" class="fenetre" role="dialog" aria-modal="true" aria-labelledby="tFin" hidden>
+    <h2 id="tFin">Arrivée</h2>
+    <p class="grand" id="fTemps"></p>
+    <p id="fRecord"></p>
+    <h3 id="tPas">Temps aux passages</h3>
+    <ol id="fPassages" aria-labelledby="tPas"></ol>
+    <button type="button" class="fort" id="fRejouer">Refaire un tour</button>
+    <button type="button" id="fLibre">Continuer en balade</button>
+    <button type="button" id="fMenu">Changer de véhicule ou de lieu</button>
+  </section>
+  <section id="reglages" class="fenetre" role="dialog" aria-modal="true" aria-labelledby="tReg" hidden>
+    <h2 id="tReg">Réglages</h2>
+    <h3 id="lQual">Qualité de l’image</h3>
+    <div class="segments" id="rQual" role="radiogroup" aria-labelledby="lQual">
+      <button type="button" role="radio" data-q="auto">Auto</button>
+      <button type="button" role="radio" data-q="bas">Bas</button>
+      <button type="button" role="radio" data-q="moyen">Moyen</button>
+      <button type="button" role="radio" data-q="eleve">Élevé</button>
+    </div>
+    <p id="rNote"></p>
+    <label for="rVol">Volume <output id="rVolV">80 %</output></label>
+    <input type="range" id="rVol" min="0" max="100" value="80">
+    <label for="rSens">Sensibilité de la direction <output id="rSensV">100 %</output></label>
+    <input type="range" id="rSens" min="60" max="140" value="100" step="5">
+    <button type="button" class="fort" id="rOk">Fermer</button>
+  </section>
+  <section id="aide" class="fenetre" role="dialog" aria-modal="true" aria-labelledby="tAide" hidden>
+    <h2 id="tAide">Commandes</h2>
+    <div class="colonnes">
+      <div>
+        <h3>Clavier</h3>
+        <dl class="touches">
+          <dt><kbd>Z</kbd><kbd>↑</kbd></dt><dd>Accélérer</dd>
+          <dt><kbd>S</kbd><kbd>↓</kbd></dt><dd>Freiner, reculer</dd>
+          <dt><kbd>Q</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>Tourner</dd>
+          <dt><kbd>Espace</kbd></dt><dd>Frein à main</dd>
+          <dt><kbd>C</kbd></dt><dd>Changer de caméra</dd>
+          <dt><kbd>R</kbd></dt><dd>Remettre sur ses roues</dd>
+          <dt><kbd>P</kbd></dt><dd>Pause</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Téléphone</h3>
+        <p>Glissez le pouce droit pour tourner. À gauche, appuyez une fois sur Gaz : le véhicule accélère tout seul, sans garder le doigt dessus. Appuyez encore sur Gaz, ou sur Frein, pour couper. À l’arrêt, gardez Frein appuyé pour reculer.</p>
+        <h3>Bon à savoir</h3>
+        <p>Appuyez deux fois de suite sur « Remettre sur ses roues » pour revenir sur la piste. Le frein à main aide à faire pivoter l’arrière dans les virages serrés.</p>
+      </div>
+    </div>
+    <button type="button" class="fort" id="aOk">Fermer</button>
+  </section>
+</div>
+
+<script type="module">
+/*JS*/
+</script>
+</body>
+</html>

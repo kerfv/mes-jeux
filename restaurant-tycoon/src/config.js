@@ -251,6 +251,9 @@ export const CONFIG = {
   ligues: ['Ligue du quartier', 'Ligue de la ville', 'Ligue régionale', 'Ligue nationale', 'Ligue mondiale', 'Ligue des légendes'],
   ligueX: 2.2,
   renommee: { client: 1, livraison: 1, vip: 10, etoile: 25, geante: 20, secret: 30, duel: 30, etape: 60 },
+  // Décors selon la date : de / a = mois x 100 + jour
+  saisons: [{ id: 'noel', de: 1201, a: 106, nom: 'Noël' }, { id: 'printemps', de: 320, a: 430, nom: 'Printemps' }, { id: 'ete', de: 621, a: 831, nom: 'Été' }, { id: 'halloween', de: 1015, a: 1103, nom: 'Halloween' }],
+  cadeauDuJour: { secondes: 150, minimum: 15, apresClients: 8 }, // un cadeau par jour, sans série à tenir
   duel: { duree: 60, recharge: 150, exigence: 1.08, minimum: 6, bonus: 0.04, des: 2 },
 
   // ---- Missions : 3 actives à la fois. gain = secondes de revenu, min = gain minimum -----------
